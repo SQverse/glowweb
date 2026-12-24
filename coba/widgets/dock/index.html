@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id" data-widget="dock">
+<head>
+<meta charset="utf-8">
+<title>Glowdesk dock</title>
+<link rel="stylesheet" href="../bersama/dasar.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="dock">
+  <button id="desktop" data-action="desktop" title="Tampilkan desktop (klik lagi untuk kembali)" aria-label="Tampilkan desktop"></button>
+  <div id="apps"></div>
+  <div id="status">
+    <button data-panel="tray" title="Ikon tersembunyi" aria-label="Ikon tersembunyi">
+      <svg viewBox="0 0 24 24"><path d="m6 14.500 6-6 6 6"/></svg>
+    </button>
+    <button data-panel="notifications" id="notifications" title="Notifikasi" aria-label="Notifikasi">
+      <svg viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.500 2 6.500H4S6 15 6 10zM10 20a2.200 2.200 0 0 0 4 0"/></svg>
+      <b id="unseen" class="gone"></b>
+    </button>
+    <button data-panel="quick" data-section="wifi" id="wifi">
+      <svg viewBox="0 0 24 24">
+        <path class="w3" d="M2.500 9.500a13.500 13.500 0 0 1 19 0"/><path class="w2" d="M5.800 13a8.800 8.800 0 0 1 12.400 0"/>
+        <path class="w1" d="M9 16.400a4.300 4.300 0 0 1 6 0"/><circle class="dot" cx="12" cy="19.500" r="1.300"/>
+      </svg>
+    </button>
+    <button data-panel="quick" data-section="bluetooth" id="bluetooth" class="gone">
+      <svg viewBox="0 0 24 24"><path d="m7 7.500 10 9-5 4.500V3l5 4.500-10 9"/></svg>
+    </button>
+    <button data-panel="quick" id="volume">
+      <svg viewBox="0 0 24 24">
+        <path class="speaker" d="M3 9.500v5h3.500L11.500 19V5L6.500 9.500z"/>
+        <path class="v1" d="M14.800 9.200a4 4 0 0 1 0 5.600"/><path class="v2" d="M17.500 6.500a7.800 7.800 0 0 1 0 11"/>
+        <path class="off" d="m15.500 9.500 5 5m0-5-5 5"/>
+      </svg>
+    </button>
+    <button data-panel="quick" id="battery">
+      <svg viewBox="0 0 24 24">
+        <rect x="2" y="7" width="18" height="10" rx="3"/><path d="M22.300 10.500v3"/>
+        <rect class="level" x="4.300" y="9.300" width="13.400" height="5.400" rx="1.200"/>
+      </svg>
+      <span id="percent"></span>
+    </button>
+    <button data-panel="calendar" id="time" title="Kalender"><b id="hour"></b><i>:</i><b id="minute"></b><span id="today"></span></button>
+    <button data-action="start" id="start" title="Start" aria-label="Start">
+      <svg viewBox="0 0 24 24" class="solid"><path d="M2 5.100 10.800 3.900v7.600H2zM12 3.700 22 2.300v9.200H12zM2 12.700h8.800v7.600L2 19.100zM12 12.700h10v9.200l-10-1.400z"/></svg>
+    </button>
+  </div>
+</nav>
+<script src="../../coba.js"></script>
+<script src="../bersama/gaya.js"></script>
+<script src="../bersama/dasar.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

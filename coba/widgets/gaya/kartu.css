@@ -1,0 +1,132 @@
+/* Kartu: satu radius untuk semua kartu, dan hanya kartu jam yang berwarna penuh */
+@import url("huruf.css");
+:root { --card: color-mix(in srgb, var(--fg) 7%, var(--bg)); --dim: color-mix(in srgb, var(--fg) 74%, var(--bg)); --line: color-mix(in srgb, var(--fg) 24%, var(--bg)); --lit: color-mix(in srgb, var(--glow) var(--mix), var(--fg)); }
+body { font: 500 15px/1.4 Jakarta, sans-serif; color: var(--fg); }
+#widget { padding: 20px 22px; border-radius: 28px; background: var(--card); text-shadow: none; mask-image: none; overflow: hidden; }
+#menu { background: var(--card); }
+#menu button { color: var(--fg); border-radius: 12px; }
+
+/* ---------- jam */
+[data-widget="jam"] {
+  #widget { display: flex; flex-direction: column; padding: 24px 28px; background: var(--glow); color: var(--on-glow); }
+  #clock { margin: 0 0 auto -6px; font-size: 134px; font-weight: 800; line-height: .84; letter-spacing: -.05em; }
+  #clock span { display: block; }
+  #clock i, #sky, #prayers, #empty { display: none; }
+  #date, #hijri { margin: 0; font-size: 16px; font-weight: 600; opacity: 1; }
+}
+
+/* ---------- cuaca: dua kartu dalam satu jendela */
+[data-widget="cuaca"] {
+  #widget { display: grid; grid-template-rows: 1fr 1fr; gap: 14px; padding: 0; border-radius: 0; background: none; }
+  section { position: relative; min-height: 0; margin: 0; padding: 18px 22px; border-radius: 28px; background: var(--card); }
+  #now { display: flex; flex-direction: column; justify-content: center; }
+  #temperature { margin: 0 0 2px -3px; font-size: 62px; font-weight: 700; letter-spacing: -.04em; line-height: 1.05; }
+  #condition, #place { margin: 0; font-size: 15px; }
+  #place { color: var(--dim); opacity: 1; }
+  #scene { top: 26px; right: 18px; width: 165px; height: 110px; }
+  #rain { margin: 0; }
+  #rain h2 { font-size: 15px; font-weight: 700; opacity: 1; }
+  #hours { gap: 8px; align-items: end; height: 102px; margin: 0; font-size: 12.5px; text-align: center; }
+  #hours i { display: block; height: calc(4px + var(--chance) * .56px); margin: 2px 0; border-radius: 6px; background: color-mix(in srgb, var(--a2) 78%, var(--bg)); }
+  #hours li:first-child, #hours li { font-weight: 700; }
+  #hours span { font-size: 12.5px; font-weight: 500; opacity: 1; }
+}
+
+/* ---------- jadwal sholat: garis waktu */
+[data-widget="sholat"] {
+  #heading { display: none; }
+  #note { font-weight: 700; }
+  #prayers { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin-top: 12px; }
+  li { position: relative; display: grid; justify-items: center; padding-top: 28px; color: var(--dim); }
+  li::before { content: ""; position: absolute; top: 9px; right: 50%; width: 100%; height: 4px; background: var(--line); }
+  li:first-child::before { display: none; }
+  li.past::before { background: var(--lit); }
+  li.next::before { background: linear-gradient(90deg, var(--lit) var(--progress), var(--line) var(--progress)); }
+  li::after { content: ""; position: absolute; z-index: 1; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--line); }
+  li.past::after { background: var(--lit); }
+  li.next::after { box-sizing: border-box; top: 0; width: 22px; height: 22px; background: var(--card); border: 5px solid var(--lit); }
+  .time { font-size: 18px; font-weight: 700; line-height: 1.3; color: var(--fg); }
+  li.next .name { color: var(--fg); }
+  .rest { display: none; }
+}
+
+/* ---------- catatan */
+[data-widget="catatan"] {
+  body { padding: 0; }
+  #widget { border: 0; padding: 12px 20px 14px; }
+  nav button { height: 34px; font-size: 16px; font-weight: 700; opacity: 1; color: var(--dim); }
+  nav button[aria-selected="true"] { color: var(--fg); }
+  #left { color: var(--on-glow); background: var(--glow); }
+  section { margin-top: 4px; }
+  .check { width: 22px; height: 22px; border: 2px solid var(--lit); border-radius: 8px; }
+  .check svg { stroke: var(--card); }
+  li.done .check { background: var(--lit); opacity: 1; }
+  li.done .text { opacity: 1; color: var(--dim); }
+  .text, #new, #note { font-weight: 500; caret-color: var(--lit); }
+  #tasks li { gap: 12px; }
+  #add { opacity: 1; color: var(--dim); gap: 12px; }
+  #add svg { width: 22px; height: 22px; stroke: var(--lit); }
+  #clear { opacity: 1; color: var(--dim); }
+  .remove { opacity: 1; }
+}
+
+/* ---------- foto, quotes */
+[data-widget="foto"] { #widget { padding: 0; } #frame { border-radius: 28px; } #message { color: var(--fg); background: var(--card); } }
+[data-widget="quotes"] {
+  #widget { justify-content: space-between; padding: 18px; text-align: left; }
+  #text { font: 700 18px/1.3 Jakarta, sans-serif; text-wrap: pretty; overflow-wrap: anywhere; }
+  [data-size="medium"] #text { font-size: 15.5px; }
+  [data-size="long"] #text { font-size: 13.5px; font-weight: 600; line-height: 1.32; }
+  #source { margin: 8px 0 0; font-size: 13px; line-height: 1.3; color: var(--dim); }
+}
+
+/* ---------- cari */
+[data-widget="cari"] {
+  #widget { padding: 0; border-radius: 28px; }
+  #pill, #pill:hover, body.open #pill { height: 56px; padding: 0 22px; border-radius: 28px; background: none; }
+  #pill:hover { background: color-mix(in srgb, var(--fg) 7%, transparent); }
+  #query { caret-color: var(--lit); } #query::placeholder { color: var(--dim); opacity: 1; }
+  #results { margin: 0; padding: 0 10px 10px; background: none; }
+  #results li[aria-selected="true"] { background: color-mix(in srgb, var(--fg) 12%, transparent); }
+}
+
+/* ---------- musik */
+[data-widget="musik"] {
+  #widget { grid-template-columns: 106px minmax(0, 1fr); gap: 16px; padding: 20px; }
+  #cover { width: 106px; height: 106px; border-radius: 14px; background: color-mix(in srgb, var(--fg) 12%, transparent); }
+  #placeholder { stroke: var(--dim); }
+  #title { margin-top: 0; font-size: 16px; font-weight: 700; }
+  #artist, #elapsed, #length, #source { color: var(--dim); }
+  #artist { font-size: 13.5px; } #progress { margin-top: 2px; }
+  #bar::before { background: var(--line); } #fill { background: var(--lit); }
+  :root.light& #app-icon { filter: invert(1); }
+  #controls { margin-top: 0; gap: 0; }
+  #controls button { color: var(--fg); width: 32px; height: 32px; } #controls svg { filter: none; }
+  #controls button:hover:not(:disabled) { background: color-mix(in srgb, var(--fg) 14%, transparent); }
+  #controls #toggle, #controls #toggle:hover:not(:disabled) { width: 36px; height: 36px; border-radius: 12px; background: var(--glow); color: var(--on-glow); }
+  #controls #toggle:hover:not(:disabled) { filter: brightness(1.1); }
+}
+
+/* ---------- dock */
+[data-widget="dock"] {
+  body.floating { --ink: var(--fg) !important; }
+  &:has(body.floating), &:has(body.floating) body { background: var(--card); }
+  #dock, body.floating #dock {
+    position: absolute; inset: auto 0 14px; margin-inline: auto; width: fit-content; height: 60px; max-width: calc(100% - 28px); padding: 0 12px 0 16px;
+    flex-direction: row; justify-content: start; align-items: center; gap: 4px; border-radius: 22px; background: var(--card); color: var(--fg); box-shadow: none;
+  }
+  #apps { display: flex; gap: 4px; min-width: 0; }
+  .app { flex: 0 1 44px; width: 44px; min-width: 32px; height: 44px; border-radius: 14px; }
+  .app:hover { background: color-mix(in srgb, currentColor 13%, transparent); }
+  .app.active, .app.active:hover { color: var(--on-glow); background: var(--glow); }
+  .app::before { left: 50%; top: auto; bottom: 3px; translate: -50%; width: 0; height: 3px; border-radius: 2px; opacity: 1; transition: width .2s ease; }
+  .app.running::before { width: 14px; height: 3px; } .app.active::before { width: 0; height: 3px; }
+  #status { display: contents; }
+  #status button { width: auto; min-width: 36px; min-height: 40px; padding: 0 6px !important; border-radius: 12px; }
+  #status button[data-panel="tray"] { margin-left: 14px; }
+  #start { order: -1; margin: 0 10px 0 0; color: var(--lit); } #start svg { width: 22px; height: 22px; }
+  #battery { display: flex !important; align-items: center; gap: 4px; } #battery.gone { display: none !important; } #battery svg { margin: 0; } #status span { opacity: 1; font-size: 13px; }
+  #unseen { left: 19px; color: var(--on-glow); background: var(--glow); }
+  #time { display: flex !important; align-items: center; margin: 0; } #time i { display: inline; font-weight: 700; } #time b { font-size: 17px; font-weight: 700; } #time span { margin: 0 0 0 8px; }
+  #desktop { position: relative; order: 9; flex: none; width: 16px; height: 36px; } #desktop::after, #desktop:hover::after, #desktop:focus-visible::after { width: 3px; height: 22px; } #desktop::after { opacity: .4; }
+}

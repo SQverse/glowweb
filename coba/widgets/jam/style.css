@@ -1,0 +1,29 @@
+#clock {
+  display: block; margin-left: -4px;
+  font-size: 88px; font-weight: 300; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+#clock b, #clock i { font-weight: inherit; font-style: normal; }
+#date i { font-style: normal; }
+#city, #dial { display: none; }  /* hanya di sebagian gaya */
+#sky { position: absolute; top: 4px; right: 12px; width: 136px; height: 92px; }
+
+#date { margin-top: 4px; font-size: 17px; }
+#hijri { font-size: 17px; opacity: .75; }
+
+/* Baris sholat berikutnya membesar sendiri, baris lain tetap kecil */
+#prayers { margin-top: 16px; padding: 0; list-style: none; }
+#prayers li {
+  display: grid; grid-template-columns: 1fr auto; align-items: baseline;
+  font-size: 16px; line-height: 1.65; opacity: .8;
+  transition: font-size .6s ease, opacity .6s ease;
+}
+#prayers li.past { opacity: .5; }
+#prayers li.next { font-size: 32px; line-height: 1.25; opacity: 1; }
+#prayers span:nth-child(2) { font-variant-numeric: tabular-nums; }
+#prayers .note { grid-column: 1 / -1; font-size: 15px; line-height: 1.2; padding-bottom: 8px; opacity: .8; }
+#prayers li:not(.next) .note { display: none; }
+
+#empty { margin-top: 16px; }
+
+@media (prefers-reduced-motion: reduce) { #prayers li { transition: none; } }

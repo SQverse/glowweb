@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glowsh: terminal Windows yang ikut membantu</title>
+<meta name="description" content="Tema, jadwal sholat, bantuan salah ketik, dan penjelasan error untuk PowerShell dan Command Prompt.">
+<link rel="icon" href="gambar/glow.svg" type="image/svg+xml">
+<script src="tema.js"></script>
+<link rel="stylesheet" href="gaya.css">
+<script src="langit.js" defer></script>
+<script src="pemandangan.js" defer></script>
+<script src="situs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="top">
+  <a class="home" href="index.html"><svg class="mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><circle cx="32" cy="32" r="28"/></svg>Glowsh</a>
+  <nav aria-label="Utama"><ul><li><a href="glowsh.html" aria-current="page">Terminal</a></li><li><a href="glowdesk.html">Desktop</a></li><li><a href="index.html#pasang">Pasang</a></li></ul></nav>
+</header>
+<main id="isi">
+
+<section class="cover">
+  <div class="scene" data-scene></div>
+  <div class="title"><svg class="mark" viewBox="0 0 64 64" width="120" height="120" aria-hidden="true"><path d="M22.287 5.739 39.794 32 22.287 58.261A28 28 0 0 1 22.287 5.739zM29.607 4.102A28 28 0 1 1 29.607 59.898L48.206 32z"/></svg><h1>Glowsh</h1></div>
+  <p class="lead">Terminal Windows yang enak dilihat, dan ikut membantu saat kamu salah ketik, ragu, atau ketemu error.</p>
+  <div class="command"><code id="cmd-ps">irm https://raw.githubusercontent.com/SQverse/glowsh/main/install.ps1 | iex</code><button type="button" command="--copy" commandfor="cmd-ps" aria-label="Salin perintah untuk PowerShell">Salin</button><span class="tip" role="status"></span></div>
+  <p class="fine" style="color:inherit">Untuk PowerShell. Dari Command Prompt, <a href="#cmd">pakai perintah ini</a>.</p>
+  <button type="button" class="pause" data-pause></button>
+</section>
+
+<section class="over">
+  <div class="window shell"><p class="bar-title">PowerShell</p><div class="greeting" data-greeting></div></div>
+  <p class="fine">Dibuat ulang untuk web. Kalendernya hari ini, sisanya contoh.</p>
+</section>
+
+<section class="block pair">
+  <h2>Yang menyambutmu di terminal baru</h2>
+  <dl class="list">
+    <div><dt>Jadwal sholat</dt><dd>Sesuai kotamu dengan metode Kemenag, dihitung tanpa internet.</dd></div>
+    <div><dt>Kalender</dt><dd>Tanggal Masehi dan Hijriah, libur nasional, dan bentuk bulan malam ini.</dd></div>
+    <div><dt>Kondisi laptop</dt><dd>RAM, disk, lama menyala, dan jumlah perintah hari ini.</dd></div>
+    <div><dt>Folder terakhir</dt><dd>Lengkap dengan branch git-nya. Kembali ke sana dengan <code>glowsh go 1</code>.</dd></div>
+    <div><dt>Quote harian</dt><dd>Lucu, hidup, agama, atau pengembangan diri.</dd></div>
+    <div><dt>Terlalu ramai?</dt><dd>Tiap panel bisa dimatikan sendiri-sendiri.</dd></div>
+  </dl>
+</section>
+
+<section class="block last">
+  <h2>Dibantu, tanpa pindah ke browser</h2>
+  <div class="helps">
+    <article><h3>Salah ketik</h3><p>Glowsh menebak perintah yang kamu maksud.</p><div class="window" data-world="neon tokyonight"><p class="bar-title">Terminal</p><pre><b>❯</b> gti status
+  Perintah 'gti' tidak dikenal.
+  Mungkin maksud kamu: <i>git</i>
+  Jalankan? [Y/n]</pre></div></article>
+    <article><h3>Perintah berbahaya</h3><p>Ada jeda sebelum sesuatu terhapus.</p><div class="window" data-world="merdeka senja"><p class="bar-title">Terminal</p><pre><b>❯</b> rm -rf node_modules
+  <i>[!]</i> Menghapus folder beserta SELURUH isinya. Tidak masuk Recycle Bin dan tidak bisa di-undo.
+  Tetap jalankan? [y/N]</pre></div></article>
+    <article><h3>Error yang membingungkan</h3><p>Dijelaskan penyebabnya, lalu cara membereskannya.</p><div class="window" data-world="ramadan laut"><p class="bar-title">Terminal</p><pre><b>❯</b> npm start
+  Error: listen EADDRINUSE: address already in use :::3000
+<b>❯</b> glowsh why
+  <i>Port sedang dipakai</i>
+  Port 3000 sudah dipakai program lain, biasanya server yang masih jalan di tab lain.
+  Coba ini:
+    1. Cari pemakainya: Get-NetTCPConnection -LocalPort 3000 | Select-Object OwningProcess
+    2. Hentikan: Stop-Process -Id &lt;OwningProcess&gt;</pre></div></article>
+    <article><h3>Perintah yang belum kamu kenal</h3><p>Arti perintah dan opsinya, dalam bahasa sehari-hari.</p><div class="window" data-world="tokyonight dracula"><p class="bar-title">Terminal</p><pre><b>❯</b> glowsh explain git push -u origin main
+  <i>git push</i>
+  Mengirim commit ke remote (misalnya GitHub).
+  Opsi yang dipakai:
+    -u         set upstream: ingat remote/branch untuk push berikutnya</pre></div></article>
+  </div>
+</section>
+
+<section class="answers">
+  <div class="pair">
+    <div><h2>Rekap setahun di terminal</h2><p class="lead">Perintah favorit, jam paling produktif, dan salah ketik yang terselamatkan. Bisa disimpan sebagai gambar untuk story.</p><p>Glowsh hanya mencatat nama perintah, misalnya <code>git push</code>, tidak pernah argumennya. Datanya tetap di laptopmu, dan pencatatannya berhenti dengan <code>glowsh stats off</code>.</p></div>
+    <div class="recap"><div class="window" data-world="tahunbaru neon"><p class="bar-title">glowsh wrapped (angka contoh)</p><div>
+      <span class="count">1.284</span>perintah kamu jalankan tahun ini
+      <ol><li><span>git</span><i style="--v:100%;--c:var(--a1)"></i><span>412x</span></li><li><span>npm</span><i style="--v:62%;--c:var(--a2)"></i><span>256x</span></li><li><span>cd</span><i style="--v:47%;--c:var(--a3)"></i><span>193x</span></li><li><span>code</span><i style="--v:28%;--c:var(--a4)"></i><span>115x</span></li></ol>
+      Jam paling produktif: 21:00<br>Salah ketik diselamatkan Glowsh: 37x<br>Kamu adalah: <b>Anak Malam</b>
+    </div></div></div>
+  </div>
+</section>
+
+<section class="block" id="tema">
+  <h2>Sepuluh tema, atau dari wallpapermu</h2>
+  <p class="lead">Ketik <code>glowsh wallpaper</code> dan temanya dibuat dari wallpaper sekarang. <code>glowsh auto on</code> mengganti pagi, senja, dan neon mengikuti jam.</p>
+  <fieldset class="strips" data-themes><legend>Klik satu, seluruh halaman ikut berubah.</legend><div></div></fieldset>
+  <p class="fine">Gambar pemandangannya khusus situs ini. Di laptopmu, Glowdesk tetap memakai wallpapermu sendiri.</p>
+</section>
+
+<section class="place" data-world="pagi senja" id="cmd">
+  <div class="scene" data-scene></div>
+  <div class="install" style="margin-top:0">
+    <div class="panel"><h2 style="font-size:36px">Dari Command Prompt</h2><div class="command"><code id="cmd-cmd">powershell -NoProfile -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/SQverse/glowsh/main/install.ps1 | iex"</code><button type="button" command="--copy" commandfor="cmd-cmd" aria-label="Salin perintah untuk Command Prompt">Salin</button><span class="tip" role="status"></span></div></div>
+    <div class="panel"><h2 style="font-size:36px">Kalau tidak cocok</h2><div class="command"><code id="cmd-un">glowsh uninstall</code><button type="button" command="--copy" commandfor="cmd-un" aria-label="Salin perintah uninstall">Salin</button><span class="tip" role="status"></span></div><p>Glowsh membuat cadangan sebelum mengubah apa pun, jadi tampilan lamamu kembali. Kodenya bisa dibaca di <a href="https://github.com/SQverse/glowsh">GitHub</a>.</p></div>
+  </div>
+  <footer>
+    <p>Glowsh: alat kecil untuk Windows yang lebih enak dilihat.</p>
+    <a href="https://github.com/SQverse/glowsh">Kode Glowsh di GitHub</a>
+  </footer>
+</section>
+</main>
+</body>
+</html>

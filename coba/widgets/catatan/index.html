@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id" data-widget="catatan">
+<head>
+<meta charset="utf-8">
+<title>Glowdesk catatan</title>
+<link rel="stylesheet" href="../bersama/dasar.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="widget">
+  <header>
+    <nav role="tablist" aria-label="Catatan">
+      <button role="tab" id="tab-tugas" data-tab="tugas" aria-controls="tugas">Tugas <span id="left"></span></button>
+      <button role="tab" id="tab-catatan" data-tab="catatan" aria-controls="catatan">Catatan</button>
+    </nav>
+    <span id="count" aria-hidden="true"></span>
+  </header>
+
+  <section id="tugas" role="tabpanel" aria-labelledby="tab-tugas">
+    <ul id="tasks"></ul>
+    <form id="add">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+      <input id="new" type="text" placeholder="Tambah tugas" aria-label="Tambah tugas" autocomplete="off" spellcheck="false">
+    </form>
+    <button id="clear" hidden></button>
+  </section>
+
+  <section id="catatan" role="tabpanel" aria-labelledby="tab-catatan" hidden>
+    <textarea id="note" placeholder="Tulis catatan di sini" aria-label="Catatan" spellcheck="false"></textarea>
+  </section>
+</main>
+<script src="../../coba.js"></script>
+<script src="../bersama/gaya.js"></script>
+<script src="../bersama/dasar.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

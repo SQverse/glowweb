@@ -1,0 +1,41 @@
+#widget { padding: 8px 16px; text-shadow: none; }
+
+#pill {
+  display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 16px;
+  border-radius: 20px; background: color-mix(in srgb, var(--ink) 16%, transparent);
+  transition: background .2s ease;
+}
+#pill:hover { background: color-mix(in srgb, var(--ink) 24%, transparent); }
+body.open #pill { background: color-mix(in srgb, var(--ink) 18%, var(--shade)); }
+#pill svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+#query {
+  flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: none;
+  font: inherit; color: inherit; background: none; caret-color: var(--accent);
+}
+#query::placeholder { color: inherit; opacity: .8; }
+/* Selagi tertutup, klik dan geser ditangani oleh widgetnya */
+body:not(.open) #query { pointer-events: none; }
+
+#results {
+  margin-top: 8px; padding: 6px; list-style: none;
+  border-radius: 20px; background: color-mix(in srgb, var(--ink) 10%, var(--shade));
+}
+#results li {
+  display: flex; justify-content: space-between; gap: 16px; align-items: center;
+  height: 36px; padding: 0 12px; border-radius: 14px;
+}
+#results li[aria-selected="true"] { background: color-mix(in srgb, var(--ink) 16%, transparent); }
+#results li span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#results li span + span { flex: none; font-size: 14px; opacity: .75; }
+
+/* Tombol sematkan: muncul di baris yang dipilih, tetap terlihat kalau sudah tersemat */
+#results .pin {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin: 0 -8px 0 -8px;
+  padding: 0; border: 0; border-radius: 6px; background: none; color: inherit; opacity: 0;
+}
+#results .pin svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#results li[aria-selected="true"] .pin { opacity: .7; }
+#results .pin.on { opacity: 1; }
+#results .pin.on svg { fill: currentColor; }
+#results .pin:hover { opacity: 1; background: color-mix(in srgb, var(--ink) 16%, transparent); }

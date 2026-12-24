@@ -1,0 +1,8 @@
+# glowwwshy.com
+
+Situs untuk Glowsh (tema terminal Windows) dan Glowdesk (widget dan dock untuk desktop Windows).
+Halaman biasa tanpa proses build: buka `index.html` langsung di browser.
+
+- `coba/` berisi widget Glowdesk asli yang bisa dicoba di situs. Setelah widget atau gaya di Glowdesk berubah, jalankan `python alat/bangun-coba.py` (folder `glowdesk` ada di sebelah folder ini).
+- `unduh/` berisi installer Glowdesk.
+- Lisensi huruf ada di samping berkas hurufnya.

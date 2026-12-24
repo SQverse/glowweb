@@ -1,0 +1,13 @@
+/* Cormorant Garamond, lisensi di huruf/LISENSI-cormorant.txt */
+@font-face {
+  font-family: Cormorant; font-style: italic; font-weight: 300 700;
+  src: url("../../../huruf/cormorant-garamond-latin-500-italic.woff2");
+}
+
+#widget {
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding-bottom: 12px; text-align: center; transition: opacity .35s ease;
+}
+#widget.fading { opacity: 0; }
+#text { font: italic 500 24px/1.2 Cormorant, Georgia, serif; text-wrap: balance; }
+#source { margin-top: 10px; color: var(--accent); }

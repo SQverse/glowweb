@@ -1,0 +1,79 @@
+/* Arloji: lingkaran di mana-mana. --plate adalah pelat jam, --arc busur yang terisi */
+@import url("huruf.css");
+:root { --plate: color-mix(in srgb, var(--fg) 4%, var(--bg)); --dim: color-mix(in srgb, var(--fg) 76%, var(--bg)); --track: color-mix(in srgb, var(--fg) 34%, var(--bg)); --lit: color-mix(in srgb, var(--glow) var(--mix), var(--fg)); }
+body { font: 400 16px/1.35 Jost, sans-serif; color: var(--fg); }
+#widget { padding: 0; text-shadow: none; mask-image: none; }
+#menu { background: var(--plate); } #menu button { color: var(--fg); border-radius: 20px; }
+
+/* Cincin: conic-gradient yang dilubangi tengahnya */
+[data-widget="cuaca"] #widget::before, [data-widget="catatan"] header::before {
+  content: ""; position: absolute; inset: 9px; border-radius: 50%;
+  background: conic-gradient(var(--lit) calc(var(--arc) * 1%), var(--track) 0);
+  mask: radial-gradient(closest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
+}
+[data-widget="jam"] {
+  #widget { display: grid; grid-template-rows: auto auto auto 1fr; padding: 4px 32px 4px 48px; }
+  #clock, #sky, #prayers, #city { display: none; }
+  #date, #hijri { color: var(--ink); text-shadow: 0 0 3px var(--shade), 0 0 8px var(--shade), 0 0 14px var(--shade); opacity: 1; }
+  #date { margin: 0; font-size: 40px; font-weight: 300; line-height: 1.15; } #hijri { font-size: 19px; }
+  #empty { margin: 0; color: var(--ink); text-shadow: 0 0 5px var(--shade), 0 0 8px var(--shade); }
+  #dial { display: block; grid-row: 4; align-self: end; width: 608px; height: 604px; overflow: visible; fill: none; stroke: var(--fg); stroke-linecap: round; }
+  .face { fill: var(--plate); stroke: none; } .track { stroke: var(--track); stroke-width: 6; } .passed { stroke: var(--lit); stroke-width: 6; }
+  .ticks { stroke-width: 1.5; opacity: .7; } .ticks .long { stroke-width: 4; }
+  text { fill: var(--fg); stroke: none; font-size: 18px; font-weight: 500; } .number { font-size: 44px; font-weight: 400; }
+  .label { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; } .label.next { font-size: 24px; font-weight: 600; }
+  .hour { stroke-width: 11; } .minute { stroke-width: 6; } .pin { fill: var(--lit); stroke: var(--bg); stroke-width: 3; }
+  .dot { stroke: var(--bg); stroke-width: 3; } .dot.past { fill: var(--lit); } .dot.later { fill: var(--fg); } .dot.next { fill: var(--bg); stroke: var(--lit); stroke-width: 6; }
+}
+[data-widget="cuaca"] {
+  #widget { --arc: var(--chance, 0); display: grid; place-content: center; justify-items: center; border-radius: 50%; background: var(--plate); text-align: center; }
+  #now { position: relative; max-width: 150px; } #scene, #place { display: none; }
+  #temperature { margin: 0; font-size: 60px; font-weight: 400; line-height: 1; } #condition { margin: 0; font-size: 16px; line-height: 1.2; }
+  #rain { position: relative; margin: 0; } #rain h2 { display: none; } #hours { display: block; margin: 0; } #hours li { display: none; } #hours li:first-child { display: block; font-weight: 400; font-size: 16px; line-height: 1.2; } #hours li:first-child::before { content: "hujan "; } #hours span { display: none; }
+}
+[data-widget="foto"] { #widget { padding: 6px; border-radius: 50%; background: var(--plate); } #frame { border-radius: 50%; } #message { padding: 0 34px; color: var(--fg); background: var(--plate); } }
+[data-widget="quotes"] {
+  #widget { justify-content: start; padding: 6px 4px; text-align: right; color: var(--ink); text-shadow: 0 0 3px var(--shade), 0 0 8px var(--shade), 0 0 14px var(--shade); }
+  #text { font: 300 34px/1.15 Jost, sans-serif; } [data-size="medium"] #text { font-size: 28px; } [data-size="long"] #text { font-size: 23px; font-weight: 400; line-height: 1.2; }
+  #source { margin-top: 8px; font-size: 18px; color: var(--ink); }
+}
+[data-widget="catatan"] {
+  body { padding: 0; }
+  #widget { display: grid; grid-template: auto 1fr / 1fr; margin-left: 64px; padding: 8px 26px 10px 80px; border: 0; border-radius: 32px 72px 72px 32px; background: var(--plate); overflow: visible; }
+  header::before { --arc: var(--done, 0); inset: auto; left: -57px; top: 50%; translate: 0 -50%; width: 114px; height: 114px; }
+  header::after { content: ""; position: absolute; z-index: -1; left: -64px; top: 50%; translate: 0 -50%; width: 128px; height: 128px; border-radius: 50%; background: var(--plate); }
+  #widget { isolation: isolate; }
+  #count { position: absolute; display: grid; place-items: center; left: -64px; top: 50%; translate: 0 -50%; width: 128px; height: 128px; font-size: 28px; font-weight: 500; }
+  nav { gap: 16px; } nav button { height: 30px; font-size: 18px; font-weight: 500; opacity: 1; color: var(--dim); } nav button[aria-selected="true"] { color: var(--lit); } #left { display: none; }
+  section { margin-top: 0; } #tasks li { min-height: 32px; } .check { width: 18px; height: 18px; border: 2px solid var(--lit); } .check svg { stroke: var(--bg); } li.done .check { background: var(--lit); opacity: 1; } li.done .text { opacity: 1; color: var(--dim); }
+  .text, #new, #note { font-size: 17px; caret-color: var(--lit); } #add { height: 34px; opacity: 1; color: var(--dim); } #add svg { width: 18px; height: 18px; padding: 1px; stroke: var(--lit); } #clear { opacity: 1; font-size: 14px; color: var(--dim); }
+}
+[data-widget="cari"] {
+  #widget { border-radius: 28px; background: var(--plate); }
+  #pill, #pill:hover, body.open #pill { height: 56px; padding: 0 24px; border-radius: 28px; background: none; font-size: 18px; } #pill:hover { background: color-mix(in srgb, var(--fg) 8%, transparent); }
+  #query { caret-color: var(--lit); } #query::placeholder { color: var(--dim); opacity: 1; }
+  #results { margin: 0; padding: 0 10px 12px; background: none; } #results li { border-radius: 18px; } #results li[aria-selected="true"] { background: color-mix(in srgb, var(--fg) 13%, transparent); }
+}
+/* Piringan hitam: sampulnya label di tengah */
+[data-widget="musik"] {
+  #widget { grid-template-columns: 116px minmax(0, 1fr); gap: 12px; padding: 0 26px 0 6px; border-radius: 64px; background: var(--plate); }
+  #cover { width: 116px; height: 116px; border-radius: 50%; border: 5px solid var(--track); background: color-mix(in srgb, var(--fg) 12%, var(--bg)); } #placeholder { stroke: var(--dim); }
+  #source { display: none; } #title { margin: 0; font-size: 18px; font-weight: 500; } #artist, #elapsed, #length { color: var(--dim); }
+  #progress { margin: 0; } #bar::before { background: var(--track); } #fill { background: var(--lit); } #controls { margin: 0; gap: 0; } #elapsed, #length { display: none; }
+  #controls button { width: 32px; height: 32px; color: var(--fg); } #controls svg { filter: none; } #controls button:hover:not(:disabled) { background: color-mix(in srgb, var(--fg) 14%, transparent); }
+  #controls #toggle, #controls #toggle:hover:not(:disabled) { width: 36px; height: 36px; margin: 0 8px; color: var(--bg); background: var(--lit); } #controls #toggle:hover:not(:disabled) { filter: brightness(1.1); }
+  body.idle #title { font-size: 15px; white-space: normal; } body.idle #artist { font-size: 12.5px; line-height: 1.25; }
+}
+[data-widget="dock"] {
+  body.floating { --ink: var(--fg) !important; }
+  #dock, body.floating #dock { padding: 16px 0 14px; color: var(--fg); background: none; box-shadow: none; } body.floating #dock { background: color-mix(in srgb, var(--fg) 12%, var(--bg)); }
+  #apps, #status { display: grid; justify-items: center; gap: 6px; }
+  .app, #status button { box-sizing: border-box; width: 46px; min-height: 0; height: 46px; padding: 0 !important; margin: 0; border: 3px solid var(--plate); border-radius: 50%; background: var(--plate); --size: 21px; }
+  .app:hover, #status button:hover { background: color-mix(in srgb, var(--fg) 20%, var(--bg)); }
+  .app::before { display: none; } .app.running { border-color: var(--track); } .app.active { border-color: var(--lit); }
+  #status svg { width: 19px; height: 19px; } #battery svg { margin: 0; } #battery span { display: none; } #status button[data-panel="tray"] svg { rotate: -90deg; }
+  #status #time { height: 58px; width: 58px; } #time b { font-size: 19px; font-weight: 500; line-height: 1; } #time span { display: none; }
+  #unseen { left: 24px; top: 2px; color: var(--bg); background: var(--lit); }
+  #desktop::after { opacity: .6; }
+  @media (max-height: 800px) { .app, #status button { width: 40px; height: 40px; } #apps, #status { gap: 4px; } }
+}

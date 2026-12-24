@@ -1,0 +1,14 @@
+#temperature { margin-left: -4px; font-size: 88px; font-weight: 300; line-height: 1; }
+#scene { position: absolute; top: 4px; right: 10px; width: 150px; height: 100px; }
+#condition { margin-top: 4px; font-size: 17px; }
+#place { font-size: 17px; opacity: .75; }
+
+#story { display: none; }  /* hanya di Koran */
+
+#rain { margin-top: 18px; }
+#rain h2 { font-size: 15px; font-weight: 400; opacity: .75; }
+#hours { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 8px; padding: 0; list-style: none; }
+#hours li { font-variant-numeric: tabular-nums; }
+#hours b { font-weight: inherit; }
+#hours li:first-child { font-weight: 600; }
+#hours span { display: block; font-size: 15px; font-weight: 400; opacity: .75; }

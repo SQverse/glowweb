@@ -1,0 +1,17 @@
+/* Huruf untuk gaya selain Cahaya. Semuanya berlisensi OFL; lisensinya di folder huruf/. */
+@font-face { font-family: Jakarta; font-weight: 200 800; src: url("huruf/jakarta.woff2"); }
+@font-face { font-family: Bodoni; font-weight: 400 900; src: url("huruf/bodoni.woff2"); }
+@font-face { font-family: Newsreader; font-weight: 200 800; src: url("huruf/newsreader.woff2"); }
+@font-face { font-family: Newsreader; font-style: italic; font-weight: 200 800; src: url("huruf/newsreader-i.woff2"); }
+@font-face { font-family: Barlowc; font-weight: 500; src: url("huruf/barlowc-500.woff2"); }
+@font-face { font-family: Barlowc; font-weight: 600; src: url("huruf/barlowc-600.woff2"); }
+@font-face { font-family: Jost; font-weight: 100 900; src: url("huruf/jost.woff2"); }
+@font-face { font-family: Dseg; font-weight: 700; src: url("huruf/dseg7.woff2"); }
+@font-face { font-family: Saira; font-weight: 100 900; src: url("huruf/saira.woff2"); }
+@font-face { font-family: Caveat; font-weight: 400 700; src: url("huruf/caveat.woff2"); }
+@font-face { font-family: Overpass; font-weight: 100 900; src: url("huruf/overpass.woff2"); }
+@font-face { font-family: Limelight; src: url("huruf/limelight.woff2"); }
+@font-face { font-family: Josefin; font-weight: 100 700; src: url("huruf/josefin.woff2"); }
+@font-face { font-family: Bangers; src: url("huruf/bangers.woff2"); }
+@font-face { font-family: Comicneue; font-weight: 400; src: url("huruf/comicneue-400.woff2"); }
+@font-face { font-family: Comicneue; font-weight: 700; src: url("huruf/comicneue-700.woff2"); }

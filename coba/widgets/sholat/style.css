@@ -1,0 +1,6 @@
+/* Hanya dipakai gaya yang memisahkan jadwal sholat dari jam; tampilannya di widgets/gaya/ */
+h1 { font-size: 16px; }
+#prayers { padding: 0; list-style: none; }
+#prayers span { font-variant-numeric: tabular-nums; }
+#course { display: none; }  /* hanya di Peta */
+[hidden] { display: none !important; }

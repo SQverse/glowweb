@@ -1,0 +1,96 @@
+/* Stasiun: papannya selalu gelap seperti papan asli, juga di tema terang */
+@import url("huruf.css");
+:root { --board: #131215; --cell: #26242a; --white: #f6f2ea; --soft: #bdb7ae; --lit: color-mix(in srgb, var(--glow) 82%, #fff); --rail: color-mix(in srgb, var(--glow) 88%, #000); --scene-ink: #f6f2ea; }
+body { font: 500 20px/1.25 Barlowc, sans-serif; color: var(--white); }
+#widget { padding: 14px 18px; border-radius: 8px; background: var(--board); text-shadow: none; mask-image: none; }
+#menu { background: var(--board); } #menu button { color: var(--white); }
+#menu button:hover, #menu button:focus-visible { background: rgb(255 255 255 / .15); }
+
+/* Huruf balik: satu kotak per huruf dengan lipatan di tengah */
+[data-widget="jam"] #clock b, [data-widget="sholat"] li b { position: relative; display: grid; place-items: center; font-weight: 600; line-height: 1; color: var(--white); background: var(--cell); }
+[data-widget="jam"] #clock b::after, [data-widget="sholat"] li b::after { content: ""; position: absolute; inset: 50% 0 auto; height: 1px; background: rgb(0 0 0 / .6); }
+@media (prefers-reduced-motion: no-preference) { b.flip { animation: flip .42s ease-in; } }
+@keyframes flip { from { transform: perspective(300px) rotateX(-88deg); } 70% { transform: perspective(300px) rotateX(12deg); } }
+
+[data-widget="jam"] {
+  #widget { display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 20px; padding: 0; border-radius: 0; background: none; }
+  #widget::before { content: ""; grid-area: 1 / 2 / 5 / 3; border-radius: 8px; background: var(--board); }
+  #clock { grid-area: 1 / 1 / 5 / 2; display: flex; gap: 14px; margin: 0; }
+  #clock span { display: flex; gap: 3px; } #clock i, #sky, #prayers, #empty { display: none; }
+  #clock b { width: 90px; height: 118px; border-radius: 8px; font-size: 118px; } #clock b::after { height: 2px; }
+  #date { grid-area: 2 / 2; margin: 0; padding-left: 20px; font-size: 22px; line-height: 1.15; } #date i { display: none; }
+  #weekday { display: block; font-size: 34px; font-weight: 600; color: var(--lit); }
+  #hijri { grid-area: 3 / 2; padding-left: 20px; font-size: 22px; line-height: 1.2; opacity: 1; color: var(--soft); }
+}
+[data-widget="sholat"] {
+  #widget { padding: 12px 18px 0; }
+  #heading { font-size: 0; margin-bottom: 8px; }
+  #heading::before { content: "Waktu\00a0"; } #heading::before, #heading::after { font-size: 19px; font-weight: 500; line-height: 1.2; color: var(--soft); }
+  #heading::before { content: "Waktu"; display: inline-block; width: 139px; } #heading::after { content: "Jadwal sholat"; }
+  #note { display: none; }
+  li { display: grid; grid-template-columns: 125px 200px 1fr; gap: 14px; } li + li { margin-top: 7px; }
+  li span { display: flex; gap: 2px; }
+  li b { width: 23px; height: 37px; border-radius: 3px; font-size: 27px; }
+  li.past b { color: #a8a29b; } li.next b { color: #131215; background: var(--lit); }
+}
+[data-widget="cuaca"] {
+  #widget { display: flex; flex-direction: column; justify-content: space-between; padding: 16px 20px; background: var(--glow); color: var(--on-glow); }
+  #temperature { margin: 0; font-size: 84px; font-weight: 600; line-height: .95; }
+  #scene { top: 16px; right: 20px; width: 135px; height: 90px; padding: 4px; border-radius: 6px; background: #131215; }
+  #widget:has(#temperature:empty) #scene { display: none; }
+  #condition, #place { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.2; opacity: 1; } #condition { margin-top: 6px; }
+  #rain { margin: 0; padding-top: 8px; border-top: 3px solid currentColor; } #rain h2 { display: none; }
+  #hours { margin: 0; } #hours li { font-size: 22px; font-weight: 600; line-height: 1.15; } #hours span { font-size: 17px; font-weight: 600; opacity: 1; }
+}
+[data-widget="foto"] { #widget { padding: 10px 10px 34px; border-radius: 3px; background: var(--white); } #frame { border-radius: 0; } #message { color: #131215; background: #e4dfd4; font-size: 18px; } }
+[data-widget="quotes"] {
+  #widget { flex-direction: row; justify-content: center; align-items: center; gap: 28px; padding: 0 40px; border-radius: 0; background: #0c0b0d; }
+  #text { font: 600 27px/1.1 Barlowc, sans-serif; color: var(--lit); white-space: nowrap; } [data-size="long"] #text { font-size: 24px; }
+  #source { margin: 0; font-size: 21px; color: var(--white); white-space: nowrap; }
+}
+[data-widget="catatan"] {
+  body { padding: 0; }
+  #widget { border: 0; border-radius: 8px; padding: 10px 18px 12px; background: var(--board); }
+  nav button { font-size: 24px; opacity: 1; color: var(--soft); } nav button[aria-selected="true"] { color: var(--lit); }
+  #left { height: 22px; font-size: 16px; font-weight: 600; border-radius: 4px; color: #131215; background: var(--lit); }
+  section { margin-top: 4px; } #tasks { counter-reset: task; } #tasks li { gap: 14px; min-height: 36px; counter-increment: task; }
+  .check { width: 28px; height: 28px; border: 0; border-radius: 4px; color: #131215; background: var(--lit); font-size: 20px; font-weight: 600; } .check svg { display: none; } .check::before { content: counter(task); }
+  li.done .check { background: #8d8780; opacity: 1; } li.done .text { opacity: 1; color: #b3ada6; }
+  .text, #new, #note { font-size: 22px; caret-color: var(--lit); }
+  #add { gap: 14px; opacity: 1; color: var(--soft); } #add svg { width: 30px; height: 30px; padding: 6px; stroke: var(--lit); } #clear { opacity: 1; font-size: 17px; color: var(--soft); }
+}
+[data-widget="cari"] {
+  #widget { padding: 0; }
+  #pill, #pill:hover, body.open #pill { height: 56px; border-radius: 8px; background: none; font-size: 22px; } #pill:hover { background: rgb(255 255 255 / .08); } #pill svg { color: var(--lit); }
+  #query { caret-color: var(--lit); } #query::placeholder { color: var(--soft); opacity: 1; }
+  #results { margin: 0; padding: 0 8px 10px; background: none; } #results li { border-radius: 4px; } #results li[aria-selected="true"] { color: #131215; background: var(--lit); } #results li span + span { font-size: 17px; opacity: 1; }
+}
+[data-widget="musik"] {
+  #widget { grid-template-columns: 78px minmax(0, 1fr); grid-template-rows: repeat(5, auto); align-content: space-between; align-items: center; gap: 0 14px; padding: 16px 18px 10px; }
+  #info { display: contents; } #cover { grid-area: 1 / 1 / 3 / 2; width: 78px; height: 78px; border-radius: 4px; background: var(--cell); } #placeholder { stroke: var(--soft); }
+  #source { grid-area: 1 / 2; align-self: end; height: 24px; font-size: 18px; color: var(--lit); } #title { grid-area: 2 / 2; align-self: start; margin: 0; font-size: 24px; font-weight: 600; line-height: 1.15; }
+  #artist { grid-area: 3 / 1 / 4 / 3; font-size: 19px; color: var(--soft); }
+  #progress { grid-column: 1 / 3; margin: 0; } #bar::before { background: #4a464f; } #fill { background: var(--lit); }
+  #controls { grid-column: 1 / 3; margin: 0; } #controls button { color: var(--white); border-radius: 4px; } #controls svg { filter: none; } #elapsed, #length { font-size: 18px; color: var(--soft); }
+  #controls button:hover:not(:disabled) { background: rgb(255 255 255 / .15); }
+  #controls #toggle, #controls #toggle:hover:not(:disabled) { width: 44px; height: 36px; color: #131215; background: var(--lit); } #controls #toggle:hover:not(:disabled) { filter: brightness(1.1); }
+  body.idle #title { font-size: 21px; white-space: normal; } body.idle #artist { align-self: start; }
+}
+/* Jalur kereta: garisnya menyambung antar aplikasi. Lingkaran kosong = tutup, penuh = jalan, besar = sedang dipakai */
+[data-widget="dock"] {
+  body.floating { --ink: #131215 !important; }
+  #dock, body.floating #dock { flex-direction: row; align-items: center; justify-content: start; padding: 0 16px 0 24px; color: #131215; background: var(--white); box-shadow: none; }
+  #apps { flex: 1; min-width: 0; display: flex; justify-content: center; }
+  .app { flex: 0 1 100px; width: 100px; min-width: 40px; height: 80px; padding-top: 13px; align-content: start; } .app:hover { background: rgb(0 0 0 / .08); }
+  .app::before, .app.running::before, .app.active::before { left: 0; right: 0; top: auto; bottom: 18px; width: auto; height: 6px; border-radius: 0; opacity: 1; background: var(--rail); }
+  .app:first-child::before { left: 50%; } .app:last-child::before { right: 50%; }
+  .app::after { content: ""; position: absolute; left: 50%; bottom: 13px; translate: -50%; box-sizing: border-box; width: 16px; height: 16px; border: 4px solid #131215; border-radius: 50%; background: var(--white); }
+  .app.running::after { background: #131215; } .app.active::after { bottom: 10px; width: 22px; height: 22px; border-width: 6px; background: var(--white); }
+  #status { display: contents; }
+  #status button { width: auto; min-width: 38px; min-height: 48px; padding: 0 6px !important; border-radius: 6px; }
+  #start { order: -1; margin: 0; } #start svg { width: 24px; height: 24px; }
+  #battery { display: flex !important; align-items: center; gap: 4px; } #battery.gone { display: none !important; } #battery svg { margin: 0; } #status span { font-size: 19px; opacity: 1; }
+  #unseen { left: 20px; top: 8px; border-radius: 4px; font-size: 13px; color: var(--white); background: #131215; }
+  #time { display: flex !important; align-items: center; margin: 0; } #time i { display: inline; font-size: 32px; font-weight: 600; } #time b { font-size: 32px; font-weight: 600; } #time span { margin: 0 0 0 10px; }
+  #desktop { position: relative; order: 9; flex: none; width: 14px; height: 48px; margin-left: 6px; } #desktop::after, #desktop:hover::after, #desktop:focus-visible::after { width: 3px; height: 28px; } #desktop::after { opacity: .4; }
+}

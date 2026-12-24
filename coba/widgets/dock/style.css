@@ -1,0 +1,73 @@
+/* Di atas aplikasi dock berlatar solid; di desktop wallpaper-nya yang terlihat */
+#dock {
+  position: relative; height: 100%; padding: 18px 0 10px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+body.floating { --ink: #fff !important; }
+body.floating #backdrop { display: none; }
+body.floating #dock { color: #fff; background: #111; box-shadow: inset -1px 0 rgb(255 255 255 / .12); }
+
+button { border: 0; padding: 0; font: inherit; color: inherit; background: none; outline: none; }
+button:focus-visible { background: color-mix(in srgb, currentColor 18%, transparent); }
+svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+svg.solid, .dot, .level, .speaker { fill: currentColor; }
+svg.solid, .dot, .level { stroke: none; }
+
+/* --size diatur main.js dari jarak kursor; tetangganya ikut bergeser memberi ruang */
+.app {
+  position: relative; display: grid; place-items: center; width: 100%;
+  height: calc(var(--size, 24px) + 18px); transition: height .13s ease-out;
+}
+.app > svg, .app > img, .app > .glyph {
+  width: var(--size, 24px); height: var(--size, 24px);
+  transition: width .13s ease-out, height .13s ease-out;
+}
+.app img { object-fit: contain; }
+.glyph { background: currentColor; mask: center / contain no-repeat var(--icon); }
+.glyph.letter { display: grid; place-items: center; mask: none; border-radius: 22%; color: inherit; background: color-mix(in srgb, currentColor 22%, transparent); }
+
+/* Penanda di tepi: pendek = sedang jalan, panjang = sedang dipakai */
+.app::before {
+  content: ""; position: absolute; left: 0; width: 3px; height: 0; border-radius: 0 3px 3px 0;
+  background: currentColor; opacity: .55; transition: height .2s ease;
+}
+.app.running::before { height: 6px; }
+.app.active::before { height: 20px; opacity: 1; background: var(--accent); }
+.app.dragging { opacity: .55; }
+
+#status { display: grid; justify-items: center; gap: 2px; }
+#status button { display: grid; justify-items: center; align-content: center; width: 44px; min-height: 36px; border-radius: 12px; transition: background .15s ease; }
+#status button:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+#status svg { width: 20px; height: 20px; }
+#status span { font-size: 12px; opacity: .8; }
+#battery { padding: 6px 0 !important; }
+#battery svg { width: 24px; height: 24px; margin-bottom: -2px; }
+
+#time { margin-top: 8px; padding: 8px 0 !important; }
+#start { margin-top: 6px; min-height: 44px; }
+#time i { display: none; font-style: normal; }
+#time b { font-size: 24px; font-weight: 300; line-height: 1.05; font-variant-numeric: tabular-nums; }
+#time span { margin-top: 4px; }
+
+/* Tampilkan desktop: strip tipis di ujung atas dock, seperti di pojok taskbar Windows */
+#desktop {
+  position: absolute; left: 0; top: 0; width: 100%; height: 12px; border-radius: 0;
+  display: grid; place-items: center; transition: background .15s ease;
+}
+#desktop::after { content: ""; width: 22px; height: 2px; border-radius: 2px; background: currentColor; opacity: .25; transition: opacity .15s ease, width .15s ease; }
+#desktop:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+#desktop:hover::after, #desktop:focus-visible::after { opacity: .7; width: 32px; }
+
+/* Jumlah notifikasi yang belum dilihat */
+#notifications { position: relative; }
+#unseen {
+  position: absolute; top: 4px; left: 25px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 8px;
+  font-size: 10px; font-weight: 600; line-height: 15px; text-align: center; color: #111; background: var(--accent);
+}
+
+.weak { opacity: .28; }
+.gone { display: none; }
+.low .level { fill: #FF6B5E; }
+.charging .level { fill: #62D98B; }
+
+@media (prefers-reduced-motion: reduce) { .app, .app > *, .app::before, #desktop, #desktop::after { transition: none; } }
