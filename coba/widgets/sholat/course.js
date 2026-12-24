@@ -15,7 +15,7 @@ const course = (() => {
       ${prayers.map(({ name, at, state }) => {
         const m = minutes(at), left = m < noon - 60, top = Math.abs(m - noon) <= 60;
         return `<circle class="stop ${state}" cx="${x(m)}" cy="${y(m)}" r="${state === "next" ? 8 : 5.5}"/>
-          <text class="${state}" x="${x(m) + (top ? 0 : left ? -14 : 14)}" y="${y(m) + (top ? -13 : 4)}" text-anchor="${top ? "middle" : left ? "end" : "start"}">${name} <tspan>${clock(at)}</tspan></text>`;
+          <text class="${state}" x="${x(m) + (top ? 0 : left ? -14 : 14)}" y="${y(m) + (top ? -13 : 4)}" text-anchor="${top ? "middle" : left ? "end" : "start"}">${prayerName(name)} <tspan>${clock(at)}</tspan></text>`;
       }).join("")}
       <path class="here" d="M${x(here)} ${y(here) + 3}l-8 13v9h16v-9z"/>`;
   }

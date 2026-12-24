@@ -12,6 +12,8 @@ body { font: 400 16px/1.42 Newsreader, serif; color: var(--fg); }
   #weekday, #clock { font: 700 92px/1 Bodoni, serif; letter-spacing: -.03em; }
   #weekday { grid-area: 1 / 1 / 2 / 3; }
   #clock { grid-area: 1 / 1 / 2 / 4; justify-self: end; margin: 0; color: var(--lit); }
+  /* Nama hari Inggris lebih panjang (Wednesday), jadi lebih kecil dan duduk di garis yang sama dengan jamnya */
+  &:lang(en) #weekday { font-size: 58px; } &:lang(en) :is(#weekday, #clock) { align-self: baseline; }
   #clock i { font-size: 0; } #clock i::before { content: "."; font-size: 92px; }
   #day, #hijri, #city { display: block; grid-row: 2; padding: 6px 0; font-size: 16px; opacity: 1; border-top: 4px double var(--fg); border-bottom: 1px solid var(--fg); }
   #hijri { text-align: center; } #city { text-align: right; min-height: 0; }

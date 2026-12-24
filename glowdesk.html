@@ -9,6 +9,14 @@
 <link rel="alternate" hreflang="id" href="https://glowwwshy.com/glowdesk.html">
 <link rel="alternate" hreflang="en" href="https://glowwwshy.com/en/glowdesk.html">
 <link rel="alternate" hreflang="x-default" href="https://glowwwshy.com/en/glowdesk.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Glowsh">
+<meta property="og:title" content="Glowdesk, desktop yang ikut menjalani harimu">
+<meta property="og:url" content="https://glowwwshy.com/glowdesk.html">
+<meta property="og:image" content="https://glowwwshy.com/gambar/bagikan-id.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="gambar/glow.svg" type="image/svg+xml">
 <script src="tema.js"></script>
 <link rel="stylesheet" href="gaya.css">
@@ -29,51 +37,52 @@
 <section class="cover">
   <div class="scene" data-scene></div>
   <div class="title"><svg class="mark" viewBox="0 0 64 64" width="120" height="120" aria-hidden="true"><path d="M4.765 38.500A28 28 0 1 1 59.235 38.500zM7.470 45.500h49.060A28 28 0 0 1 7.470 45.500z"/></svg><h1>Glowdesk</h1></div>
-  <p class="lead">Widget dan dock yang menyatu dengan wallpapermu, jadi desktop ikut berguna sebelum ada aplikasi yang dibuka.</p>
-  <div class="actions"><a class="solid" href="unduh/Glowdesk-0.9.0-Setup.exe" download>Unduh Glowdesk</a><a class="plain" href="#langkah">Cara memasang</a></div>
-  <p class="fine" style="color:inherit">Versi uji 0.9.0, 13 MB. Dicoba di Windows 10 22H2.</p>
+  <p class="lead">Jam, cuaca, lagu, catatan, dan dock yang larut di wallpapermu, seolah memang lahir di sana.</p>
+  <div class="actions"><a class="solid" href="unduh/Glowdesk-0.10.0-Setup.exe" download>Unduh Glowdesk</a><a class="plain" href="#langkah">Cara memasang</a></div>
+  <p class="fine" style="color:inherit">Versi uji 0.10.0, 13 MB. Dicoba di Windows 10 22H2.</p>
   <button type="button" class="pause" data-pause></button>
 </section>
 
 <figure class="over"><img src="gambar/pengaturan-1000.webp" srcset="gambar/pengaturan-1000.webp 1000w, gambar/pengaturan-2000.webp 2000w" sizes="90vw" width="1000" height="600" fetchpriority="high" alt="Jendela Pengaturan Glowdesk: miniatur desktop di kiri, sakelar tiap widget di kanan"></figure>
-<p class="fine" style="margin-inline:var(--side)">Nyalakan, matikan, dan geser semua widget dari satu miniatur desktop.</p>
+<p class="fine" style="margin-inline:var(--side)">Satu miniatur untuk seluruh desktopmu. Klik widgetnya untuk menyalakan, geser untuk memindahkan.</p>
 
 <section class="block" id="gaya" style="padding-bottom:var(--gap)">
-  <div class="head-row"><h2>Sembilan gaya untuk desktop yang sama</h2><button type="button" class="pause" data-pause></button></div>
+  <div class="head-row"><h2>Sembilan wajah untuk desktop yang sama</h2><button type="button" class="pause" data-pause></button></div>
   <p class="lead">Letak, huruf, dan bentuknya ikut berganti, begitu juga sisi dock-nya. Widget di layar ini asli dengan data contoh, jadi klik saja.</p>
   <div class="desktop" data-desktop>
     <fieldset class="styles"><legend>Gaya</legend><div></div></fieldset>
     <p class="about" role="status"></p>
     <div class="screen"><div class="stage"></div></div>
     <p class="fine slide">Geser layarnya ke samping untuk melihat sisi lainnya.</p>
+    <p class="fine note">Tiap gaya menaruh dock di tepi yang berbeda. Di desktop kosong, dock gaya Cahaya dan Arloji tembus ke wallpaper; di sini dibuat pekat supaya mudah dilihat.</p>
     <fieldset class="colors" data-colors><legend>Warna</legend><div></div></fieldset>
   </div>
 </section>
 
 <section class="place" data-world="laut senja" style="margin-top:0">
   <div class="scene" data-scene data-no-sun></div>
-  <div class="head-row"><h2>Tujuh widget, pilih yang perlu</h2><button type="button" class="pause" data-pause></button></div>
+  <div class="head-row"><h2>Tujuh teman kecil di atas wallpapermu</h2><button type="button" class="pause" data-pause></button></div>
   <div class="wall">
-    <article class="w1"><div data-widget="jam" class="jam"></div><h3>Jam</h3><p>Tanggal Masehi dan Hijriah, dan sholat yang berikutnya.</p></article>
-    <article class="w2"><div data-widget="cuaca" class="cuaca"></div><h3>Cuaca</h3><p>Klik untuk melihat gambar cuaca lainnya.</p></article>
-    <article class="w3"><div data-widget="foto" class="foto"></div><h3>Foto</h3><p>Acak dari satu folder pilihanmu. Klik untuk ganti.</p></article>
+    <article class="w1"><div data-widget="jam" class="jam"></div><h3>Jam</h3><p>Matahari ikut berjalan di atasnya, bersama tanggal Hijriah dan sholat berikutnya.</p></article>
+    <article class="w2"><div data-widget="cuaca" class="cuaca"></div><h3>Cuaca</h3><p>Hujan di luar, hujan juga di sini. Klik untuk mencoba langit lain.</p></article>
+    <article class="w3"><div data-widget="foto" class="foto"></div><h3>Foto</h3><p>Kenangan acak dari satu folder pilihanmu. Klik untuk berganti.</p></article>
     <article class="w4"><div data-widget="cari" class="cari"></div><h3>Cari</h3><p>Aplikasi, file, atau Google dari satu kotak. Coba ketik.</p></article>
-    <article class="w5"><div data-widget="musik" class="musik"></div><h3>Musik</h3><p>Ikut lagu yang sedang diputar, lengkap dengan tombolnya.</p></article>
-    <article class="w6"><div data-widget="catatan" class="catatan"></div><h3>Catatan</h3><p>Tugas dan catatan bebas, disimpan di laptop ini saja.</p></article>
-    <article class="w7"><div data-widget="quotes" class="quotes"></div><h3>Quotes</h3><p>Satu kutipan setiap hari, sama dengan yang di Glowsh.</p></article>
+    <article class="w5"><div data-widget="musik" class="musik"></div><h3>Musik</h3><p>Lagu yang sedang menemanimu, lengkap dengan tombolnya.</p></article>
+    <article class="w6"><div data-widget="catatan" class="catatan"></div><h3>Catatan</h3><p>Hal kecil yang takut terlupa, disimpan di laptop ini saja.</p></article>
+    <article class="w7"><div data-widget="quotes" class="quotes"></div><h3>Quotes</h3><p>Satu kalimat untuk satu hari, sama dengan yang di Glowsh.</p></article>
   </div>
 </section>
 
 <section class="answers">
   <div class="pair">
-    <div><h2>Dock yang tahu kapan menyingkir</h2><p class="lead">Lengkap dengan pin, notifikasi, kalender, WiFi, Bluetooth, volume, dan baterai. Saat ada aplikasi terbuka, dock bersembunyi sampai kursor menyentuh tepi layar.</p><div class="actions"><button type="button" class="solid" data-open-app>Buka aplikasi</button></div></div>
-    <div class="mini" data-hide-dock><div></div><div class="strip" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 7 5 5-5 5M12.500 17H19"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 18a4 4 0 0 1-.3-8 5.500 5.500 0 0 1 10.500 1.600A3.300 3.300 0 0 1 17 18z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.500V6.500l10-2v11"/><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.500h12v10l-5 5H6zM13 19.500v-5h5"/></svg></div><div class="app" aria-hidden="true"><b>Aplikasi terbuka</b><i style="width:86%"></i><i style="width:94%"></i><i style="width:62%"></i><i style="width:78%"></i></div></div>
+    <div><h2>Dock yang menepi saat kamu bekerja</h2><p class="lead">Pin, notifikasi, kalender, WiFi, Bluetooth, volume, dan baterai tinggal di satu tepi layar. Saat ada aplikasi terbuka, dock bersembunyi, lalu kembali begitu kursor menyentuh tepinya.</p><div class="actions"><button type="button" class="solid" data-open-app>Buka aplikasi</button></div></div>
+    <div class="mini" data-hide-dock><div></div><div class="strip" aria-hidden="true"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6.500h6l2 2.500h9v9.500h-17z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c5 5 5 11 0 16M12 4c-5 5-5 11 0 16"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 7 5 5-5 5M12.500 17H19"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.500V6.500l10-2v11"/><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.500h12v10l-5 5H6zM13 19.500v-5h5"/></svg></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.500 2 6.500H4S6 15 6 10zM10 20a2.200 2.200 0 0 0 4 0"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 9.500a13.500 13.500 0 0 1 19 0M5.800 13a8.800 8.800 0 0 1 12.400 0M9 16.400a4.300 4.300 0 0 1 6 0M12 19.500v.1"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="18" height="10" rx="3"/><path d="M22.300 10.500v3M5.500 12h8" /></svg><time data-dock-time></time></div></div><div class="app" aria-hidden="true"><b>Aplikasi terbuka</b><i style="width:86%"></i><i style="width:94%"></i><i style="width:62%"></i><i style="width:78%"></i></div><button type="button" class="edge" aria-expanded="false" hidden><span>Dock-nya di balik tepi ini</span></button></div>
   </div>
 </section>
 
 <section class="block" data-world="dracula tahunbaru" style="padding-bottom:var(--gap)">
-  <h2>Alt+Tab bergeser seperti di HP</h2>
-  <p class="lead">Jendela tampil sebagai kartu, isinya tetap bergerak. Fitur ini dan dock mati di awal, jadi kamu yang menyalakannya.</p>
+  <h2>Alt+Tab yang mengalir seperti di HP</h2>
+  <p class="lead">Setiap jendela jadi kartu, dan isinya tetap bergerak. Fitur ini dan dock mati di awal, jadi kamu yang memutuskan kapan menyalakannya.</p>
   <div class="deck" data-deck>
     <figure data-name="Terminal"><pre><b>❯</b> git status
   On branch <i>main</i>
@@ -93,22 +102,60 @@
 </section>
 
 <section class="block last" id="tema">
-  <h2>Warnanya sama dengan Glowsh</h2>
+  <h2>Satu warna, dari desktop sampai terminal</h2>
   <p class="lead">Kalau Glowsh juga terpasang, warna, kota, dan quotes di Glowdesk mengikutinya. Tanpa Glowsh pun bisa, semuanya diatur dari Pengaturan.</p>
-  <fieldset class="strips" data-themes><legend>Klik satu, seluruh halaman ikut berubah.</legend><div></div></fieldset>
+  <fieldset class="strips" data-themes><legend>Klik satu langit, dan seluruh halaman ikut berganti warna.</legend><div></div></fieldset>
   <p class="fine">Gambar pemandangannya khusus situs ini. Di laptopmu, Glowdesk tetap memakai wallpapermu sendiri.</p>
 </section>
 
-<section class="place morning" data-world="pagi senja" id="langkah">
+<section class="answers" id="langkah">
+  <h2>Dari unduhan sampai desktop baru</h2>
+  <p class="lead">Empat langkah, tanpa izin admin. Gambarnya dibuat ulang untuk web, supaya kamu tahu tombol mana yang perlu ditekan.</p>
+  <ol class="walk">
+    <li><div><h3>Unduh, lalu buka</h3><p>File-nya kecil, 13 MB. Kalau browser menahannya, pilih <strong>Keep</strong> atau <strong>Simpan</strong>, lalu klik file-nya di daftar unduhan.</p><div class="actions"><a class="solid" href="unduh/Glowdesk-0.10.0-Setup.exe" download>Unduh Glowdesk</a></div></div>
+      <div class="shot" aria-hidden="true"><div class="saved"><svg class="mark" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path d="M4.765 38.500A28 28 0 1 1 59.235 38.500zM7.470 45.500h49.060A28 28 0 0 1 7.470 45.500z"/></svg><p><b>Glowdesk-0.10.0-Setup.exe</b><span>13 MB, selesai diunduh</span></p><i class="press">Buka file</i></div></div></li>
+    <li><div><h3>Jawab pertanyaan Windows</h3><p>Glowdesk belum punya sertifikat penerbit, jadi Windows bisa menampilkan layar biru ini. Klik <strong>More info</strong>, lalu <strong>Run anyway</strong>. Di Windows berbahasa Indonesia, letak tombolnya sama.</p></div>
+      <div class="shot two" aria-hidden="true"><div class="guard"><b>Windows protected your PC</b><p>Microsoft Defender SmartScreen prevented an unrecognized app from starting.</p><u class="press">More info</u><div><i>Don't run</i></div></div><div class="guard"><b>Windows protected your PC</b><p>App: Glowdesk-0.10.0-Setup.exe<br>Publisher: Unknown publisher</p><div><i class="press">Run anyway</i><i>Don't run</i></div></div></div></li>
+    <li><div><h3>Pilih bahasa, lalu pasang</h3><p>Pilih <strong>Indonesia</strong> atau <strong>English</strong>, klik OK, lalu <strong>Pasang</strong>. Bahasa itu juga dipakai Glowdesk, dan bisa diganti lagi di Pengaturan.</p></div>
+      <div class="shot two" aria-hidden="true"><div class="setup"><p>Select Setup Language</p><div>Select the language to use during the installation.<span class="pick">Indonesia</span></div><div class="row-end"><i class="press">OK</i><i>Cancel</i></div></div><div class="setup"><p>Pasang Glowdesk 0.10.0</p><div><b>Siap dipasang</b>Klik Pasang untuk mulai. Taskbar dan setelan Windows tidak diubah.</div><div class="row-end"><i class="press">Pasang</i><i>Batal</i></div></div></div></li>
+    <li><div><h3>Susun desktopmu</h3><p>Layar perkenalan terbuka sendiri dan menemanimu lewat enam bagian. Setiap pilihan langsung terlihat di desktop, dan semuanya bisa diubah lagi nanti.</p></div>
+      <dl class="shot six"><div><dt>Gaya</dt><dd>Letak, huruf, dan bentuk desktopmu.</dd></div><div><dt>Widget</dt><dd>Nyalakan yang kamu perlukan saja.</dd></div><div><dt>Warna</dt><dd>Satu warna untuk widget, dock, dan menu.</dd></div><div><dt>Dock</dt><dd>Nyalakan kalau ingin menggantikan taskbar.</dd></div><div><dt>Lokasi</dt><dd>Kotamu, untuk cuaca dan jadwal sholat.</dd></div><div><dt>Umum</dt><dd>Bahasa, dan jalan sendiri saat laptop menyala.</dd></div></dl></li>
+  </ol>
+</section>
+
+<section class="block last" id="rapi">
+  <div class="tidy" data-tidy>
+    <div>
+      <h2>Beri wallpapermu ruang bernapas</h2>
+      <p class="lead">Satu saran sebelum kamu mulai: sembunyikan semua ikon di desktop. Glowdesk paling cantik di atas wallpaper yang lapang.</p>
+      <ol class="steps">
+        <li>Klik kanan di tempat kosong di desktop.</li>
+        <li>Pilih <strong>View</strong>, atau <strong>Tampilan</strong>.</li>
+        <li>Klik <strong>Show desktop icons</strong>, atau <strong>Tampilkan ikon desktop</strong>, sampai centangnya hilang.</li>
+      </ol>
+      <div class="actions"><button type="button" class="solid" data-tidy-button>Sembunyikan ikonnya</button></div>
+      <p class="fine">File-mu tidak terhapus. Semuanya tetap ada di folder Desktop, dan ikonnya kembali dengan langkah yang sama. Untuk membuka aplikasi, cari namanya di widget Cari, sematkan di dock, atau pakai Start seperti biasa.</p>
+    </div>
+    <div class="mini" data-world="senja laut"><div class="scene" data-scene data-no-sun></div><div data-widget="jam" class="jam"></div><div data-widget="cuaca" class="cuaca"></div><div data-widget="musik" class="musik"></div><div data-widget="catatan" class="catatan"></div><div class="strip" aria-hidden="true"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6.500h6l2 2.500h9v9.500h-17z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c5 5 5 11 0 16M12 4c-5 5-5 11 0 16"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 7 5 5-5 5M12.500 17H19"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.500V6.500l10-2v11"/><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.500h12v10l-5 5H6zM13 19.500v-5h5"/></svg></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.500 2 6.500H4S6 15 6 10zM10 20a2.200 2.200 0 0 0 4 0"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 9.500a13.500 13.500 0 0 1 19 0M5.800 13a8.800 8.800 0 0 1 12.400 0M9 16.400a4.300 4.300 0 0 1 6 0M12 19.500v.1"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="18" height="10" rx="3"/><path d="M22.300 10.500v3M5.500 12h8" /></svg><time data-dock-time></time></div></div><div class="icons" aria-hidden="true"></div><div class="menu" aria-hidden="true"></div></div>
+  </div>
+</section>
+
+<section class="place morning" data-world="pagi senja" id="sesudah">
   <div class="scene" data-scene></div>
   <div class="install" style="margin-top:0">
-    <div class="panel"><h2 style="font-size:44px">Memasang</h2>
-      <ol class="steps"><li>Unduh lalu buka file Setup-nya.</li><li>Windows mungkin menampilkan "Windows protected your PC", karena Glowdesk belum punya sertifikat penerbit. Klik <strong>More info</strong>, lalu <strong>Run anyway</strong>.</li><li>Klik <strong>Pasang</strong>, lalu pilih gaya, widget, dan warna di layar perkenalan.</li></ol>
-      <div class="actions"><a class="solid" href="unduh/Glowdesk-0.9.0-Setup.exe" download>Unduh Glowdesk</a></div></div>
-    <div class="panel"><h2 style="font-size:44px">Melepas</h2><p>Buka Settings Windows, bagian Apps, pilih Glowdesk, lalu Uninstall. Taskbar asli kembali. Catatan dan pilihanmu tetap ada di folder <code>%LOCALAPPDATA%\Glowdesk</code>, hapus sendiri kalau tidak perlu.</p></div>
+    <div class="panel"><h2 style="font-size:44px">Sesudah terpasang</h2>
+      <dl class="list">
+        <div><dt>Buka Pengaturan</dt><dd>Klik kanan widget mana saja, lalu pilih Pengaturan.</dd></div>
+        <div><dt>Pindahkan widget</dt><dd>Geser langsung di desktop. Letaknya diingat untuk tiap gaya.</dd></div>
+        <div><dt>Ganti taskbar</dt><dd>Di Pengaturan, bagian Dock. Matikan lagi, dan taskbar Windows kembali.</dd></div>
+        <div><dt>Selalu siap</dt><dd>Di bagian Umum, nyalakan jalan otomatis saat laptop dinyalakan.</dd></div>
+        <div><dt>Perbarui</dt><dd>Unduh versi terbaru dari halaman ini dan pasang seperti biasa. Pilihan dan catatanmu tetap ada.</dd></div>
+        <div><dt>Istirahatkan</dt><dd>Klik kanan widget, lalu pilih Matikan Glowdesk. Buka lagi dari Start.</dd></div>
+      </dl></div>
+    <div class="panel"><h2 style="font-size:44px">Melepas</h2><p>Buka Settings Windows, bagian Apps, pilih Glowdesk, lalu Uninstall. Taskbar asli kembali seperti sebelum kalian bertemu.</p><p> Catatan dan pilihanmu tetap ada di folder <code>%LOCALAPPDATA%\Glowdesk</code>, hapus sendiri kalau tidak perlu.</p></div>
   </div>
   <footer>
-    <p>Glowsh: alat kecil untuk Windows yang lebih enak dilihat.</p>
+    <p>Glowsh: alat kecil untuk Windows yang lebih hangat dipandang.</p>
     <a href="https://github.com/SQverse/glowsh">Kode Glowsh di GitHub</a>
   </footer>
 </section>

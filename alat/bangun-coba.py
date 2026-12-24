@@ -14,7 +14,7 @@ SITE = Path(__file__).resolve().parent.parent
 APP = Path(sys.argv[1]) if len(sys.argv) > 1 else SITE.parent / "glowdesk"
 OUT = SITE / "coba"
 WIDGETS = ("jam", "sholat", "cuaca", "quotes", "foto", "cari", "musik", "catatan", "dock")
-SHARED = ("dasar.css", "dasar.js", "gaya.js", "langit.js", "sholat.js")
+SHARED = ("dasar.css", "dasar.js", "bahasa.js", "gaya.js", "langit.js", "sholat.js")
 ICONS = ("folder", "googlechrome", "code", "terminal", "whatsapp", "spotify", "discord")
 WIDTH, HEIGHT = 1536, 864  # layar 1920 x 1080 di skala 125%
 
@@ -28,7 +28,7 @@ for name in WIDGETS:
     shutil.copytree(APP / "widgets" / name, OUT / "widgets" / name, ignore=shutil.ignore_patterns("font"))
     page = OUT / "widgets" / name / "index.html"
     text = page.read_text("utf8")
-    first = '<script src="../bersama/gaya.js"></script>'
+    first = '<script src="../bersama/bahasa.js"></script>'
     assert text.count(first) == 1, name
     page.write_text(text.replace(first, '<script src="../../coba.js"></script>\n' + first), "utf8")
 (OUT / "widgets/bersama").mkdir()
@@ -58,6 +58,6 @@ for key, spec in styles.STYLES.items():
     if key == "cahaya":  # di aplikasinya, widget yang tidak muat dicarikan tempat lain
         boxes["quotes"] = (560, 640, 600, 144)
         boxes["foto"] = (1235, 291, 282, 198)
-    found.append({"id": key, "title": spec["title"], "about": spec["about"], "edge": edge, "boxes": {**boxes, "dock": dock}})
+    found.append({"id": key, "title": spec["title"], "about": spec["about"], "aboutEn": spec["about_en"], "edge": edge, "boxes": {**boxes, "dock": dock}})
 (OUT / "gaya.js").write_text("// Dibuat oleh alat/bangun-coba.py dari styles.py Glowdesk\nconst STYLES = " + json.dumps(found, ensure_ascii=False) + ";\nconst ICONS = " + json.dumps(icons) + ";\n", "utf8")
 print(len(found), "gaya,", sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file()) // 1024, "KB")

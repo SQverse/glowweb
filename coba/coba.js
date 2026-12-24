@@ -1,7 +1,7 @@
 // Pengganti Python-nya Glowdesk di dalam halaman web. Widgetnya asli, datanya contoh.
 // Pesan dari situs: { update, content, art } menggambar ulang, { awake } menjalankan atau menghentikan animasinya.
 (() => {
-  const EN = location.search === "?en";  // widgetnya sendiri masih berbahasa Indonesia, sama seperti aplikasinya
+  const EN = location.search === "?en";  // bahasa widgetnya sendiri datang dari situs, di dalam update
   const NAME = document.documentElement.dataset.widget;
   // Tepi iframe yang diperkecil ikut transparan, supaya tidak muncul garis gelap di sekelilingnya
   document.head.append(Object.assign(document.createElement("style"), { textContent: "html, body { background: none !important; }" }));

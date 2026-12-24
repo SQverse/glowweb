@@ -62,11 +62,11 @@ function paintWorlds() {
 // ---------- tema, berlaku di semua halaman
 
 const NOTES = EN ? {
-  senja: "The orange and purple of dusk", laut: "Tropical sea turquoise", neon: "A night city full of lights", pagi: "Bright and fresh", merdeka: "Appears by itself August 16 to 18",
-  ramadan: "Appears by itself during Ramadan", tahunbaru: "Appears by itself on New Year's Eve", dracula: "Classic, purple and pink", catppuccin: "Classic, soft pastels", tokyonight: "Classic, midnight blue",
+  senja: "Orange, taking the long way home", laut: "Turquoise, salt, and a little wind", neon: "A city that forgot to sleep", pagi: "Dew, and coffee still warm", merdeka: "Red and white, arrives by itself August 16 to 18",
+  ramadan: "Green and gold, arrives by itself in Ramadan", tahunbaru: "Fireworks, arrive by themselves on New Year's Eve", dracula: "Purple, pink, and a long night", catppuccin: "Pastels, soft as a blanket", tokyonight: "Midnight blue, after the rain",
 } : {
-  senja: "Jingga dan ungu langit sore", laut: "Toska laut tropis", neon: "Kota malam penuh lampu", pagi: "Terang dan segar", merdeka: "Muncul sendiri 16 sampai 18 Agustus",
-  ramadan: "Muncul sendiri di bulan Ramadan", tahunbaru: "Muncul sendiri di malam pergantian tahun", dracula: "Klasik, ungu dan pink", catppuccin: "Klasik, pastel lembut", tokyonight: "Klasik, biru malam",
+  senja: "Jingga yang pulang pelan-pelan", laut: "Toska, asin, dan sedikit angin", neon: "Kota yang lupa tidur", pagi: "Embun, dan kopi yang masih hangat", merdeka: "Merah putih, datang sendiri 16 sampai 18 Agustus",
+  ramadan: "Hijau dan emas, datang sendiri di bulan Ramadan", tahunbaru: "Kembang api, datang sendiri di malam pergantian tahun", dracula: "Ungu, pink, dan malam yang panjang", catppuccin: "Pastel selembut selimut", tokyonight: "Biru tengah malam, sesudah hujan",
 };
 
 function showTheme() {
@@ -121,7 +121,7 @@ const clock = time => { const d = new Date(time); return `${two(d.getHours())}:$
 function hijri(now) {
   const day = new Date(now.getTime() + (now >= at(now, 18, 5) ? 86400000 : 0));
   const part = Object.fromEntries(new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { day: "numeric", month: "numeric", year: "numeric" }).formatToParts(day).map(p => [p.type, p.value]));
-  return `${part.day} ${HIJRI[part.month - 1]} ${part.year} H`;
+  return `${part.day} ${HIJRI[part.month - 1]} ${part.year}\u00a0${T("H", "AH")}`;
 }
 
 const WIDGETS = {
@@ -287,12 +287,41 @@ for (const box of all("[data-typing]")) {
 // ---------- dock yang menyingkir saat ada aplikasi terbuka
 
 for (const screen of all("[data-hide-dock]")) {
-  const button = screen.parentElement.querySelector("[data-open-app]");
+  const button = screen.parentElement.querySelector("[data-open-app]"), edge = screen.querySelector(".edge");
   screen.firstElementChild.innerHTML = smallScene("tokyonight", "560 60 1040 660");
+  const peek = on => { screen.toggleAttribute("data-peek", on); edge.setAttribute("aria-expanded", on); };
   button.addEventListener("click", () => {
     const open = screen.toggleAttribute("data-app-open");
+    edge.hidden = !open;
+    peek(false);
     button.textContent = open ? T("Tutup aplikasinya", "Close the app") : T("Buka aplikasi", "Open an app");
   });
+  // Kursor cukup menyentuh tepinya (CSS); ketukan dan keyboard lewat klik
+  edge.addEventListener("click", event => { event.stopPropagation(); peek(!screen.hasAttribute("data-peek")); });
+  screen.addEventListener("click", () => peek(false));
+  edge.addEventListener("blur", () => peek(false));
+}
+
+// ---------- desktop yang dirapikan: ikon menghilang, wallpaper terlihat
+
+const LITTER = EN ? ["Recycle Bin", "Final report", "Final report (2)", "Final REALLY", "New folder", "Screenshot 41", "Invoice", "Setup", "New folder (2)", "Notes", "Photos", "Old laptop", "Game", "Untitled", "Tax 2025", "Screenshot 42"]
+  : ["Recycle Bin", "Tugas akhir", "Tugas akhir (2)", "Tugas FIX BANGET", "New folder", "Screenshot 41", "Kuitansi", "Setup", "New folder (2)", "Catatan", "Foto liburan", "Laptop lama", "Game", "Tanpa judul", "Laporan", "Screenshot 42"];
+const SHAPES = {
+  folder: '<path fill="#f2b84b" d="M3 9h12l3 4h19v20H3z"/><path fill="#ffd57a" d="M3 16h34v17H3z"/>',
+  page: '<path fill="#fff" d="M9 4h16l8 8v24H9z"/><path fill="#c9ced8" d="M25 4l8 8h-8z"/><path fill="#8b95a7" d="M13 17h16v2H13zM13 22h16v2H13zM13 27h10v2H13z"/>',
+  photo: '<path fill="#fff" d="M4 8h32v24H4z"/><path fill="#7cb7e8" d="M6 10h28v20H6z"/><path fill="#3f7d5c" d="m6 30 10-12 7 8 4-4 7 8z"/>',
+  app: '<rect x="5" y="5" width="30" height="30" rx="7" fill="#5b6ee1"/><path fill="#fff" d="M13 13h14v4H13zM13 20h9v4h-9z"/>',
+  bin: '<path fill="#dfe6ee" d="M9 11h22l-3 25H12z"/><path fill="#9fb0c3" d="M8 7h24v4H8zM16 16h2v15h-2zM22 16h2v15h-2z"/>',
+};
+const LITTER_SHAPES = ["bin", "page", "page", "page", "folder", "photo", "page", "app", "folder", "page", "folder", "folder", "app", "photo", "page", "photo"];
+for (const box of all("[data-tidy]")) {
+  const button = box.querySelector("[data-tidy-button]"), screen = box.querySelector(".mini");
+  for (const widget of all("[data-widget]", screen)) widget.inert = true;  // hanya gambar; yang bisa diklik ada di bagian gaya
+  box.querySelector(".icons").innerHTML = LITTER.map((name, i) => `<span style="--i:${i}"><svg viewBox="0 0 40 40">${SHAPES[LITTER_SHAPES[i]]}</svg>${name}</span>`).join("");
+  box.querySelector(".menu").innerHTML = `<div><span class="on">${T("Tampilan", "View")}<i>›</i></span><span>${T("Urutkan menurut", "Sort by")}<i>›</i></span><span>Refresh</span></div><div><span>${T("Ikon besar", "Large icons")}</span><span>${T("Ikon sedang", "Medium icons")}</span><span>${T("Ikon kecil", "Small icons")}</span><span class="press">${T("Tampilkan ikon desktop", "Show desktop icons")}</span></div>`;
+  const flip = () => { button.textContent = box.toggleAttribute("data-clean") ? T("Munculkan lagi ikonnya", "Bring the icons back") : T("Sembunyikan ikonnya", "Hide the icons"); };
+  button.addEventListener("click", flip);
+  box.querySelector(".menu .press").addEventListener("click", flip);  // kemudahan untuk mouse; tombolnya untuk semua
 }
 
 // ---------- Alt+Tab: kartu yang bergeser

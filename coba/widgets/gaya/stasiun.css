@@ -25,8 +25,9 @@ body { font: 500 20px/1.25 Barlowc, sans-serif; color: var(--white); }
 [data-widget="sholat"] {
   #widget { padding: 12px 18px 0; }
   #heading { font-size: 0; margin-bottom: 8px; }
-  #heading::before { content: "Waktu\00a0"; } #heading::before, #heading::after { font-size: 19px; font-weight: 500; line-height: 1.2; color: var(--soft); }
+  #heading::before, #heading::after { font-size: 19px; font-weight: 500; line-height: 1.2; color: var(--soft); }
   #heading::before { content: "Waktu"; display: inline-block; width: 139px; } #heading::after { content: "Jadwal sholat"; }
+  &:lang(en) #heading::before { content: "Time"; } &:lang(en) #heading::after { content: "Prayer times"; }
   #note { display: none; }
   li { display: grid; grid-template-columns: 125px 200px 1fr; gap: 14px; } li + li { margin-top: 7px; }
   li span { display: flex; gap: 2px; }

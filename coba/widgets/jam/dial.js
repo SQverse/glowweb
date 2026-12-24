@@ -40,7 +40,7 @@ const dial = (() => {
       <path class="passed" d="${arc(0, Math.max(turnOf(now), 0.0005))}"/><g class="ticks">${ticks}</g>${numbers}
       ${hand("hour", hour, 96)}${hand("minute", minute, 152)}<circle class="pin" cx="${X}" cy="${Y}" r="8"/>
       ${marks.map(m => `<circle class="dot ${m.state || "later"}" cx="${m.dot[0]}" cy="${m.dot[1]}" r="${m.state === "next" ? 11 : 6}"/>
-        <text class="label ${m.state}" x="${m.x}" y="${m.y}" text-anchor="${m.side}">${m.name}<tspan x="${m.x}" dy="${m.state === "next" ? 25 : 20}">${clock(m.at)}</tspan></text>`).join("")}`;
+        <text class="label ${m.state}" x="${m.x}" y="${m.y}" text-anchor="${m.side}">${prayerName(m.name)}<tspan x="${m.x}" dy="${m.state === "next" ? 25 : 20}">${clock(m.at)}</tspan></text>`).join("")}`;
   }
   return { draw };
 })();

@@ -9,6 +9,14 @@
 <link rel="alternate" hreflang="id" href="https://glowwwshy.com/glowsh.html">
 <link rel="alternate" hreflang="en" href="https://glowwwshy.com/en/glowsh.html">
 <link rel="alternate" hreflang="x-default" href="https://glowwwshy.com/en/glowsh.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Glowsh">
+<meta property="og:title" content="Glowsh, the Windows terminal that lends a hand">
+<meta property="og:url" content="https://glowwwshy.com/en/glowsh.html">
+<meta property="og:image" content="https://glowwwshy.com/gambar/bagikan-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../gambar/glow.svg" type="image/svg+xml">
 <script src="../tema.js"></script>
 <link rel="stylesheet" href="../gaya.css">
@@ -27,9 +35,9 @@
 <section class="cover">
   <div class="scene" data-scene></div>
   <div class="title"><svg class="mark" viewBox="0 0 64 64" width="120" height="120" aria-hidden="true"><path d="M22.287 5.739 39.794 32 22.287 58.261A28 28 0 0 1 22.287 5.739zM29.607 4.102A28 28 0 1 1 29.607 59.898L48.206 32z"/></svg><h1>Glowsh</h1></div>
-  <p class="lead">A Windows terminal that looks good, and helps when you mistype, hesitate, or hit an error.</p>
+  <p class="lead">A Windows terminal that is lovely to look at, and lends a hand when you mistype, hesitate, or meet an error.</p>
   <div class="command"><code id="cmd-ps">irm https://raw.githubusercontent.com/SQverse/glowsh/main/install.ps1 | iex</code><button type="button" command="--copy" commandfor="cmd-ps" aria-label="Copy the PowerShell command">Copy</button><span class="tip" role="status"></span></div>
-  <p class="fine" style="color:inherit">For PowerShell. From Command Prompt, <a href="#cmd">use this command</a>.</p>
+  <p class="fine" style="color:inherit">For PowerShell. From Command Prompt, <a href="#cmd">use this command</a>. First time? <a href="#langkah">Follow the guide</a>.</p>
   <button type="button" class="pause" data-pause></button>
 </section>
 
@@ -39,7 +47,7 @@
 </section>
 
 <section class="block pair">
-  <h2>What greets you in a new terminal</h2>
+  <h2>What is waiting in a new terminal</h2>
   <dl class="list">
     <div><dt>Prayer times</dt><dd>For your city, using the method of Indonesia's Ministry of Religious Affairs, calculated offline. One command turns them off.</dd></div>
     <div><dt>Calendar</dt><dd>Gregorian and Hijri dates, Indonesian public holidays, and tonight's moon phase.</dd></div>
@@ -51,16 +59,16 @@
 </section>
 
 <section class="block last">
-  <h2>Help, without leaving for the browser</h2>
+  <h2>Ask without leaving the terminal</h2>
   <div class="helps">
-    <article><h3>Typos</h3><p>Glowsh guesses the command you meant.</p><div class="window" data-world="neon tokyonight"><p class="bar-title">Terminal</p><pre><b>❯</b> gti status
+    <article><h3>Typos</h3><p>Your fingers slip, and Glowsh guesses what you meant.</p><div class="window" data-world="neon tokyonight"><p class="bar-title">Terminal</p><pre><b>❯</b> gti status
   Unknown command 'gti'.
   Did you mean: <i>git</i>
   Run it? [Y/n]</pre></div></article>
-    <article><h3>Dangerous commands</h3><p>A pause before anything is deleted.</p><div class="window" data-world="merdeka senja"><p class="bar-title">Terminal</p><pre><b>❯</b> rm -rf node_modules
+    <article><h3>Dangerous commands</h3><p>One breath before something disappears.</p><div class="window" data-world="merdeka senja"><p class="bar-title">Terminal</p><pre><b>❯</b> rm -rf node_modules
   <i>[!]</i> Deletes a folder and EVERYTHING in it. It skips the Recycle Bin and cannot be undone.
   Run anyway? [y/N]</pre></div></article>
-    <article><h3>Confusing errors</h3><p>What caused it, then how to fix it.</p><div class="window" data-world="ramadan laut"><p class="bar-title">Terminal</p><pre><b>❯</b> npm start
+    <article><h3>Confusing errors</h3><p>What went wrong, then the way out.</p><div class="window" data-world="ramadan laut"><p class="bar-title">Terminal</p><pre><b>❯</b> npm start
   Error: listen EADDRINUSE: address already in use :::3000
 <b>❯</b> glowsh why
   <i>Port already in use</i>
@@ -78,7 +86,7 @@
 
 <section class="answers">
   <div class="pair">
-    <div><h2>Your year in the terminal</h2><p class="lead">Favorite commands, your most productive hour, and the typos that were rescued. You can save it as an image to share.</p><p>Glowsh only records command names, such as <code>git push</code>, never their arguments. The data stays on your laptop, and recording stops with <code>glowsh stats off</code>.</p></div>
+    <div><h2>Your year in the terminal, told as a story</h2><p class="lead">Favorite commands, your most productive hour, and the typos that were rescued. You can save it as an image to share.</p><p>Glowsh only records command names, such as <code>git push</code>, never their arguments. The data stays on your laptop, and recording stops with <code>glowsh stats off</code>.</p></div>
     <div class="recap"><div class="window" data-world="tahunbaru neon"><p class="bar-title">glowsh wrapped (sample numbers)</p><div>
       <span class="count">1,284</span>commands you ran this year
       <ol><li><span>git</span><i style="--v:100%;--c:var(--a1)"></i><span>412x</span></li><li><span>npm</span><i style="--v:62%;--c:var(--a2)"></i><span>256x</span></li><li><span>cd</span><i style="--v:47%;--c:var(--a3)"></i><span>193x</span></li><li><span>code</span><i style="--v:28%;--c:var(--a4)"></i><span>115x</span></li></ol>
@@ -88,20 +96,63 @@
 </section>
 
 <section class="block" id="tema">
-  <h2>Ten themes, or one from your wallpaper</h2>
+  <h2>Ten skies, or the colors of your own wallpaper</h2>
   <p class="lead">Type <code>glowsh wallpaper</code> and a theme is made from your current wallpaper. <code>glowsh auto on</code> moves through Pagi (morning), Senja (dusk), and Neon by the clock.</p>
-  <fieldset class="strips" data-themes><legend>Click one and the whole page changes.</legend><div></div></fieldset>
+  <fieldset class="strips" data-themes><legend>Click a sky, and the whole page takes on its colors.</legend><div></div></fieldset>
   <p class="fine">The scenery is only for this site. On your laptop, Glowdesk keeps your own wallpaper.</p>
 </section>
 
-<section class="place" data-world="pagi senja" id="cmd">
+<section class="answers" id="langkah">
+  <h2>From one command to a new terminal</h2>
+  <p class="lead">Five steps, no admin rights. Nothing changes until you agree.</p>
+  <ol class="walk">
+    <li><div><h3>Open PowerShell</h3><p>Press the Windows key, type <strong>powershell</strong>, then press Enter.</p></div>
+      <div class="shot" aria-hidden="true"><div class="find"><p>powershell</p><div class="press"><svg viewBox="0 0 24 24"><path d="m5 7 5 5-5 5M12.500 17H19"/></svg><span><b>Windows PowerShell</b>App</span></div></div></div></li>
+    <li><div><h3>Paste this one line</h3><p>Copy the command, right-click inside the PowerShell window to paste it, then press Enter.</p></div>
+      <div class="shot"><div class="command"><code id="cmd-guide">irm https://raw.githubusercontent.com/SQverse/glowsh/main/install.ps1 | iex</code><button type="button" command="--copy" commandfor="cmd-guide" aria-label="Copy the command in the guide">Copy</button><span class="tip" role="status"></span></div></div></li>
+    <li><div><h3>Pick a language and a theme</h3><p>Type 2 for English or 1 for Indonesian. Then move with the arrow keys, watch the preview change, and press Enter on the theme you love.</p></div>
+      <div class="shot"><div class="window"><p class="bar-title">PowerShell</p><pre>  <b>Glowsh</b> - pick a theme
+  [up/down] move   [Enter] apply   [Esc] cancel
+
+  <b>&gt; * Senja</b>   dusk: orange &amp; purple sunset sky
+    * Neon    cyberpunk city lights at night
+    * Laut    sea: tropical turquoise &amp; coral</pre></div></div></li>
+    <li><div><h3>Read, then agree</h3><p>Glowsh lists everything it will do, starting with a backup of your old settings. Press Enter to continue, or <strong>n</strong> to cancel.</p></div>
+      <div class="shot"><div class="window"><p class="bar-title">PowerShell</p><pre>  <b>Theme: Senja</b>
+  What will happen (no admin needed):
+    - back up your current settings to ~\.glowsh\backup-original
+    - download Oh My Posh (pretty prompt) to ~\.glowsh\bin
+    …
+    Continue? [Y/n]</pre></div></div></li>
+    <li><div><h3>Open Windows Terminal</h3><p>The icons and the font only show in Windows Terminal, not in the old PowerShell window. If you do not have it yet, Glowsh offers to install it.</p></div>
+      <div class="shot"><div class="window"><p class="bar-title">Windows Terminal</p><pre><b>Done! Your terminal is now glowing.</b>
+Try these in Windows Terminal:
+  <i>glowsh theme</i>       switch themes with a preview
+  <i>glowsh wallpaper</i>   build a theme from your wallpaper
+  <i>glowsh doctor</i>      diagnose &amp; fix anything odd</pre></div></div></li>
+  </ol>
+</section>
+
+<section class="block last pair">
+  <h2>First commands worth trying</h2>
+  <dl class="list wide">
+    <div><dt><code>glowsh name Raka</code></dt><dd>So the terminal greets you by name.</dd></div>
+    <div><dt><code>glowsh location London</code></dt><dd>Prayer times for your city.</dd></div>
+    <div><dt><code>glowsh theme</code></dt><dd>Change skies whenever you like.</dd></div>
+    <div><dt><code>glowsh wallpaper</code></dt><dd>A theme born from your wallpaper.</dd></div>
+    <div><dt><code>glowsh doctor</code></dt><dd>If icons turn into little boxes, this finds out why and fixes it.</dd></div>
+    <div><dt><code>glowsh update</code></dt><dd>Gets the latest version.</dd></div>
+  </dl>
+</section>
+
+<section class="place" data-world="pagi senja" id="cmd" style="margin-top:0">
   <div class="scene" data-scene></div>
   <div class="install" style="margin-top:0">
     <div class="panel"><h2 style="font-size:36px">From Command Prompt</h2><div class="command"><code id="cmd-cmd">powershell -NoProfile -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/SQverse/glowsh/main/install.ps1 | iex"</code><button type="button" command="--copy" commandfor="cmd-cmd" aria-label="Copy the Command Prompt command">Copy</button><span class="tip" role="status"></span></div></div>
     <div class="panel"><h2 style="font-size:36px">If it is not for you</h2><div class="command"><code id="cmd-un">glowsh uninstall</code><button type="button" command="--copy" commandfor="cmd-un" aria-label="Copy the uninstall command">Copy</button><span class="tip" role="status"></span></div><p>Glowsh makes a backup before it changes anything, so your old look comes back. Read the code on <a href="https://github.com/SQverse/glowsh">GitHub</a>.</p></div>
   </div>
   <footer>
-    <p>Glowsh: small tools for a better-looking Windows.</p>
+    <p>Glowsh: small tools for a warmer Windows.</p>
     <a href="https://github.com/SQverse/glowsh">Glowsh source on GitHub</a>
   </footer>
 </section>

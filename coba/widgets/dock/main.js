@@ -1,6 +1,5 @@
 const SMALL = 24, LARGE = 42, REACH = 85;  // ukuran ikon dan jangkauan pembesarannya, pixel CSS
 const apps = $("apps"), dock = $("dock");
-const shortDate = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short" });
 const buttons = new Map();
 const api = () => window.pywebview.api;
 
@@ -87,23 +86,26 @@ function drawApps(items) {
 
 // ---------- status
 
-function drawStatus({ battery, wifi, volume, unseen, bluetooth }) {
+let status = null;  // disimpan untuk digambar ulang saat bahasanya berganti
+function drawStatus(next) {
+  status = next;
+  const { battery, wifi, volume, unseen, bluetooth } = next;
   $("bluetooth").classList.toggle("gone", bluetooth === null || bluetooth === undefined);
   $("bluetooth").querySelector("svg").classList.toggle("weak", !bluetooth);
-  $("bluetooth").title = bluetooth ? "Bluetooth nyala" : "Bluetooth mati";
+  $("bluetooth").title = bluetooth ? T("Bluetooth nyala", "Bluetooth on") : T("Bluetooth mati", "Bluetooth off");
   $("unseen").classList.toggle("gone", !unseen);
   $("unseen").textContent = unseen > 9 ? "9+" : unseen;
-  $("notifications").title = unseen ? `Notifikasi (${unseen} baru)` : "Notifikasi";
+  $("notifications").title = T("Notifikasi", "Notifications") + (unseen ? ` (${unseen} ${T("baru", "new")})` : "");
 
   const weak = (id, part, value) => $(id).querySelector(part).classList.toggle("weak", value);
-  $("wifi").title = wifi ? `${wifi.name} (${wifi.quality}%)` : "WiFi tidak tersambung";
+  $("wifi").title = wifi ? `${wifi.name} (${wifi.quality}%)` : T("WiFi tidak tersambung", "WiFi not connected");
   weak("wifi", ".dot", !wifi);
   weak("wifi", ".w1", !wifi || wifi.quality < 20);
   weak("wifi", ".w2", !wifi || wifi.quality < 45);
   weak("wifi", ".w3", !wifi || wifi.quality < 70);
 
   const silent = !volume || volume.muted || volume.percent === 0;
-  $("volume").title = volume ? `Volume ${volume.percent}%${volume.muted ? " (senyap)" : ""}\nScroll untuk mengatur, klik tengah untuk senyap` : "Tidak ada perangkat suara";
+  $("volume").title = volume ? `Volume ${volume.percent}%${volume.muted ? T(" (senyap)", " (muted)") : ""}\n${T("Scroll untuk mengatur, klik tengah untuk senyap", "Scroll to adjust, middle-click to mute")}` : T("Tidak ada perangkat suara", "No audio device");
   $("volume").querySelector(".off").classList.toggle("gone", !silent);
   for (const [part, limit] of [[".v1", 1], [".v2", 50]]) {
     $("volume").querySelector(part).classList.toggle("gone", silent);
@@ -112,7 +114,7 @@ function drawStatus({ battery, wifi, volume, unseen, bluetooth }) {
 
   $("battery").classList.toggle("gone", !battery);
   if (!battery) return;
-  $("battery").title = `Baterai ${battery.percent}%${battery.charging ? ", sedang dicas" : ""}`;
+  $("battery").title = `${T("Baterai", "Battery")} ${battery.percent}%${battery.charging ? T(", sedang dicas", ", charging") : ""}`;
   $("battery").classList.toggle("charging", battery.charging);
   $("battery").classList.toggle("low", !battery.charging && battery.percent <= 20);
   $("battery").querySelector(".level").setAttribute("width", Math.max(1.5, 13.4 * battery.percent / 100));
@@ -224,11 +226,12 @@ startWidget({
     shaped = undefined;  // potongan dari gaya sebelumnya selalu dilepas
     magnify(null);
     reshape();
+    if (status) drawStatus(status);
   },
   render(now) {
     const [hour, minute] = clock(now).split(":");
     $("hour").textContent = hour;
     $("minute").textContent = minute;
-    $("today").textContent = shortDate.format(now);
+    $("today").textContent = dates({ day: "numeric", month: "short" }).format(now);
   },
 });

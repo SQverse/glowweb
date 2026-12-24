@@ -51,10 +51,10 @@ function show(state) {
   const active = !!state?.active;
   document.body.classList.toggle("idle", !active);
   if (!active) {
-    $("app").textContent = "Musik";
+    $("app").textContent = T("Musik", "Music");
     $("app-icon").hidden = true;
-    $("title").textContent = "Belum ada lagu yang diputar";
-    $("artist").textContent = "Putar lagu di Spotify, YT Music, atau browser, nanti muncul di sini.";
+    $("title").textContent = T("Belum ada lagu yang diputar", "Nothing is playing");
+    $("artist").textContent = T("Putar lagu di Spotify, YT Music, atau browser, nanti muncul di sini.", "Play a song in Spotify, YT Music, or a browser and it shows up here.");
     showCover(null);
     tick();
     return;
@@ -62,7 +62,7 @@ function show(state) {
   $("app").textContent = state.app;
   $("app-icon").hidden = !state.icon;
   if (state.icon) $("app-icon").src = `../../ikon/png/${state.icon}.png`;
-  $("title").textContent = state.title || "Tanpa judul";
+  $("title").textContent = state.title || T("Tanpa judul", "Untitled");
   $("artist").textContent = state.artist;
   showCover(state.art);
 
@@ -73,7 +73,7 @@ function show(state) {
   drawProgress();
 
   $("toggle-icon").setAttribute("d", state.playing ? PAUSE : PLAY);
-  $("toggle").setAttribute("aria-label", state.playing ? "Jeda" : "Putar");
+  $("toggle").setAttribute("aria-label", state.playing ? T("Jeda", "Pause") : T("Putar", "Play"));
   $("toggle").disabled = !state.canToggle;
   $("previous").disabled = !state.canPrevious;
   $("next").disabled = !state.canNext;
@@ -107,6 +107,7 @@ startWidget({
     asked = true;
     show(await window.pywebview.api.media_now());
   },
+  restyle: () => { if (now) show(now); },
   setAwake(value) {
     awake = value;
     tick();

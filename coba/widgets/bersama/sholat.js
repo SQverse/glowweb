@@ -4,13 +4,13 @@ const sameDay = (a, b) => new Date(a).toDateString() === new Date(b).toDateStrin
 
 function nextPrayer(prayers, now) {
   const started = prayers.find(t => t.at <= now && now - t.at < JUST_STARTED);
-  if (started) return { ...started, note: "sudah masuk waktunya", short: "Sekarang" };
+  if (started) return { ...started, note: T("sudah masuk waktunya", "has begun"), short: T("Sekarang", "Now") };
   const next = prayers.find(t => t.at > now);
   if (!next) return null;
   const minutes = Math.ceil((next.at - now) / MINUTE);
   const hours = Math.floor(minutes / 60), rest = minutes % 60;
-  const left = [hours && `${hours} jam`, rest && `${rest} menit`].filter(Boolean).join(" ");
-  return { ...next, note: `${left} lagi`, short: left };
+  const left = [hours && `${hours}${T(" jam", "h")}`, rest && `${rest}${T(" menit", "m")}`].filter(Boolean).join(" ");
+  return { ...next, note: T(`${left} lagi`, `in ${left}`), short: left };
 }
 
 // { next, listed }: listed berisi jadwal di hari sholat berikutnya, jadi setelah Isya pindah ke besok

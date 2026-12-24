@@ -4,11 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glowsh: terminal dan desktop Windows yang senada</title>
-<meta name="description" content="Glowsh mempercantik terminal Windows, Glowdesk menaruh jam, cuaca, catatan, dan dock di desktop. Pilih satu tema, dua-duanya ikut.">
+<meta name="description" content="Beri layar Windows-mu langitnya sendiri. Glowsh untuk terminal; Glowdesk untuk jam, cuaca, catatan, dan dock di desktop.">
 <link rel="canonical" href="https://glowwwshy.com/">
 <link rel="alternate" hreflang="id" href="https://glowwwshy.com/">
 <link rel="alternate" hreflang="en" href="https://glowwwshy.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://glowwwshy.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Glowsh">
+<meta property="og:title" content="Beri layarmu langitnya sendiri">
+<meta property="og:url" content="https://glowwwshy.com/">
+<meta property="og:image" content="https://glowwwshy.com/gambar/bagikan-id.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="gambar/glow.svg" type="image/svg+xml">
 <script src="tema.js"></script>
 <link rel="stylesheet" href="gaya.css">
@@ -30,9 +38,9 @@
   <div class="scene" data-scene></div>
   <div class="dock" role="group" aria-label="Dock, klik untuk menampilkan atau menyembunyikan"><button type="button" data-toggle="d-window" aria-pressed="true" aria-label="Terminal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 7 5 5-5 5M12.500 17H19"/></svg></button><button type="button" data-toggle="d-jam" aria-pressed="true" aria-label="Widget jam"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></svg></button><button type="button" data-toggle="d-cuaca" aria-pressed="true" aria-label="Widget cuaca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 18a4 4 0 0 1-.3-8 5.500 5.500 0 0 1 10.500 1.600A3.300 3.300 0 0 1 17 18z"/></svg></button><button type="button" data-toggle="d-musik" aria-pressed="true" aria-label="Widget musik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.500V6.500l10-2v11"/><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/></svg></button><button type="button" data-toggle="d-catatan" aria-pressed="true" aria-label="Widget catatan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.500h12v10l-5 5H6zM13 19.500v-5h5"/></svg></button><time data-dock-time></time></div>
   <div class="say-it">
-    <h1>Satu cahaya untuk terminal dan desktopmu</h1>
-    <p class="lead">Glowsh merapikan terminal Windows. Glowdesk menaruh jam, cuaca, catatan, dan dock di desktop. Pilih satu tema, dua-duanya ikut.</p>
-    <div class="actions"><a class="solid" href="#pasang">Pasang di laptopku</a><a class="plain" href="#tema">Pilih temanya dulu</a></div>
+    <h1>Beri layarmu langitnya sendiri</h1>
+    <p class="lead">Glowsh menyalakan terminal Windows. Glowdesk menaruh jam, cuaca, catatan, dan dock yang larut di wallpapermu. Pilih senja, dan dua-duanya ikut berwarna senja.</p>
+    <div class="actions"><a class="solid" href="#pasang">Pasang di laptopku</a><a class="plain" href="#tema">Pilih langitmu dulu</a></div>
   </div>
   <div class="window" id="d-window"><p class="bar-title">Terminal</p><pre data-typing></pre></div>
   <div class="row">
@@ -45,25 +53,25 @@
 </section>
 
 <section class="block" id="tema">
-  <h2>Sepuluh tema, sepuluh suasana</h2>
-  <fieldset class="strips" data-themes><legend>Klik satu, seluruh halaman ikut berubah.</legend><div></div></fieldset>
+  <h2>Sepuluh langit untuk sepuluh suasana hati</h2>
+  <fieldset class="strips" data-themes><legend>Klik satu langit, dan seluruh halaman ikut berganti warna.</legend><div></div></fieldset>
   <p class="fine">Gambar pemandangannya khusus situs ini. Di laptopmu, Glowdesk tetap memakai wallpapermu sendiri.</p>
 </section>
 
 <section class="block last">
-  <div class="title"><svg class="mark" viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><path d="M22.287 5.739 39.794 32 22.287 58.261A28 28 0 0 1 22.287 5.739zM29.607 4.102A28 28 0 1 1 29.607 59.898L48.206 32z"/></svg><h2>Glowsh menyambutmu tiap buka terminal</h2></div>
-  <p class="lead">Jadwal sholat, kalender, fase bulan malam ini, kondisi laptop, dan folder terakhirmu. Untuk PowerShell dan Command Prompt.</p>
+  <div class="title"><svg class="mark" viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><path d="M22.287 5.739 39.794 32 22.287 58.261A28 28 0 0 1 22.287 5.739zM29.607 4.102A28 28 0 1 1 29.607 59.898L48.206 32z"/></svg><h2>Terminal yang menyapamu lebih dulu</h2></div>
+  <p class="lead">Sebelum perintah pertama, Glowsh menampilkan jadwal sholat kotamu, bulan malam ini, kondisi laptop, dan folder yang terakhir kamu tinggalkan. Untuk PowerShell dan Command Prompt.</p>
   <div class="window shell"><p class="bar-title">PowerShell</p><div class="greeting" data-greeting></div></div>
   <p class="fine">Dibuat ulang untuk web. Kalendernya hari ini, sisanya contoh.</p>
   <div class="helps">
-    <article><h3>Salah ketik</h3><p>Glowsh menebak perintah yang kamu maksud.</p><div class="window" data-world="neon tokyonight"><p class="bar-title">Terminal</p><pre><b>❯</b> gti status
+    <article><h3>Salah ketik</h3><p>Jarimu terpeleset, Glowsh menebak maksudnya.</p><div class="window" data-world="neon tokyonight"><p class="bar-title">Terminal</p><pre><b>❯</b> gti status
   Perintah 'gti' tidak dikenal.
   Mungkin maksud kamu: <i>git</i>
   Jalankan? [Y/n]</pre></div></article>
-    <article><h3>Perintah berbahaya</h3><p>Ada jeda sebelum sesuatu terhapus.</p><div class="window" data-world="merdeka senja"><p class="bar-title">Terminal</p><pre><b>❯</b> rm -rf node_modules
+    <article><h3>Perintah berbahaya</h3><p>Satu tarikan napas sebelum sesuatu hilang.</p><div class="window" data-world="merdeka senja"><p class="bar-title">Terminal</p><pre><b>❯</b> rm -rf node_modules
   <i>[!]</i> Menghapus folder beserta SELURUH isinya. Tidak masuk Recycle Bin dan tidak bisa di-undo.
   Tetap jalankan? [y/N]</pre></div></article>
-    <article><h3>Error yang membingungkan</h3><p>Dijelaskan penyebabnya, lalu cara membereskannya.</p><div class="window" data-world="ramadan laut"><p class="bar-title">Terminal</p><pre><b>❯</b> npm start
+    <article><h3>Error yang membingungkan</h3><p>Dijelaskan penyebabnya, lalu jalan keluarnya.</p><div class="window" data-world="ramadan laut"><p class="bar-title">Terminal</p><pre><b>❯</b> npm start
   Error: listen EADDRINUSE: address already in use :::3000
 <b>❯</b> glowsh why
   <i>Port sedang dipakai</i>
@@ -82,20 +90,21 @@
 
 <section class="place" data-world="laut senja" style="margin-top:0" id="gaya">
   <div class="scene" data-scene data-no-sun></div>
-  <div class="head-row"><div class="title"><svg class="mark" viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><path d="M4.765 38.500A28 28 0 1 1 59.235 38.500zM7.470 45.500h49.060A28 28 0 0 1 7.470 45.500z"/></svg><h2>Glowdesk mengisi desktop yang kosong</h2></div><button type="button" class="pause" data-pause></button></div>
-  <p class="lead">Ada sembilan gaya, masing-masing dengan letak, huruf, dan dock sendiri, dan semuanya bisa dipadukan dengan sepuluh warna. Widget di layar ini asli dengan data contoh, jadi klik saja.</p>
+  <div class="head-row"><div class="title"><svg class="mark" viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><path d="M4.765 38.500A28 28 0 1 1 59.235 38.500zM7.470 45.500h49.060A28 28 0 0 1 7.470 45.500z"/></svg><h2>Desktop yang ikut menjalani harimu</h2></div><button type="button" class="pause" data-pause></button></div>
+  <p class="lead">Glowdesk menaruh matahari di jamnya, hujan di cuacanya, dan lagumu di sudut layar. Pilih satu dari sembilan gaya, masing-masing dengan letak, huruf, dan dock sendiri. Widget di layar ini asli dengan data contoh, jadi klik saja.</p>
   <div class="desktop" data-desktop>
     <fieldset class="styles"><legend>Gaya</legend><div></div></fieldset>
     <p class="about" role="status"></p>
     <div class="screen"><div class="stage"></div></div>
     <p class="fine slide">Geser layarnya ke samping untuk melihat sisi lainnya.</p>
+    <p class="fine note">Tiap gaya menaruh dock di tepi yang berbeda. Di desktop kosong, dock gaya Cahaya dan Arloji tembus ke wallpaper; di sini dibuat pekat supaya mudah dilihat.</p>
     <fieldset class="colors" data-colors><legend>Warna</legend><div></div></fieldset>
   </div>
   <a class="more" href="glowdesk.html">Lihat widget, dock, dan Alt+Tab-nya</a>
 </section>
 
 <section class="answers">
-  <h2>Yang terjadi di laptopmu</h2>
+  <h2>Yang berubah, dan yang tetap milikmu</h2>
   <table class="compare">
     <thead><tr><td></td><th scope="col">Glowsh</th><th scope="col">Glowdesk</th></tr></thead>
     <tbody>
@@ -109,7 +118,7 @@
 </section>
 
 <section class="link">
-  <div><svg class="mark" viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><path d="M29 3a24 24 0 0 0 0 48zM35 13a24 24 0 0 1 0 48z"/></svg><h2>Glowlink sedang dibuat</h2><p class="lead">Kirim file antara HP dan laptop lewat WiFi yang sama. Belum bisa diunduh, karena keamanannya masih dikerjakan.</p></div>
+  <div><svg class="mark" viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><path d="M29 3a24 24 0 0 0 0 48zM35 13a24 24 0 0 1 0 48z"/></svg><h2>Glowlink masih di perjalanan</h2><p class="lead">Nanti, file berpindah antara HP dan laptop lewat WiFi yang sama. Belum bisa diunduh, karena keamanannya masih dikerjakan.</p></div>
   <svg viewBox="0 0 640 340" aria-hidden="true">
     <path fill="none" stroke="var(--a2)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 17" d="M128 110C190 10 330 10 392 92"/>
     <rect x="60" y="110" width="128" height="212" rx="20" fill="var(--a1)"/><rect x="70" y="120" width="108" height="192" rx="12" fill="var(--bg)"/>
@@ -122,22 +131,34 @@
 
 <section class="place morning" data-world="pagi senja" id="pasang">
   <div class="scene" data-scene></div>
-  <h2>Pasang salah satu, atau dua-duanya</h2>
+  <h2>Pasang salah satu, atau nyalakan dua-duanya</h2>
   <div class="install">
     <div class="panel">
       <h3><svg class="mark" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path d="M22.287 5.739 39.794 32 22.287 58.261A28 28 0 0 1 22.287 5.739zM29.607 4.102A28 28 0 1 1 29.607 59.898L48.206 32z"/></svg>Glowsh</h3>
-      <p>Buka PowerShell, tempel perintah ini, lalu tekan Enter. Kamu bisa memilih bahasa dan tema dulu sebelum ada yang diubah.</p>
+      <ol class="steps">
+        <li>Tekan tombol Windows, ketik <strong>powershell</strong>, lalu Enter.</li>
+        <li>Salin perintah ini, tempel di jendelanya, lalu Enter.</li>
+      </ol>
       <div class="command"><code id="cmd-ps">irm https://raw.githubusercontent.com/SQverse/glowsh/main/install.ps1 | iex</code><button type="button" command="--copy" commandfor="cmd-ps" aria-label="Salin perintah pasang Glowsh">Salin</button><span class="tip" role="status"></span></div>
+      <ol class="steps" start="3">
+        <li>Pilih bahasa dan tema. Daftar perubahannya tampil dulu, dan baru berjalan setelah kamu setuju.</li>
+      </ol>
+      <a class="more" href="glowsh.html#langkah">Panduan bergambar Glowsh</a>
     </div>
     <div class="panel">
       <h3><svg class="mark" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path d="M4.765 38.500A28 28 0 1 1 59.235 38.500zM7.470 45.500h49.060A28 28 0 0 1 7.470 45.500z"/></svg>Glowdesk</h3>
-      <p>Versi 0.9.0, 13 MB. Masih versi uji, jadi jangan simpan catatan penting di sini dulu.</p>
-      <div class="actions"><a class="solid" href="unduh/Glowdesk-0.9.0-Setup.exe" download>Unduh Glowdesk</a></div>
-      <p class="fine">Windows mungkin menampilkan "Windows protected your PC", karena Glowdesk belum punya sertifikat penerbit. Klik <strong>More info</strong>, lalu <strong>Run anyway</strong>.</p>
+      <ol class="steps">
+        <li>Unduh, lalu buka file-nya. Kalau Windows bertanya dulu, klik <strong>More info</strong>, lalu <strong>Run anyway</strong>.</li>
+        <li>Pilih bahasa, klik <strong>Pasang</strong>, lalu susun desktopmu di layar perkenalan.</li>
+        <li>Sembunyikan ikon desktop, supaya wallpapermu terlihat utuh. <a href="glowdesk.html#rapi">Begini caranya</a>.</li>
+      </ol>
+      <div class="actions"><a class="solid" href="unduh/Glowdesk-0.10.0-Setup.exe" download>Unduh Glowdesk</a></div>
+      <p class="fine">Versi 0.10.0, 13 MB. Masih versi uji, jadi jangan simpan catatan penting di sini dulu.</p>
+      <a class="more" href="glowdesk.html#langkah">Panduan bergambar Glowdesk</a>
     </div>
   </div>
   <footer>
-    <p>Glowsh: alat kecil untuk Windows yang lebih enak dilihat.</p>
+    <p>Glowsh: alat kecil untuk Windows yang lebih hangat dipandang.</p>
     <a href="https://github.com/SQverse/glowsh">Kode Glowsh di GitHub</a>
   </footer>
 </section>

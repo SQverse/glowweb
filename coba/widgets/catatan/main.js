@@ -37,7 +37,7 @@ function drawTasks(focusId) {
   $("tasks").replaceChildren(...ordered.map(task => {
     const row = make("li", task.done ? "done" : "");
     const check = make("button", "check", CHECK);
-    check.setAttribute("aria-label", task.done ? `Tandai belum selesai: ${task.text}` : `Tandai selesai: ${task.text}`);
+    check.setAttribute("aria-label", task.done ? T(`Tandai belum selesai: ${task.text}`, `Mark as not done: ${task.text}`) : T(`Tandai selesai: ${task.text}`, `Mark as done: ${task.text}`));
     check.setAttribute("aria-pressed", task.done);
     check.addEventListener("click", () => {
       task.done = !task.done;
@@ -48,7 +48,7 @@ function drawTasks(focusId) {
 
     const text = make("input", "text");
     Object.assign(text, { type: "text", value: task.text, spellcheck: false, autocomplete: "off" });
-    text.setAttribute("aria-label", "Ubah tugas");
+    text.setAttribute("aria-label", T("Ubah tugas", "Edit task"));
     text.addEventListener("focus", typing);
     text.addEventListener("input", () => { task.text = text.value; save(); });
     text.addEventListener("keydown", event => {
@@ -59,7 +59,7 @@ function drawTasks(focusId) {
     text.addEventListener("blur", () => { if (!task.text.trim()) remove(task); });
 
     const shut = make("button", "remove", X);
-    shut.setAttribute("aria-label", `Hapus tugas: ${task.text}`);
+    shut.setAttribute("aria-label", T(`Hapus tugas: ${task.text}`, `Delete task: ${task.text}`));
     shut.addEventListener("click", () => remove(task));
 
     row.append(check, text, shut);
@@ -71,7 +71,7 @@ function drawTasks(focusId) {
   $("count").textContent = notes.tasks.length ? `${done}/${notes.tasks.length}` : "0";
   $("widget").style.setProperty("--done", notes.tasks.length ? Math.round(done / notes.tasks.length * 100) : 0);
   $("clear").hidden = !done;
-  $("clear").textContent = `Hapus yang selesai (${done})`;
+  $("clear").textContent = T(`Hapus yang selesai (${done})`, `Clear done (${done})`);
 }
 
 function make(tag, className, html) {
@@ -133,5 +133,6 @@ startWidget({
     showTab(notes.tab);
     drawTasks();
   },
+  restyle: () => drawTasks(),  // bahasanya bisa ikut berganti
 });
 showTab("tugas");

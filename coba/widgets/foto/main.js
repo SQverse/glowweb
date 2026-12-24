@@ -1,10 +1,10 @@
 const INTERVAL = 15_000;
-const MESSAGES = {
-  "no-folder": "Klik untuk memilih folder foto",
-  empty: "Belum ada foto di folder ini. Klik untuk memilih folder lain",
-  missing: "Foldernya tidak ditemukan. Klik untuk memilih lagi",
-  broken: "Fotonya tidak bisa dibuka. Klik untuk memilih folder lain",
-};
+const message = () => ({
+  "no-folder": T("Klik untuk memilih folder foto", "Click to choose a photo folder"),
+  empty: T("Belum ada foto di folder ini. Klik untuk memilih folder lain", "No photos in this folder yet. Click to choose another"),
+  missing: T("Foldernya tidak ditemukan. Klik untuk memilih lagi", "That folder is gone. Click to choose again"),
+  broken: T("Fotonya tidak bisa dibuka. Klik untuk memilih folder lain", "These photos cannot be opened. Click to choose another folder"),
+})[status] ?? "";
 const layers = [...document.querySelectorAll("#frame canvas")];
 let folder, status = null, timer = null, awake = false, busy = false, front = 0;
 
@@ -34,7 +34,7 @@ async function next() {
       photo = await loadImage(result.src);
       if (!photo) status = "broken";  // file rusak dilewati
     }
-    $("message").textContent = MESSAGES[status] ?? "";
+    $("message").textContent = message();
     if (photo) {
       front = 1 - front;
       draw(layers[front], photo);
@@ -60,7 +60,8 @@ addEventListener("resize", () => {
 });
 
 startWidget({
-  menu: [["Pilih folder foto", "choose_folder"]],
+  menu: [["Pilih folder foto", "choose_folder", "Choose photo folder"]],
+  restyle() { $("message").textContent = message(); },
   render() {
     if (data.photoFolder === folder) return;
     folder = data.photoFolder;

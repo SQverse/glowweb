@@ -13,18 +13,19 @@ backdrop.id = "backdrop";
 const menu = document.createElement("div");
 menu.id = "menu";
 menu.hidden = true;
-function menuButton([label, action]) {
+function menuButton([label, action, english]) {
   const button = document.createElement("button");
   button.textContent = label;
   button.dataset.action = action;
+  button.dataset.en = english;
   return button;
 }
 menu.append(...[
-  ["Pengaturan", "open_settings"],
-  ["Ke posisi awal", "reset_position"],
-  ["Sembunyikan", "hide"],
-  ["Matikan Glowdesk", "quit"],
-  ["Batal", ""],
+  ["Pengaturan", "open_settings", "Settings"],
+  ["Ke posisi awal", "reset_position", "Reset position"],
+  ["Sembunyikan", "hide", "Hide"],
+  ["Matikan Glowdesk", "quit", "Quit Glowdesk"],
+  ["Batal", "", "Cancel"],
 ].map(menuButton));
 document.body.prepend(backdrop);
 document.body.append(menu);

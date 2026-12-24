@@ -1,8 +1,4 @@
-const weekdayFormat = new Intl.DateTimeFormat("id-ID", { weekday: "long" });
-const dateFormat = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long" });
 const hijriFormat = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { day: "numeric", month: "numeric", year: "numeric" });
-const HIJRI_MONTHS = ["Muharram", "Safar", "Rabiul Awal", "Rabiul Akhir", "Jumadil Awal", "Jumadil Akhir",
-  "Rajab", "Sya'ban", "Ramadan", "Syawal", "Dzulqa'dah", "Dzulhijjah"];
 
 // Hari Hijriah berganti saat Maghrib; koreksinya dari "glowsh hijri"
 function hijriDate(now) {
@@ -11,7 +7,7 @@ function hijriDate(now) {
   day.setHours(12, 0, 0, 0);
   day.setDate(day.getDate() + data.hijriOffset + (maghrib && now >= maghrib.at ? 1 : 0));
   const part = Object.fromEntries(hijriFormat.formatToParts(day).map(p => [p.type, p.value]));
-  return `${part.day} ${HIJRI_MONTHS[part.month - 1]} ${part.year} H`;
+  return `${part.day} ${hijriMonth(part.month)} ${hijriYear(part.year)}`;
 }
 
 function drawPrayers(now) {
@@ -26,7 +22,7 @@ function drawPrayers(now) {
   }
   found.listed.forEach((prayer, i) => {
     const [name, time, note] = list.children[i].children;
-    name.textContent = prayer.name;
+    name.textContent = prayerName(prayer.name);
     time.textContent = clock(prayer.at);
     note.textContent = prayer.state === "next" ? found.next.note : "";
     list.children[i].className = prayer.state;
@@ -56,8 +52,8 @@ function drawClock(now) {
 
 function render(now = Date.now()) {
   drawClock(now);
-  $("weekday").textContent = weekdayFormat.format(now);
-  $("day").textContent = dateFormat.format(now);
+  $("weekday").textContent = dates({ weekday: "long" }).format(now);
+  $("day").textContent = dates({ day: "numeric", month: "long" }).format(now);
   $("hijri").textContent = hijriDate(now);
   $("city").textContent = data.city;
   const found = drawPrayers(now);

@@ -24,7 +24,7 @@ function render(now = Date.now()) {
   for (const id of ["prayers", "heading", "note"]) $(id).hidden = !found;
   if (!found) return;
   const { next, listed, progress } = found;
-  $("note").textContent = `${next.name} ${next.note}`;
+  $("note").textContent = `${prayerName(next.name)} ${next.note}`;
   list.style.setProperty("--now", dayPart(now).toFixed(2));  // jarum di gaya Kaset
   if (data.style === "peta") course.draw(now, listed);
   while (list.children.length < listed.length) {
@@ -34,17 +34,17 @@ function render(now = Date.now()) {
   }
   listed.forEach((prayer, i) => {
     const row = list.children[i], [time, name, rest] = row.children;
-    const status = prayer.state === "next" ? next.short : prayer.state === "past" ? "Lewat" : "";
+    const status = prayer.state === "next" ? next.short : prayer.state === "past" ? T("Lewat", "Passed") : "";
     row.className = prayer.state;
     row.style.setProperty("--at", dayPart(prayer.at).toFixed(2));
     row.style.setProperty("--progress", `${Math.round(progress * 100)}%`);
     if (board) {
       flap(time, clock(prayer.at), 5);
-      flap(name, prayer.name, NAME);
+      flap(name, prayerName(prayer.name), NAME);
       flap(rest, status, REST);
     } else {
       time.textContent = clock(prayer.at);
-      name.textContent = prayer.name;
+      name.textContent = prayerName(prayer.name);
       rest.textContent = status;
     }
   });

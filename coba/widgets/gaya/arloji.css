@@ -29,7 +29,7 @@ body { font: 400 16px/1.35 Jost, sans-serif; color: var(--fg); }
   #widget { --arc: var(--chance, 0); display: grid; place-content: center; justify-items: center; border-radius: 50%; background: var(--plate); text-align: center; }
   #now { position: relative; max-width: 150px; } #scene, #place { display: none; }
   #temperature { margin: 0; font-size: 60px; font-weight: 400; line-height: 1; } #condition { margin: 0; font-size: 16px; line-height: 1.2; }
-  #rain { position: relative; margin: 0; } #rain h2 { display: none; } #hours { display: block; margin: 0; } #hours li { display: none; } #hours li:first-child { display: block; font-weight: 400; font-size: 16px; line-height: 1.2; } #hours li:first-child::before { content: "hujan "; } #hours span { display: none; }
+  #rain { position: relative; margin: 0; } #rain h2 { display: none; } #hours { display: block; margin: 0; } #hours li { display: none; } #hours li:first-child { display: block; font-weight: 400; font-size: 16px; line-height: 1.2; } #hours li:first-child::before { content: "hujan "; } &:lang(en) #hours li:first-child::before { content: "rain "; } #hours span { display: none; }
 }
 [data-widget="foto"] { #widget { padding: 6px; border-radius: 50%; background: var(--plate); } #frame { border-radius: 50%; } #message { padding: 0 34px; color: var(--fg); background: var(--plate); } }
 [data-widget="quotes"] {

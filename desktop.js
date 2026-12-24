@@ -3,14 +3,7 @@
 const SCREEN = { width: 1536, height: 864 };  // layar 1920 x 1080 di skala 125%
 const FRAME_TITLES = EN ? { jam: "Clock", sholat: "Prayer times", cuaca: "Weather", quotes: "Quotes", foto: "Photo", cari: "Search", musik: "Music", catatan: "Notes", dock: "Dock" }
   : { jam: "Jam", sholat: "Jadwal sholat", cuaca: "Cuaca", quotes: "Quotes", foto: "Foto", cari: "Cari", musik: "Musik", catatan: "Catatan", dock: "Dock" };
-const ABOUT = {  // nama gayanya sama dengan di aplikasi, artinya ikut dijelaskan
-  cahaya: "Cahaya means light: no boxes, it blends into the wallpaper. Dock on the left.", kartu: "Kartu means card: big cards like phone widgets. A floating dock at the bottom.",
-  koran: "Koran means newspaper: the front page of your own paper. The dock is a thin bar on top.", stasiun: "Stasiun means station: a train departure board. The apps in the dock are its stations.",
-  arloji: "Arloji means wristwatch: circles everywhere, with prayer times around the dial. Dock on the right.", kaset: "Kaset means cassette: a tape deck on a desk, its reels turn with the music. The dock is its row of buttons.",
-  peta: "Peta means map: a contour map where the sun's path is the prayer schedule. Dock on the left.", bioskop: "Bioskop means cinema: a marquee in the middle, posters on both sides, quotes as subtitles. Dock on top.",
-  komik: "Komik means comic: a strip along the bottom, and quotes as speech bubbles for your photo. Dock on the right.",
-};
-const aboutStyle = ({ id, about }) => EN ? ABOUT[id] : about;
+const aboutStyle = ({ about, aboutEn }) => T(about, aboutEn);
 const CORNERS = { cahaya: 24, kartu: 44, stasiun: 12, arloji: 80, kaset: 18, bioskop: 6 };
 const picture = svg => `data:image/svg+xml,${encodeURIComponent(svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" '))}`;
 
@@ -37,7 +30,7 @@ function startDesktop(box) {
   const dockContent = () => ({
     items: Object.entries(ICONS).map(([key, white]) => ({ key, name: key, white, count: Number(running.includes(key)), active: key === active, pinned: true })),
     status: { battery: { percent: 72, charging: false }, wifi: { name: T("WiFi rumah", "Home WiFi"), quality: 80 }, bluetooth: true, volume: { percent: 60, muted: false }, unseen: 2 },
-    floating: false,
+    floating: ["cahaya", "arloji"].includes(style.id),  // dua dock ini tembus pandang di desktop kosong; tampilan pekatnya lebih mudah dilihat di sini
   });
   running = ["googlechrome", "code", "terminal", "spotify"];
 
@@ -65,7 +58,7 @@ function startDesktop(box) {
     for (const name of names) {
       const [x, y, width, height] = style.boxes[name];
       send(name, { turn: mine, art, content: name === "dock" ? dockContent() : null, awake, update: {
-        style: style.id, edge: style.edge, colors: { bg, fg, a1, a2, glow, sun: err, muted: a2 },
+        lang: T("id", "en"), style: style.id, edge: style.edge, colors: { bg, fg, a1, a2, glow, sun: err, muted: a2 },
         wallpaper: { src: paper, background: bg, fit: "fill" }, placement: { x, y, width, height, screenWidth: SCREEN.width, screenHeight: SCREEN.height },
         times: prayerTimes(now), city: "Bandung", hijriOffset: 0, photoFolder: "contoh",
         weather: { status: "ready", temperature: 24, code: 61, day: true, fetched: now.getTime() / 1000, rain: [60, 45, 30, 20, 10].map((chance, i) => ({ chance, at: new Date(now).setMinutes(0, 0, 0) + i * 3600000 })) },
@@ -79,7 +72,7 @@ function startDesktop(box) {
     if (frames.size) return;
     for (const name of Object.keys(FRAME_TITLES)) {
       waiting.add(name);
-      const frame = Object.assign(document.createElement("iframe"), { src: `${T("", "../")}coba/widgets/${name}/index.html${T("", "?en")}`, title: `${FRAME_TITLES[name]}, ${T("contoh widget Glowdesk", "sample Glowdesk widget in Indonesian")}` });
+      const frame = Object.assign(document.createElement("iframe"), { src: `${T("", "../")}coba/widgets/${name}/index.html${T("", "?en")}`, title: `${FRAME_TITLES[name]}, ${T("contoh widget Glowdesk", "sample Glowdesk widget")}` });
       if (!["cari", "musik", "catatan", "dock"].includes(name)) frame.tabIndex = -1;  // tidak ada tombol di dalamnya
       frames.set(name, frame);
       place(name);

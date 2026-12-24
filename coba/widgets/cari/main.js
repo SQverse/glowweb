@@ -51,8 +51,8 @@ function pinButton(app) {
   button.className = "pin";
   const paint = pinned => {
     button.classList.toggle("on", pinned);
-    button.title = pinned ? "Lepas dari dock (Ctrl+Enter)" : "Sematkan ke dock (Ctrl+Enter)";
-    button.setAttribute("aria-label", pinned ? `Lepas ${app.name} dari dock` : `Sematkan ${app.name} ke dock`);
+    button.title = pinned ? T("Lepas dari dock (Ctrl+Enter)", "Unpin from dock (Ctrl+Enter)") : T("Sematkan ke dock (Ctrl+Enter)", "Pin to dock (Ctrl+Enter)");
+    button.setAttribute("aria-label", pinned ? T(`Lepas ${app.name} dari dock`, `Unpin ${app.name} from dock`) : T(`Sematkan ${app.name} ke dock`, `Pin ${app.name} to dock`));
   };
   paint(app.pinned);
   button.innerHTML = '<svg viewBox="0 0 16 16"><path d="M6 2.500h4M7 2.500v4L4.500 9h7L9 6.500v-4M8 9v4.500"/></svg>';
@@ -69,9 +69,9 @@ async function search() {
   const apps = text ? await api().search_apps(text) : [];
   if (turn !== asked || !opened) return;  // sudah ada ketikan yang lebih baru
   show(text ? [
-    ...apps.map(app => ({ name: app.name, kind: "Aplikasi", run: () => api().open_app(app.id), pin: pinButton(app) })),
-    { name: text, kind: "Cari di Google", run: () => api().search_web(text) },
-    { name: text, kind: "Cari file di laptop", run: () => api().search_files(text) },
+    ...apps.map(app => ({ name: app.name, kind: T("Aplikasi", "App"), run: () => api().open_app(app.id), pin: pinButton(app) })),
+    { name: text, kind: T("Cari di Google", "Search Google"), run: () => api().search_web(text) },
+    { name: text, kind: T("Cari file di laptop", "Search files"), run: () => api().search_files(text) },
   ] : []);
 }
 
