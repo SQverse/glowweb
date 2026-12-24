@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glowsh: a Windows terminal and desktop that match</title>
+<meta name="description" content="Glowsh dresses up the Windows terminal, Glowdesk puts a clock, weather, notes, and a dock on the desktop. Pick one theme and both follow.">
+<link rel="canonical" href="https://glowwwshy.com/en/">
+<link rel="alternate" hreflang="id" href="https://glowwwshy.com/">
+<link rel="alternate" hreflang="en" href="https://glowwwshy.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://glowwwshy.com/en/">
+<link rel="icon" href="../gambar/glow.svg" type="image/svg+xml">
+<script src="../tema.js"></script>
+<link rel="stylesheet" href="../gaya.css">
+<script src="../langit.js" defer></script>
+<script src="../pemandangan.js" defer></script>
+<script src="../situs.js" defer></script>
+<script src="../coba/gaya.js" defer></script>
+<script src="../desktop.js" defer></script>
+</head>
+<body class="docked">
+<a class="skip" href="#isi">Skip to content</a>
+<header class="top">
+  <a class="home" href="index.html"><svg class="mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><circle cx="32" cy="32" r="28"/></svg>Glowsh</a>
+  <nav aria-label="Main"><ul><li><a href="glowsh.html">Terminal</a></li><li><a href="glowdesk.html">Desktop</a></li><li><a href="index.html#pasang">Install</a></li></ul><a class="lang" href="../index.html" lang="id" hreflang="id" aria-label="Indonesia"><span class="long">Indonesia</span><span class="short">ID</span></a></nav>
+</header>
+<main id="isi">
+
+<section class="hero">
+  <div class="scene" data-scene></div>
+  <div class="dock" role="group" aria-label="Dock, click to show or hide"><button type="button" data-toggle="d-window" aria-pressed="true" aria-label="Terminal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 7 5 5-5 5M12.500 17H19"/></svg></button><button type="button" data-toggle="d-jam" aria-pressed="true" aria-label="Clock widget"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></svg></button><button type="button" data-toggle="d-cuaca" aria-pressed="true" aria-label="Weather widget"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 18a4 4 0 0 1-.3-8 5.500 5.500 0 0 1 10.500 1.600A3.300 3.300 0 0 1 17 18z"/></svg></button><button type="button" data-toggle="d-musik" aria-pressed="true" aria-label="Music widget"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.500V6.500l10-2v11"/><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/></svg></button><button type="button" data-toggle="d-catatan" aria-pressed="true" aria-label="Notes widget"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.500h12v10l-5 5H6zM13 19.500v-5h5"/></svg></button><time data-dock-time></time></div>
+  <div class="say-it">
+    <h1>One glow for your terminal and desktop</h1>
+    <p class="lead">Glowsh tidies up the Windows terminal. Glowdesk puts a clock, weather, notes, and a dock on the desktop. Pick one theme and both follow.</p>
+    <div class="actions"><a class="solid" href="#pasang">Install on my laptop</a><a class="plain" href="#tema">Pick a theme first</a></div>
+  </div>
+  <div class="window" id="d-window"><p class="bar-title">Terminal</p><pre data-typing></pre></div>
+  <div class="row">
+    <div data-widget="jam" class="jam" id="d-jam"></div>
+    <div data-widget="cuaca" class="cuaca" id="d-cuaca"></div>
+    <div data-widget="musik" class="musik" id="d-musik"></div>
+    <div data-widget="catatan" class="catatan" id="d-catatan"></div>
+  </div>
+  <button type="button" class="pause" data-pause></button>
+</section>
+
+<section class="block" id="tema">
+  <h2>Ten themes, ten moods</h2>
+  <fieldset class="strips" data-themes><legend>Click one and the whole page changes.</legend><div></div></fieldset>
+  <p class="fine">The scenery is only for this site. On your laptop, Glowdesk keeps your own wallpaper.</p>
+</section>
+
+<section class="block last">
+  <div class="title"><svg class="mark" viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><path d="M22.287 5.739 39.794 32 22.287 58.261A28 28 0 0 1 22.287 5.739zM29.607 4.102A28 28 0 1 1 29.607 59.898L48.206 32z"/></svg><h2>Glowsh greets you in every new terminal</h2></div>
+  <p class="lead">Your calendar, tonight's moon, how the laptop is doing, your last folders, and prayer times for your city. For PowerShell and Command Prompt.</p>
+  <div class="window shell"><p class="bar-title">PowerShell</p><div class="greeting" data-greeting></div></div>
+  <p class="fine">Rebuilt for the web. The calendar is today's, the rest is sample data.</p>
+  <div class="helps">
+    <article><h3>Typos</h3><p>Glowsh guesses the command you meant.</p><div class="window" data-world="neon tokyonight"><p class="bar-title">Terminal</p><pre><b>❯</b> gti status
+  Unknown command 'gti'.
+  Did you mean: <i>git</i>
+  Run it? [Y/n]</pre></div></article>
+    <article><h3>Dangerous commands</h3><p>A pause before anything is deleted.</p><div class="window" data-world="merdeka senja"><p class="bar-title">Terminal</p><pre><b>❯</b> rm -rf node_modules
+  <i>[!]</i> Deletes a folder and EVERYTHING in it. It skips the Recycle Bin and cannot be undone.
+  Run anyway? [y/N]</pre></div></article>
+    <article><h3>Confusing errors</h3><p>What caused it, then how to fix it.</p><div class="window" data-world="ramadan laut"><p class="bar-title">Terminal</p><pre><b>❯</b> npm start
+  Error: listen EADDRINUSE: address already in use :::3000
+<b>❯</b> glowsh why
+  <i>Port already in use</i>
+  Port 3000 is taken by another program, usually a server still running in another tab.
+  Try this:
+    1. Find it: Get-NetTCPConnection -LocalPort 3000 | Select-Object OwningProcess
+    2. Stop it: Stop-Process -Id &lt;OwningProcess&gt;</pre></div></article>
+    <article><h3>Commands you have not met</h3><p>What a command and its options mean, in everyday words.</p><div class="window" data-world="tokyonight dracula"><p class="bar-title">Terminal</p><pre><b>❯</b> glowsh explain git push -u origin main
+  <i>git push</i>
+  Uploads your commits to the remote (e.g. GitHub).
+  Options used:
+    -u         set upstream: remember the remote/branch for next time</pre></div></article>
+  </div>
+  <a class="more" href="glowsh.html">See everything Glowsh can do</a>
+</section>
+
+<section class="place" data-world="laut senja" style="margin-top:0" id="gaya">
+  <div class="scene" data-scene data-no-sun></div>
+  <div class="head-row"><div class="title"><svg class="mark" viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><path d="M4.765 38.500A28 28 0 1 1 59.235 38.500zM7.470 45.500h49.060A28 28 0 0 1 7.470 45.500z"/></svg><h2>Glowdesk fills the empty desktop</h2></div><button type="button" class="pause" data-pause></button></div>
+  <p class="lead">There are nine styles, each with its own layout, type, and dock, and every one works with all ten color themes. The widgets on this screen are the real ones with sample data, so click away. They speak Indonesian, because Glowdesk still does.</p>
+  <div class="desktop" data-desktop>
+    <fieldset class="styles"><legend>Style</legend><div></div></fieldset>
+    <p class="about" role="status"></p>
+    <div class="screen"><div class="stage"></div></div>
+    <p class="fine slide">Swipe the screen sideways to see the rest.</p>
+    <fieldset class="colors" data-colors><legend>Color</legend><div></div></fieldset>
+  </div>
+  <a class="more" href="glowdesk.html">See the widgets, the dock, and Alt+Tab</a>
+</section>
+
+<section class="answers">
+  <h2>What happens on your laptop</h2>
+  <table class="compare">
+    <thead><tr><td></td><th scope="col">Glowsh</th><th scope="col">Glowdesk</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Admin rights</th><td data-app="Glowsh">Not needed</td><td data-app="Glowdesk">Not needed</td></tr>
+      <tr><th scope="row">What is stored</th><td data-app="Glowsh">Command names only, never their arguments. You can turn it off.</td><td data-app="Glowdesk">Your choices and notes, on this laptop only.</td></tr>
+      <tr><th scope="row">Internet</th><td data-app="Glowsh">During setup, it downloads fonts and supporting tools from their official sources.</td><td data-app="Glowdesk">Weather and city search through Open-Meteo.</td></tr>
+      <tr><th scope="row">If you change your mind</th><td data-app="Glowsh">Type <code>glowsh uninstall</code> and your old look comes back.</td><td data-app="Glowdesk">Uninstall it from Windows Settings and the original taskbar comes back.</td></tr>
+      <tr><th scope="row">Windows</th><td data-app="Glowsh">Windows 10 (build 19041 or later) or 11</td><td data-app="Glowdesk">Tested on Windows 10 22H2. Not tested on Windows 11 yet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="link">
+  <div><svg class="mark" viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><path d="M29 3a24 24 0 0 0 0 48zM35 13a24 24 0 0 1 0 48z"/></svg><h2>Glowlink is in the works</h2><p class="lead">Send files between your phone and laptop over the same WiFi. There is no download yet, because its security is still being worked on.</p></div>
+  <svg viewBox="0 0 640 340" aria-hidden="true">
+    <path fill="none" stroke="var(--a2)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 17" d="M128 110C190 10 330 10 392 92"/>
+    <rect x="60" y="110" width="128" height="212" rx="20" fill="var(--a1)"/><rect x="70" y="120" width="108" height="192" rx="12" fill="var(--bg)"/>
+    <path fill="var(--glow)" d="M84 172h34v34H84zM130 172h34v34h-34zM84 218h34v34H84z"/><path fill="var(--a3)" d="M130 218h34v34h-34z"/><path fill="var(--fg)" d="M84 140h56v8H84zM84 286h80v10H84z"/>
+    <rect x="268" y="100" width="316" height="196" rx="16" fill="var(--a2)"/><rect x="280" y="112" width="292" height="172" rx="8" fill="var(--bg)"/><path fill="var(--a2)" d="M232 300h388l-14 20q-3 4-10 4H256q-7 0-10-4z"/>
+    <path fill="var(--glow)" d="M372 206a54 54 0 0 1 108 0zM381 220h90a54 54 0 0 1-90 0z"/><path fill="var(--fg)" d="M298 130h84v8h-84z"/>
+    <g transform="rotate(8 262 30)"><path fill="var(--fg)" d="M236 4h40l18 18v44h-58z"/><path fill="var(--a1)" d="M276 4l18 18h-18z"/></g>
+  </svg>
+</section>
+
+<section class="place morning" data-world="pagi senja" id="pasang">
+  <div class="scene" data-scene></div>
+  <h2>Install one, or both</h2>
+  <div class="install">
+    <div class="panel">
+      <h3><svg class="mark" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path d="M22.287 5.739 39.794 32 22.287 58.261A28 28 0 0 1 22.287 5.739zM29.607 4.102A28 28 0 1 1 29.607 59.898L48.206 32z"/></svg>Glowsh</h3>
+      <p>Open PowerShell, paste this command, and press Enter. You choose a language and a theme before anything is changed.</p>
+      <div class="command"><code id="cmd-ps">irm https://raw.githubusercontent.com/SQverse/glowsh/main/install.ps1 | iex</code><button type="button" command="--copy" commandfor="cmd-ps" aria-label="Copy the Glowsh install command">Copy</button><span class="tip" role="status"></span></div>
+    </div>
+    <div class="panel">
+      <h3><svg class="mark" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path d="M4.765 38.500A28 28 0 1 1 59.235 38.500zM7.470 45.500h49.060A28 28 0 0 1 7.470 45.500z"/></svg>Glowdesk</h3>
+      <p>Version 0.9.0, 13 MB. It is a test version, so keep important notes somewhere else for now. Glowdesk itself is still in Indonesian.</p>
+      <div class="actions"><a class="solid" href="../unduh/Glowdesk-0.9.0-Setup.exe" download>Download Glowdesk</a></div>
+      <p class="fine">Windows may show "Windows protected your PC", because Glowdesk has no publisher certificate yet. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+    </div>
+  </div>
+  <footer>
+    <p>Glowsh: small tools for a better-looking Windows.</p>
+    <a href="https://github.com/SQverse/glowsh">Glowsh source on GitHub</a>
+  </footer>
+</section>
+</main>
+</body>
+</html>

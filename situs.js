@@ -1,5 +1,7 @@
 const all = (selector, root = document) => [...root.querySelectorAll(selector)];
 const page = document.documentElement;
+const EN = page.lang === "en", LOCALE = EN ? "en-US" : "id-ID";
+const T = (indonesian, english) => EN ? english : indonesian;
 const two = number => String(number).padStart(2, "0");
 
 // ---------- gerakan: berhenti saat dijeda, saat di luar layar, atau kalau pengunjung meminta gerakan dikurangi
@@ -18,13 +20,14 @@ function keepMoving(element, run) {
 }
 function showPause() {
   page.toggleAttribute("data-paused", paused);
-  for (const button of all("[data-pause]")) button.lastElementChild.textContent = paused ? "Putar animasi" : "Jeda animasi";
+  for (const button of all("[data-pause]")) button.lastElementChild.textContent = paused ? T("Putar animasi", "Play animation") : T("Jeda animasi", "Pause animation");
   for (const { run, seen } of loops.values()) run(seen && !paused && !still.matches);
 }
 for (const button of all("[data-pause]")) {
-  button.innerHTML = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path class="bars" d="M5 3h3.500v14H5zM11.500 3H15v14h-3.500z"/><path class="play" d="M5 3v14l12-7z"/></svg><span>Jeda animasi</span>';
+  button.innerHTML = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path class="bars" d="M5 3h3.500v14H5zM11.500 3H15v14h-3.500z"/><path class="play" d="M5 3v14l12-7z"/></svg><span></span>';
   button.addEventListener("click", () => { paused = !paused; showPause(); });
 }
+showPause();
 
 // ---------- pemandangan
 
@@ -58,7 +61,10 @@ function paintWorlds() {
 
 // ---------- tema, berlaku di semua halaman
 
-const NOTES = {
+const NOTES = EN ? {
+  senja: "The orange and purple of dusk", laut: "Tropical sea turquoise", neon: "A night city full of lights", pagi: "Bright and fresh", merdeka: "Appears by itself August 16 to 18",
+  ramadan: "Appears by itself during Ramadan", tahunbaru: "Appears by itself on New Year's Eve", dracula: "Classic, purple and pink", catppuccin: "Classic, soft pastels", tokyonight: "Classic, midnight blue",
+} : {
   senja: "Jingga dan ungu langit sore", laut: "Toska laut tropis", neon: "Kota malam penuh lampu", pagi: "Terang dan segar", merdeka: "Muncul sendiri 16 sampai 18 Agustus",
   ramadan: "Muncul sendiri di bulan Ramadan", tahunbaru: "Muncul sendiri di malam pergantian tahun", dracula: "Klasik, ungu dan pink", catppuccin: "Klasik, pastel lembut", tokyonight: "Klasik, biru malam",
 };
@@ -67,6 +73,7 @@ function showTheme() {
   const id = page.dataset.theme;
   for (const input of all("[data-themes] input")) input.checked = input.value === id;
   for (const text of all("[data-theme-id]")) text.textContent = id;
+  for (const text of all("[data-theme-name]")) text.textContent = THEMES[id].name;
   paintWorlds();
   for (const draw of redraws) draw();
   for (const row of all("[data-themes] > div")) {
@@ -88,14 +95,19 @@ function pickTheme(id) {
 // ---------- widget. Isinya contoh, kecuali jam dan tanggal
 
 const PRAYERS = [["Subuh", 4, 10], ["Dzuhur", 11, 49], ["Ashar", 15, 14], ["Maghrib", 18, 5], ["Isya", 19, 20]];
-const HIJRI = ["Muharram", "Safar", "Rabiul Awal", "Rabiul Akhir", "Jumadil Awal", "Jumadil Akhir", "Rajab", "Sya'ban", "Ramadan", "Syawal", "Dzulqa'dah", "Dzulhijjah"];
+const PRAYER_NAMES = { Subuh: "Fajr", Dzuhur: "Dhuhr", Ashar: "Asr", Isya: "Isha" };
+const prayerName = name => EN ? PRAYER_NAMES[name] ?? name : name;
+const longDate = new Intl.DateTimeFormat(LOCALE, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const HIJRI = EN ? ["Muharram", "Safar", "Rabi al-Awwal", "Rabi al-Thani", "Jumada al-Ula", "Jumada al-Akhirah", "Rajab", "Shaban", "Ramadan", "Shawwal", "Dhu al-Qadah", "Dhu al-Hijjah"]
+  : ["Muharram", "Safar", "Rabiul Awal", "Rabiul Akhir", "Jumadil Awal", "Jumadil Akhir", "Rajab", "Sya'ban", "Ramadan", "Syawal", "Dzulqa'dah", "Dzulhijjah"];
 const SKIES = [
-  ["24°", "Cerah berawan", { kind: "partly", day: true }, [10, 20, 35, 30, 15]], ["22°", "Hujan", { kind: "rain", amount: 13, day: true }, [80, 85, 70, 60, 40]],
-  ["21°", "Hujan petir", { kind: "storm", amount: 14, day: true }, [90, 95, 80, 75, 50]], ["29°", "Cerah", { kind: "clear", day: true }, [0, 0, 5, 5, 10]],
-  ["18°", "Kabut", { kind: "fog", day: true }, [15, 10, 10, 5, 5]],
+  ["24°", T("Cerah berawan", "Partly cloudy"), { kind: "partly", day: true }, [10, 20, 35, 30, 15]], ["22°", T("Hujan", "Rain"), { kind: "rain", amount: 13, day: true }, [80, 85, 70, 60, 40]],
+  ["21°", T("Hujan petir", "Thunderstorm"), { kind: "storm", amount: 14, day: true }, [90, 95, 80, 75, 50]], ["29°", T("Cerah", "Clear"), { kind: "clear", day: true }, [0, 0, 5, 5, 10]],
+  ["18°", T("Kabut", "Fog"), { kind: "fog", day: true }, [15, 10, 10, 5, 5]],
 ];
-const QUOTES = [["Terbentur, terbentur, terbentuk.", "Tan Malaka"], ["Kode yang jalan di laptopku belum tentu jalan di laptopmu.", "pepatah programmer"], ["Perjalanan seribu mil dimulai dari satu langkah.", "Lao Tzu"], ["Ctrl+S adalah bentuk kasih sayang paling tulus.", "anonim"], ["Sesungguhnya bersama kesulitan ada kemudahan.", "QS. Al-Insyirah: 6"]];
-const APPS = ["Terminal", "File Explorer", "Visual Studio Code", "Chrome", "Spotify", "Kalkulator", "Paint", "Pengaturan Glowdesk"];
+const QUOTES = EN ? [["Struck, struck again, and shaped.", "Tan Malaka"], ["Code that runs on my laptop may not run on yours.", "programmer proverb"], ["A journey of a thousand miles begins with a single step.", "Lao Tzu"], ["Ctrl+S is the sincerest form of love.", "anonymous"], ["Indeed, with hardship comes ease.", "Quran 94:6"]]
+  : [["Terbentur, terbentur, terbentuk.", "Tan Malaka"], ["Kode yang jalan di laptopku belum tentu jalan di laptopmu.", "pepatah programmer"], ["Perjalanan seribu mil dimulai dari satu langkah.", "Lao Tzu"], ["Ctrl+S adalah bentuk kasih sayang paling tulus.", "anonim"], ["Sesungguhnya bersama kesulitan ada kemudahan.", "QS. Al-Insyirah: 6"]];
+const APPS = ["Terminal", "File Explorer", "Visual Studio Code", "Chrome", "Spotify", T("Kalkulator", "Calculator"), "Paint", T("Pengaturan Glowdesk", "Glowdesk settings")];
 
 const at = (now, h, m, day = 0) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + day, h, m).getTime();
 function prayerTimes(now) {
@@ -103,7 +115,7 @@ function prayerTimes(now) {
 }
 function nextPrayer(now) {
   const next = prayerTimes(now).find(t => t.name !== "Terbit" && t.at > now), minutes = Math.ceil((next.at - now) / 60000);
-  return { ...next, left: [Math.floor(minutes / 60) && `${Math.floor(minutes / 60)} jam`, minutes % 60 && `${minutes % 60} menit`].filter(Boolean).join(" ") };
+  return { ...next, left: [Math.floor(minutes / 60) && `${Math.floor(minutes / 60)}${T(" jam", "h")}`, minutes % 60 && `${minutes % 60}${T(" menit", "m")}`].filter(Boolean).join(" ") };
 }
 const clock = time => { const d = new Date(time); return `${two(d.getHours())}:${two(d.getMinutes())}`; };
 function hijri(now) {
@@ -119,9 +131,9 @@ const WIDGETS = {
     const draw = () => {
       const now = new Date(), next = nextPrayer(now), theme = THEMES[box.closest("[data-theme]").dataset.theme];
       box.querySelector("time").textContent = clock(now);
-      box.querySelector(".date").textContent = new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long" }).format(now);
+      box.querySelector(".date").textContent = new Intl.DateTimeFormat(LOCALE, { weekday: "long", day: "numeric", month: "long" }).format(now);
       box.querySelector(".dim").textContent = hijri(now);
-      box.querySelector("ul").innerHTML = PRAYERS.map(([name, h, m]) => `<li${name === next.name ? ' class="next"' : ""}><span>${name}</span><span>${two(h)}:${two(m)}</span>${name === next.name ? `<small>${next.left} lagi</small>` : ""}</li>`).join("");
+      box.querySelector("ul").innerHTML = PRAYERS.map(([name, h, m]) => `<li${name === next.name ? ' class="next"' : ""}><span>${prayerName(name)}</span><span>${two(h)}:${two(m)}</span>${name === next.name ? `<small>${T(`${next.left} lagi`, `in ${next.left}`)}</small>` : ""}</li>`).join("");
       arc.paint(theme.glow, theme.fg);
       arc.set(prayerTimes(now), now.getTime());
     };
@@ -131,14 +143,15 @@ const WIDGETS = {
     return draw;
   },
   cuaca(box) {
-    box.innerHTML = '<button type="button" class="face"><canvas aria-hidden="true"></canvas><span class="big"></span><span class="cond" aria-live="polite"></span><span class="dim">Bandung</span></button><p class="dim">Peluang hujan</p><ol></ol>';
+    box.innerHTML = '<button type="button" class="face"><canvas aria-hidden="true"></canvas><span class="big"></span><span class="cond" aria-live="polite"></span><span class="dim">Bandung</span></button><p class="dim"></p><ol></ol>';
+    box.lastElementChild.previousElementSibling.textContent = T("Peluang hujan", "Chance of rain");
     const scene = weatherScene(box.querySelector("canvas"));
     let turn = 0;
     const draw = () => {
       const [degrees, label, state, chances] = SKIES[turn], hour = new Date().getHours();
       box.querySelector(".big").textContent = degrees;
       box.querySelector(".cond").textContent = label;
-      box.querySelector("ol").innerHTML = chances.map((chance, i) => `<li>${chance}%<span>${i ? `${two((hour + i) % 24)}:00` : "Kini"}</span></li>`).join("");
+      box.querySelector("ol").innerHTML = chances.map((chance, i) => `<li>${chance}%<span>${i ? `${two((hour + i) % 24)}:00` : T("Kini", "Now")}</span></li>`).join("");
       scene.set(state);
       scene.paint(null, THEMES[box.closest("[data-theme]").dataset.theme].fg);
     };
@@ -148,15 +161,15 @@ const WIDGETS = {
     return draw;
   },
   musik(box) {
-    box.innerHTML = `<div class="art">${smallScene("tahunbaru", "560 20 900 820")}</div><div><p class="dim">Dari YouTube Music, Spotify, atau browser</p><p class="song">Judul lagumu</p><p>Nama penyanyinya</p><div class="bar"><i></i></div><div class="keys"><span></span>
-      <button type="button" aria-label="Ulang dari awal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
-      <button type="button" class="main" aria-label="Putar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button><span>3:24</span></div></div>`;
+    box.innerHTML = `<div class="art">${smallScene("tahunbaru", "560 20 900 820")}</div><div><p class="dim">${T("Dari YouTube Music, Spotify, atau browser", "From YouTube Music, Spotify, or a browser")}</p><p class="song">${T("Judul lagumu", "Your song title")}</p><p>${T("Nama penyanyinya", "Its artist")}</p><div class="bar"><i></i></div><div class="keys"><span></span>
+      <button type="button" aria-label="${T("Ulang dari awal", "Restart")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button type="button" class="main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button><span>3:24</span></div></div>`;
     const [back, main] = all("button", box), length = 204;
     let time = 72, playing = false;
     const draw = () => {
       box.querySelector(".bar i").style.scale = `${time / length} 1`;
       box.querySelector(".keys span").textContent = `${Math.floor(time / 60)}:${two(time % 60)}`;
-      main.setAttribute("aria-label", playing ? "Jeda" : "Putar");
+      main.setAttribute("aria-label", playing ? T("Jeda", "Pause") : T("Putar", "Play"));
       main.querySelector("path").setAttribute("d", playing ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M7 4v16l13-8z");
     };
     main.addEventListener("click", () => { playing = !playing; draw(); });
@@ -165,7 +178,7 @@ const WIDGETS = {
     draw();
   },
   catatan(box) {
-    box.innerHTML = `<b>Tugas <i></i></b>${["Pilih tema", "Coba ikon di dock", "Pasang di laptop"].map((text, i) => `<label><input type="checkbox"${i ? "" : " checked"}><span>${text}</span></label>`).join("")}`;
+    box.innerHTML = `<b>${T("Tugas", "Tasks")} <i></i></b>${(EN ? ["Pick a theme", "Try the dock icons", "Install it"] : ["Pilih tema", "Coba ikon di dock", "Pasang di laptop"]).map((text, i) => `<label><input type="checkbox"${i ? "" : " checked"}><span>${text}</span></label>`).join("")}`;
     const draw = () => { box.querySelector("b i").textContent = all("input:not(:checked)", box).length || ""; };
     box.addEventListener("change", draw);
     draw();
@@ -180,17 +193,17 @@ const WIDGETS = {
   foto(box) {
     const shots = ["catppuccin", "tokyonight", "ramadan", "merdeka", "pagi"];
     let turn = 0;
-    box.innerHTML = '<button type="button" class="face" aria-label="Ganti foto"></button>';
+    box.innerHTML = `<button type="button" class="face" aria-label="${T("Ganti foto", "Change photo")}"></button>`;
     const draw = () => { box.firstElementChild.innerHTML = smallScene(shots[turn], "640 80 820 700"); };
     box.firstElementChild.addEventListener("click", () => { turn = (turn + 1) % shots.length; draw(); });
     draw();
   },
   cari(box) {
-    box.innerHTML = '<label><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.500" cy="8.500" r="5.500"/><path d="m12.800 12.800 4.200 4.200"/></svg><input type="text" placeholder="Cari aplikasi atau web" aria-label="Cari aplikasi, contoh" autocomplete="off" spellcheck="false"></label><ul aria-live="polite"></ul>';
+    box.innerHTML = `<label><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.500" cy="8.500" r="5.500"/><path d="m12.800 12.800 4.200 4.200"/></svg><input type="text" placeholder="${T("Cari aplikasi atau web", "Search apps or the web")}" aria-label="${T("Cari aplikasi, contoh", "Search apps, sample")}" autocomplete="off" spellcheck="false"></label><ul aria-live="polite"></ul>`;
     const input = box.querySelector("input");
     const draw = () => {
       const words = input.value.trim().toLowerCase(), found = APPS.filter(app => app.toLowerCase().includes(words)).slice(0, 3);
-      box.querySelector("ul").replaceChildren(...[...found.map(app => [app, "Aplikasi"]), ...(words ? [[input.value.trim(), "Cari di Google"]] : [])].slice(0, 4).map(cells => {
+      box.querySelector("ul").replaceChildren(...[...found.map(app => [app, T("Aplikasi", "App")]), ...(words ? [[input.value.trim(), T("Cari di Google", "Search Google")]] : [])].slice(0, 4).map(cells => {
         const row = document.createElement("li");
         row.append(...cells.map(text => Object.assign(document.createElement("span"), { textContent: text })));
         return row;
@@ -215,40 +228,42 @@ for (const place of all("[data-dock-time]")) {
   setInterval(draw, 10000);
 }
 
-// ---------- layar pembuka Glowsh: susunan, kalender, dan rumus bulannya sama dengan glowsh.ps1
+// ---------- layar pembuka Glowsh: susunannya sama dengan Show-GlowshDashboard di glowsh.ps1
 
 const LOGO = [" ######  ##       ######  ##     ## ####### ##   ##", "##       ##      ##    ## ##     ## ##      ##   ##", "##   ### ##      ##    ## ##  #  ## ####### #######", "##    ## ##      ##    ## ## ### ##      ## ##   ##", " ######  #######  ######   ### ###  ####### ##   ##"];
+const MOONS = EN ? ["New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon", "Waning gibbous", "Last quarter", "Waning crescent"]
+  : ["Bulan baru", "Sabit awal", "Separuh awal", "Cembung awal", "Purnama", "Cembung akhir", "Separuh akhir", "Sabit akhir"];
 
-function moonArt(now) {
-  const theta = 2 * Math.PI * moonPhase(now), k = Math.cos(theta), waxing = moonPhase(now) < 0.5;
-  let out = "";
-  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
-    const ny = (y + 0.5 - 8) / 8, nx = (x + 0.5 - 8) / 8, far = nx * nx + ny * ny;
-    if (far > 1) continue;
-    const w = Math.sqrt(1 - ny * ny), lit = waxing ? nx >= k * w : nx <= -k * w, t = Math.sqrt(far);
-    out += `<path ${lit ? `fill="rgb(${255 - 49 * t | 0} ${246 - 54 * t | 0} ${214 - 64 * t | 0})"` : 'class="dark"'} d="M${x} ${y}h1.030v1.030h-1.030z"/>`;
-  }
-  return `<svg class="moon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${out}</svg>`;
+// Sisi luar selalu setengah lingkaran; garis gelap-terangnya setengah elips yang menyempit ke arah separuh bulan
+function moonIcon(phase) {
+  const k = Math.cos(2 * Math.PI * phase), waxing = phase < 0.5;
+  return `<svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.500"/><path d="M8 .5A7.500 7.500 0 0 ${Number(waxing)} 8 15.500A${Math.abs(k) * 7.5} 7.500 0 0 ${Number(waxing !== k > 0)} 8 .5z"/></svg>`;
 }
 
 for (const box of all("[data-greeting]")) {
   const now = new Date(), days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(), offset = (new Date(now.getFullYear(), now.getMonth(), 1).getDay() + 6) % 7;
-  const next = nextPrayer(now), passed = ([, h, m]) => at(now, h, m) < now, bar = value => `<i class="meter" style="--v:${value}%"></i>`;
+  const next = nextPrayer(now), phase = moonPhase(now), hour = now.getHours(), bar = value => `<i class="meter" style="--v:${value}%"></i>${value}%`;
+  const hello = hour < 4 || hour >= 18 ? T("Selamat malam", "Good evening") : hour < 11 ? T("Selamat pagi", "Good morning") : hour < 15 ? T("Selamat siang", "Good afternoon") : T("Selamat sore", "Good afternoon");
   const cells = Array.from({ length: days }, (_, i) => `<span class="${i + 1 === now.getDate() ? "today" : (offset + i) % 7 === 6 ? "sunday" : ""}"${i ? "" : ` style="grid-column:${offset + 1}"`}>${i + 1}</span>`).join("");
-  const phase = moonPhase(now), names = ["Bulan baru", "Sabit awal", "Separuh awal", "Cembung awal", "Purnama", "Cembung akhir", "Separuh akhir", "Sabit akhir"];
+  const week = EN ? ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"] : ["Sn", "Sl", "Rb", "Km", "Jm", "Sb", "Mg"];
   box.innerHTML = `
     <svg class="logo" viewBox="0 0 51 11.500" role="img" aria-label="GLOWSH"><defs><linearGradient id="huruf"><stop stop-color="var(--a1)"/><stop offset="1" stop-color="var(--a2)"/></linearGradient></defs><g fill="url(#huruf)"><path d="${LOGO.map((row, y) => [...row].map((c, x) => c === "#" ? `M${x} ${y * 2.2}h1.040v2.240h-1.040z` : "").join("")).join("")}"/></g></svg>
-    <div class="tui sys"><p class="cap">sistem</p><p><b>Windows</b></p><p><em>RAM</em>${bar(62)}62%</p><p><em>Disk C</em>${bar(48)}48%</p><p><em>Nyala</em>3 jam 12 mnt</p><p><em>Hari ini</em><strong>42</strong> perintah</p></div>
-    <div class="tui cal"><p class="cap">${new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric" }).format(now)}</p><div class="month">${["Sn", "Sl", "Rb", "Km", "Jm", "Sb", "Mg"].map((d, i) => `<span class="${i === 6 ? "sunday" : "head"}">${d}</span>`).join("")}${cells}</div>${moonArt(now)}<p class="two">${hijri(now)}</p><p class="mute">${names[Math.floor(phase * 8 + 0.5) % 8]} · ${Math.round((1 - Math.cos(2 * Math.PI * phase)) * 50)}%</p></div>
-    <div class="tui pray"><p class="cap">sholat · Bandung</p>${PRAYERS.map(p => `<p class="${p[0] === next.name ? "soon" : passed(p) ? "mute" : ""}"><em>${p[0]}</em>${two(p[1])}:${two(p[2])}${p[0] === next.name ? ` <span>lagi ${next.left}</span>` : ""}</p>`).join("")}</div>
-    <div class="tui dirs"><p class="cap">terakhir dibuka</p><p><strong>1</strong> ~\\tugas-web <span>main</span></p><p><strong>2</strong> ~\\portofolio <span>desain-baru</span></p><p><strong>3</strong> ~\\Downloads</p><p class="mute">lompat: glowsh go 1</p></div>
-    <div class="tui say"><p class="cap">quote · hidup</p><p><q>Terbentur, terbentur, terbentuk.</q></p><p class="src">- Tan Malaka</p></div>
-    <p class="prompt"><span>kamu</span><span>tugas-web</span><span>main</span><span>✓</span></p><p class="line"><b>❯</b> <i class="caret"></i></p>`;
+    <div class="hello"><p class="soon">${hello}, Raka</p><p>${longDate.format(now)}</p><p class="mute">${hijri(now)} · ${moonIcon(phase)} ${MOONS[Math.floor(phase * 8 + 0.5) % 8]}</p><p class="mute">${T("Baterai", "Battery")} 72% · ${T("Tema", "Theme")} <span data-theme-name></span></p></div>
+    <div class="col"><p><b>${T("Sholat", "Prayer")}</b> <span>Bandung</span></p>${PRAYERS.map(([name, h, m]) => `<p class="${name === next.name ? "soon" : at(now, h, m) < now ? "mute" : ""}"><em>${prayerName(name)}</em>${two(h)}:${two(m)}${name === next.name ? ` <span>${next.left}</span>` : ""}</p>`).join("")}</div>
+    <div class="col"><p><b>${new Intl.DateTimeFormat(LOCALE, { month: "long" }).format(now)}</b></p><div class="month">${week.map((d, i) => `<span class="${i === 6 ? "sunday" : "mute"}">${d}</span>`).join("")}${cells}</div></div>
+    <div class="col sys"><p><b>${T("Sistem", "System")}</b></p><p><em>RAM</em>${bar(62)}</p><p><em>Disk C</em>${bar(48)}</p><p><em>${T("Nyala", "Uptime")}</em>${T("3 jam 12 mnt", "3h 12m")}</p><p><em>${T("Hari ini", "Today")}</em>42 ${T("perintah", "commands")}</p><p><em>Streak</em>5 ${T("hari", "days")}</p></div>
+    <div class="col"><p><b>${T("Folder", "Folders")}</b> <span>glowsh go 1</span></p><p><span>1</span> ${T("~\\tugas-web", "~\\web-app")} <span>main</span></p><p><span>2</span> ${T("~\\portofolio", "~\\portfolio")} <span>${T("desain", "design")}</span></p><p><span>3</span> ~\\Downloads</p></div>
+    <p class="saying mute">"${QUOTES[0][0]}" ${QUOTES[0][1]}</p>
+    <p class="prompt"><span>raka</span><span>${T("tugas-web", "web-app")}</span><span>main</span><span>✓</span></p><p class="line"><b>❯</b> <i class="caret"></i></p>`;
 }
 
 // ---------- terminal kecil di pembuka: mengetik contoh satu per satu
 
-const TYPED = [
+const TYPED = EN ? [
+  ["gti status", "Unknown command 'gti'.\nDid you mean: <i>git</i>\nRun it? [Y/n]"],
+  ["rm -rf node_modules", "<i>[!]</i> Deletes a folder and EVERYTHING in it.\nIt skips the Recycle Bin and cannot be undone.\nRun anyway? [y/N]"],
+  ["glowsh explain git push", "<i>git push</i>\nUploads your commits to the remote (e.g. GitHub)."],
+] : [
   ["gti status", "Perintah 'gti' tidak dikenal.\nMungkin maksud kamu: <i>git</i>\nJalankan? [Y/n]"],
   ["rm -rf node_modules", "<i>[!]</i> Menghapus folder beserta SELURUH isinya.\nTidak masuk Recycle Bin dan tidak bisa di-undo.\nTetap jalankan? [y/N]"],
   ["glowsh explain git push", "<i>git push</i>\nMengirim commit ke remote (misalnya GitHub)."],
@@ -276,7 +291,7 @@ for (const screen of all("[data-hide-dock]")) {
   screen.firstElementChild.innerHTML = smallScene("tokyonight", "560 60 1040 660");
   button.addEventListener("click", () => {
     const open = screen.toggleAttribute("data-app-open");
-    button.textContent = open ? "Tutup aplikasinya" : "Buka aplikasi";
+    button.textContent = open ? T("Tutup aplikasinya", "Close the app") : T("Buka aplikasi", "Open an app");
   });
 }
 
@@ -303,10 +318,10 @@ for (const deck of all("[data-deck]")) {
 const timers = new WeakMap();
 
 async function copy(button, target) {
-  let message = "Tersalin", state = "data-copied";
+  let message = T("Tersalin", "Copied"), state = "data-copied";
   try { await navigator.clipboard.writeText(target.innerText.trim()); }
   catch {
-    message = "Gagal menyalin. Perintahnya sudah dipilih, tekan Ctrl+C.";
+    message = T("Gagal menyalin. Perintahnya sudah dipilih, tekan Ctrl+C.", "Copying failed. The command is selected, press Ctrl+C.");
     state = "data-failed";
     getSelection().selectAllChildren(target);
   }
@@ -328,6 +343,10 @@ if ("CommandEvent" in window) {
     if (button) copy(button, document.getElementById(button.getAttribute("commandfor")));
   });
 }
+
+// Tautan bahasa ditonjolkan kalau browser pengunjung memakai bahasa halaman yang satunya
+const reads = code => navigator.languages.some(language => language.startsWith(code));
+if (EN ? reads("id") : !reads("id") && !reads("ms")) document.querySelector(".lang").classList.add("offer");
 
 showTheme();
 for (const place of all("[data-scene]")) watcher.observe(place);

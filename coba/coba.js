@@ -1,17 +1,20 @@
 // Pengganti Python-nya Glowdesk di dalam halaman web. Widgetnya asli, datanya contoh.
 // Pesan dari situs: { update, content, art } menggambar ulang, { awake } menjalankan atau menghentikan animasinya.
 (() => {
+  const EN = location.search === "?en";  // widgetnya sendiri masih berbahasa Indonesia, sama seperti aplikasinya
   const NAME = document.documentElement.dataset.widget;
   // Tepi iframe yang diperkecil ikut transparan, supaya tidak muncul garis gelap di sekelilingnya
   document.head.append(Object.assign(document.createElement("style"), { textContent: "html, body { background: none !important; }" }));
   const tell = message => parent.postMessage({ widget: NAME, ...message }, "*");
   const next = (list, value) => list[(list.indexOf(value) + 1) % list.length];
 
-  const QUOTES = [["Terbentur, terbentur, terbentuk.", "Tan Malaka"], ["Perjalanan seribu mil dimulai dari satu langkah.", "Lao Tzu"], ["Sesungguhnya bersama kesulitan ada kemudahan.", "QS. Al-Insyirah: 6"]]
+  const QUOTES = (EN ? [["Struck, struck again, and shaped.", "Tan Malaka"], ["A journey of a thousand miles begins with a single step.", "Lao Tzu"], ["Indeed, with hardship comes ease.", "Quran 94:6"]]
+    : [["Terbentur, terbentur, terbentuk.", "Tan Malaka"], ["Perjalanan seribu mil dimulai dari satu langkah.", "Lao Tzu"], ["Sesungguhnya bersama kesulitan ada kemudahan.", "QS. Al-Insyirah: 6"]])
     .map(([text, source]) => ({ text, source }));
   const APPS = [["terminal", "Terminal"], ["folder", "File Explorer"], ["code", "Visual Studio Code"], ["googlechrome", "Chrome"], ["spotify", "Spotify"], ["whatsapp", "WhatsApp"], ["discord", "Discord"]]
     .map(([id, name]) => ({ id, name, pinned: true }));
-  const SONGS = [["Lagu contoh pertama", "Penyanyi contoh", 215], ["Lagu contoh kedua", "Penyanyi contoh", 187], ["Lagu contoh ketiga", "Penyanyi contoh", 242]];
+  const SONGS = EN ? [["First sample song", "Sample artist", 215], ["Second sample song", "Sample artist", 187], ["Third sample song", "Sample artist", 242]]
+    : [["Lagu contoh pertama", "Penyanyi contoh", 215], ["Lagu contoh kedua", "Penyanyi contoh", 187], ["Lagu contoh ketiga", "Penyanyi contoh", 242]];
   let art = [], photo = null, song = 0, playing = true, position = 74, since = Date.now();
 
   const place = () => Math.min(SONGS[song][2], position + (playing ? (Date.now() - since) / 1000 : 0));
@@ -23,7 +26,7 @@
 
   const api = {
     start_drag: () => false,
-    notes_load: () => ({ tasks: [{ id: "a", text: "Kirim laporan praktikum" }, { id: "b", text: "Beli kabel HDMI" }, { id: "c", text: "Rapikan folder Unduhan", done: true }], note: "", tab: "tugas" }),
+    notes_load: () => ({ tasks: (EN ? ["Send the lab report", "Buy an HDMI cable", "Tidy the Downloads folder"] : ["Kirim laporan praktikum", "Beli kabel HDMI", "Rapikan folder Unduhan"]).map((text, i) => ({ id: String(i), text, done: i === 2 })), note: "", tab: "tugas" }),
     media_now: media,
     media_command(command, seconds) {
       const at = command === "seek" ? seconds : place();
@@ -40,7 +43,7 @@
     open_app: id => tell({ open: id }),
     activate: key => tell({ open: key }),
     search_web: text => { window.open(`https://www.google.com/search?q=${encodeURIComponent(text)}`, "_blank", "noopener"); },
-    search_files: () => tell({ say: "Pencarian file hanya ada di Glowdesk yang terpasang di laptop." }),
+    search_files: () => tell({ say: EN ? "File search only works in Glowdesk installed on your laptop." : "Pencarian file hanya ada di Glowdesk yang terpasang di laptop." }),
     resize: height => tell({ height }),
   };
   window.pywebview = { api: new Proxy({}, { get: (_, name) => async (...values) => api[name]?.(...values) }) };
