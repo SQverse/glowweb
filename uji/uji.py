@@ -32,6 +32,7 @@ u.SetProcessDPIAware()
 for name in ("GetForegroundWindow", "FindWindowW", "GetTopWindow", "GetWindow", "WindowFromPoint", "GetAncestor"):
     getattr(u, name).restype = w.HWND
 u.GetWindow.argtypes = u.GetAncestor.argtypes = [w.HWND, w.UINT]
+u.FindWindowExW.argtypes, u.FindWindowExW.restype = [w.HWND, w.HWND, w.LPCWSTR, w.LPCWSTR], w.HWND
 u.WindowFromPoint.argtypes = [w.POINT]
 u.GetWindowLongPtrW.argtypes, u.GetWindowLongPtrW.restype = [w.HWND, ctypes.c_int], ctypes.c_ssize_t
 for name in ("IsWindowVisible", "IsIconic", "SetForegroundWindow", "GetTopWindow"):
@@ -229,6 +230,14 @@ def clear_screen():
     time.sleep(2)
 
 
+def minimise():
+    """Semua jendela aplikasi diperkecil, supaya dock dan widget kelihatan."""
+    for x in windows():
+        if not x["title"].startswith("Glowdesk") and not x["cloaked"] and not x["iconic"] and int(x["ex"], 16) & 0x100:
+            u.ShowWindow(x["hwnd"], 6)
+    time.sleep(0.8)
+
+
 def wallpapers():
     """Di mana Windows memotong wallpaper Fill. Tiap pixel gambarnya menyimpan letaknya sendiri."""
     import winreg
@@ -256,6 +265,14 @@ def install():
     check("installer selesai tanpa galat", done.returncode == 0 and EXE.exists(), done.returncode)
 
 
+def icons_shown():
+    for x in windows():
+        if x["class"] in ("Progman", "WorkerW"):
+            view = u.FindWindowExW(x["hwnd"], None, "SHELLDLL_DefView", None)
+            if view:
+                return bool(u.IsWindowVisible(u.FindWindowExW(view, None, "SysListView32", None)))
+
+
 def first_run():
     """Pemakai baru: hanya widget dan jendela perkenalan, taskbar tidak disentuh."""
     clear_screen()
@@ -277,10 +294,20 @@ def first_run():
     locked = page("pengaturan", "[document.getElementById('option-transparent_taskbar').disabled, document.getElementById('option-transparent_taskbar').closest('.option').innerText]")
     check("pilihan taskbar transparan sesuai versi Windows", locked and locked[0] == NEW_TASKBAR, locked)
     shot("02-pengaturan")
+    page("pengaturan", "openPage('widget')")
+    time.sleep(1)
+    shot("02-widget")
+    had = icons_shown()
+    page("pengaturan", "document.getElementById('option-icons').click()")
+    check("ikon desktop bisa disembunyikan", had and until(lambda: not icons_shown(), 5), had)
+    page("pengaturan", "document.getElementById('page-widget').scrollTop = 9999; document.getElementById('option-icons').scrollIntoView()")
+    time.sleep(0.6)
+    shot("02-tanpa-ikon")
     check("Glowdesk berhenti dengan rapi", stop())
 
 
 def dock():
+    check("ikon desktop kembali setelah Glowdesk berhenti", icons_shown())
     clear_screen()
     start(FULL)
     check("dock tampil", until(lambda: ours("Glowdesk dock") and ours("Glowdesk dock")["rect"][0] >= 0, 60))
@@ -404,6 +431,7 @@ def tray():
         check("taskbar asli tetap sembunyi", not taskbar_shown())
         page("tray", "api().close()")
         return time.sleep(0.8)
+    minimise()
     page("dock", "document.querySelector('[data-panel=tray]').click()")
     lent = until(taskbar_shown, 4)
     time.sleep(2.2)
@@ -439,10 +467,11 @@ def styles():
         return check("Pengaturan terbuka saat dijalankan lagi", False)
     for name in ("kartu", "koran", "stasiun", "arloji", "kaset", "peta", "bioskop", "komik"):
         page("pengaturan", f"window.pywebview.api.set_style('{name}')")
-        time.sleep(3.5)
-        if name == "kartu":
-            page("pengaturan", "window.pywebview.api.close && window.pywebview.api.close()")
-            time.sleep(1)
+        time.sleep(3)
+        page("pengaturan", "window.pywebview.api.close && window.pywebview.api.close()")
+        minimise()
+        until(lambda: ours("Glowdesk dock"), 6)
+        time.sleep(0.6)
         shot(f"20-{name}")
         check(f"gaya {name}: dock dan jam tampil", ours("Glowdesk dock") and ours("Glowdesk jam"))
         if name == "kartu" and NEW_TASKBAR:  # dock di bawah, tempat yang sama dengan taskbar
@@ -453,10 +482,9 @@ def styles():
             keys(0x1B)
             click(u.GetSystemMetrics(0) // 2, u.GetSystemMetrics(1) // 3)
             check("kartu: dock kembali", until(lambda: ours("Glowdesk dock") and not taskbar_shown(), 8))
-        if name == "kartu":
-            subprocess.Popen([str(EXE)])
-            until(lambda: ours("Glowdesk settings"), 20)
-            time.sleep(1)
+        subprocess.Popen([str(EXE)])
+        until(lambda: ours("Glowdesk settings"), 20)
+        time.sleep(1)
 
 
 def dock_off():
