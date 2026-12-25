@@ -42,7 +42,7 @@ if ($punya) {
     Cek 'tema Glowsh terpasang' ($j.profiles.defaults.colorScheme -like 'Glowsh *') $j.profiles.defaults.colorScheme
     Copy-Item $atur "$Hasil\settings-dipasang.json"
 }
-[void](Jalankan 'pakai.txt' 3 '-ExecutionPolicy Bypass -Command "glowsh version; glowsh greet; gti; foreach ($e in $Error) { \"GALAT: $e\" }"')
+[void](Jalankan 'pakai.txt' 3 '-ExecutionPolicy Bypass -Command "glowsh version; glowsh greet; foreach ($e in $Error) { \"GALAT: $e\" }"')
 Cek 'versi 0.6.1' ((Get-Content "$Hasil\pakai.txt" -Raw) -match '0\.6\.1') ''
 if ($punya) {
     Bersih; Tutup-Terminal; Start-Process explorer.exe 'shell:AppsFolder\Microsoft.WindowsTerminal_8wekyb3d8bbwe!App'; Start-Sleep 16; Bersih; Start-Sleep 1; Foto 'terminal'
@@ -52,7 +52,10 @@ if ($punya) {
     Cek 'Terminal mengisi daftar profilnya' (@($j.profiles.list).Count -gt 0) (@($j.profiles.list).name -join ', ')
     Tutup-Terminal; Start-Sleep 2
 }
+# Terminal lain dengan sapaan Glowsh dibiarkan terbuka, seperti di laptop sungguhan
+$lain = Start-Process powershell -PassThru -ArgumentList '-NoExit -ExecutionPolicy Bypass -Command "glowsh version"'; Start-Sleep 12
 $kode = Jalankan 'copot.txt' 3 "-NoProfile -ExecutionPolicy Bypass -File `"$HOME\.glowsh\uninstall.ps1`""
+Catat "terminal lain masih terbuka: $(-not $lain.HasExited), memuat GlowshSys: $([bool]($lain.Modules.ModuleName -match 'GlowshSys'))"
 Cek 'uninstall selesai' ((Get-Content "$Hasil\copot.txt" -Raw) -notmatch '\[X\]') "kode $kode"
 Cek 'folder .glowsh terhapus' (-not (Test-Path "$HOME\.glowsh")) ((Get-ChildItem "$HOME\.glowsh" -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 5).Name -join ', ')
 Cek 'CMD tidak lagi memanggil Glowsh' (-not ((Get-ItemProperty $cmdKey -Name AutoRun -ErrorAction SilentlyContinue).AutoRun -match 'glowsh')) ''

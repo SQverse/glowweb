@@ -201,7 +201,15 @@ if (Test-Path $GlowHome) {
     try {
         for ($try = 1; $true; $try++) {  # program yang baru selesai kadang masih memegang filenya sebentar
             try { Remove-Item $GlowHome -Recurse -Force; break }
-            catch { if ($try -ge 6) { throw }; Start-Sleep -Milliseconds 700 }
+            catch {
+                if ($try -ge 6) { throw }
+                # File yang sedang dipakai terminal lain (juga terminal ini) tidak bisa dihapus, tapi bisa dipindah ke TEMP
+                foreach ($file in @(Get-ChildItem $GlowHome -Recurse -File -Force -ErrorAction SilentlyContinue)) {
+                    try { Remove-Item -LiteralPath $file.FullName -Force }
+                    catch { try { Move-Item -LiteralPath $file.FullName (Join-Path $env:TEMP "glowsh-$([guid]::NewGuid().ToString('N'))$($file.Extension)") -Force } catch {} }
+                }
+                Start-Sleep -Milliseconds 300
+            }
         }
         Write-Ok (L 'Dihapus' 'Deleted')
     }
