@@ -1,0 +1,37 @@
+
+  Glowsh uninstaller
+  This removes Glowsh from your profile and restores the Windows Terminal theme, console colors,
+  Execution Policy & git settings to how they were, then deletes ~\.glowsh.
+
+
+[*] Removing the Glowsh block from your PowerShell profile
+    [OK] C:\Users\runneradmin\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
+    [OK] C:\Users\runneradmin\Documents\PowerShell\Microsoft.PowerShell_profile.ps1
+
+[*] Restoring Windows Terminal settings
+    [OK] unpackaged
+
+[*] Restoring classic console colors
+    [OK] Done
+
+[*] Restoring the Execution Policy (CurrentUser)
+    [OK] Undefined
+
+[*] Restoring git settings (help.autocorrect)
+    [OK] Done
+
+[*] Terminal-Icons
+    [OK] Kept
+
+[*] Detaching Clink from CMD
+    [OK] Done
+
+[*] Removing glowsh from PATH
+    [OK] Done
+
+[*] Deleting ~\.glowsh
+    [OK] Deleted
+
+  Glowsh has been removed. Close this terminal and open a new one.
+  (Meslo Nerd Font, Windows Terminal & the newer PSReadLine stay installed since they are harmless.)
+

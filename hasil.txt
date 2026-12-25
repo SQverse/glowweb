@@ -1,0 +1,13 @@
+Terminal terpasang: False, settings.json sebelum dipasang: False
+mulai pasang.txt 06:39:05
+LULUS  pemasangan selesai tanpa tanda gagal  [kode 0]
+paket Terminal: , wt: 
+LULUS  Clink terpasang di CMD  []
+mulai pakai.txt 06:41:03
+LULUS  versi 0.6.1  []
+mulai copot.txt 06:41:17
+terminal lain masih terbuka: True, memuat GlowshSys: False
+LULUS  uninstall selesai  [kode 0]
+LULUS  folder .glowsh terhapus  []
+LULUS  CMD tidak lagi memanggil Glowsh  []
+LULUS  CMD terbuka tanpa galat  [halo]
