@@ -1,0 +1,16 @@
+WindowsForms10.Window.8.app.0.aec740_r18_ad1 | Glowdesk Alt+Tab | (0, 0, 1920, 1080) | cloaked=0 ex=0x8010088 iconic=False
+CabinetWClass | Windows (C:) - File Explorer | (400, 229, 1539, 870) | cloaked=0 ex=0x100 iconic=False
+DummyDWMListenerWindow |  | (0, 0, 0, 0) | cloaked=1 ex=0x8200080 iconic=False
+DummyDWMListenerWindow |  | (0, 0, 0, 0) | cloaked=1 ex=0x8200080 iconic=False
+DummyDWMListenerWindow |  | (0, 0, 0, 0) | cloaked=1 ex=0x8200080 iconic=False
+DummyDWMListenerWindow |  | (0, 0, 0, 0) | cloaked=1 ex=0x8200080 iconic=False
+DummyDWMListenerWindow |  | (0, 0, 0, 0) | cloaked=1 ex=0x8200080 iconic=False
+ConsoleWindowClass | C:\ProgramData\GitHub\HostedComputeAgent\hosted-co | (-32000, -32000, -31840, -31972) | cloaked=0 ex=0xc0110 iconic=True
+WindowsForms10.Window.8.app.0.aec740_r18_ad1 | Glowdesk jam | (83, 19, 467, 371) | cloaked=0 ex=0x8010080 iconic=False
+WindowsForms10.Window.8.app.0.aec740_r18_ad1 | Glowdesk cuaca | (1549, 19, 1901, 283) | cloaked=0 ex=0x8010080 iconic=False
+WindowsForms10.Window.8.app.0.aec740_r18_ad1 | Glowdesk quotes | (608, 917, 1376, 1061) | cloaked=0 ex=0x8010080 iconic=False
+WindowsForms10.Window.8.app.0.aec740_r18_ad1 | Glowdesk foto | (1619, 441, 1901, 639) | cloaked=0 ex=0x8010080 iconic=False
+WindowsForms10.Window.8.app.0.aec740_r18_ad1 | Glowdesk cari | (752, 19, 1232, 75) | cloaked=0 ex=0x8010080 iconic=False
+WindowsForms10.Window.8.app.0.aec740_r18_ad1 | Glowdesk musik | (83, 893, 515, 1061) | cloaked=0 ex=0x8010080 iconic=False
+WindowsForms10.Window.8.app.0.aec740_r18_ad1 | Glowdesk catatan | (1581, 709, 1901, 1061) | cloaked=0 ex=0x8010080 iconic=False
+Progman | Program Manager | (0, 0, 1920, 1080) | cloaked=0 ex=0x200080 iconic=False

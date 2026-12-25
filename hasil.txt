@@ -1,0 +1,102 @@
+       ganti resolusi: 0
+       Windows (10, 0, 26100), layar 1920x1080, DPI 96
+       wallpaper 16:10: terpotong kiri -4 dari 0, atas 36 dari 120
+       wallpaper 4:3: terpotong kiri -870 dari 0, atas -432 dari 360
+       wallpaper tegak: terpotong kiri -870 dari 0, atas -387 dari 1320
+       wallpaper lebar: terpotong kiri -824 dari 960, atas -449 dari 0
+LULUS  installer selesai tanpa galat  [0]
+LULUS  jendela perkenalan terbuka
+LULUS  taskbar tetap ada untuk pemakai baru
+LULUS  widget jam tampil  [(19, 19, 403, 371)]
+       DWM sudut: hasil=0x0 nilai=1
+LULUS  pilihan taskbar transparan sesuai versi Windows  [[True, 'Transparent taskbar\nNot supported on Windows 11 yet.']]
+LULUS  ikon desktop bisa disembunyikan  [True]
+LULUS  Glowdesk berhenti dengan rapi
+LULUS  ikon desktop kembali setelah Glowdesk berhenti
+LULUS  dock tampil
+LULUS  taskbar asli disembunyikan
+LULUS  tidak ada ruang kosong sisa taskbar  [(1080, 1080)]
+LULUS  semua widget tampil  [['Glowdesk dock', 'Glowdesk catatan', 'Glowdesk musik', 'Glowdesk cari', 'Glowdesk foto', 'Glowdesk quotes', 'Glowdesk cuaca', 'Glowdesk jam']]
+LULUS  latar semua widget tergambar setelah dock menyala  [[]]
+       isi dock: ['explorer.exe', 'msedge.exe', 'hosted-compute-agent']
+LULUS  dock sembunyi saat ada aplikasi
+LULUS  widget di belakang aplikasi
+LULUS  aplikasi yang jalan ada di dock  [['explorer.exe', 'msedge.exe', 'hosted-compute-agent']]
+LULUS  dock muncul saat kursor di tepi
+LULUS  Alt+Tab carousel tampil
+LULUS  Alt+Tab bawaan tidak ikut muncul
+LULUS  tombol desktop menampilkan widget dan dock lagi
+LULUS  widget di atas ikon desktop
+       klik kanan di (960, 540), kelas SysListView32
+LULUS  menu klik kanan bergaya Glowdesk
+LULUS  menu berisi perintah Windows  [['View', 'Sort by', 'Refresh', 'Paste', 'Paste shortcut', 'Open with Visual Studio', 'New', 'Display settings', 'Personalize', 'Glowdesk settings', 'View', 'Large icons', 'Medium icons', 'Small icons', 'Auto arrange', 'Align to grid', 'Show desktop icons', 'Sort by', 'Name', 'Size', 'Type', 'Date modified', 'New', 'Folder', 'Shortcut', 'Bitmap image', 'Text Document', 'Compressed (zipped) Folder']]
+LULUS  panel Glowdesk notifikasi
+LULUS  notifikasi Windows terbaca  [powershell
+Clear
+just now
+Uji notifikasi
+AutoPlay
+Clear
+2 min ago
+Temp (D:)
+Choose what to do with removable drive.]
+LULUS  notifikasi Windows terbuka  [('Windows.UI.Core.CoreWindow', 'Windows Shell Experience Host')]
+LULUS  panel Glowdesk pengaturan cepat
+       pengaturan cepat: 'WiFi\nNot available\nWiFi\nBluetooth\nThis PC has no WiFi.\nWiFi settings'
+LULUS  panel Glowdesk kalender
+       di depan: TopLevelWindowForOverflowXamlIsland
+LULUS  taskbar asli dipinjamkan
+LULUS  fokus ada di taskbar atau daftar ikonnya  [TopLevelWindowForOverflowXamlIsland]
+LULUS  taskbar sembunyi lagi setelah selesai
+LULUS  dan tetap sembunyi
+       Start: Windows.UI.Core.CoreWindow / Search
+LULUS  Start Menu terbuka dari dock  [Windows.UI.Core.CoreWindow]
+LULUS  Pengaturan terbuka lagi (awal)  [1.9 detik]
+       gaya kartu: 0.9 detik, {'gaya': 'kartu', 'dipasang': 'kartu', 'css': 'kartu.css', 'tampak': 'visible', 'huruf': 'loaded', 'lewat': {}, 'urutan': 3, 'wallpaper': 'er?v=1798202763902168100'}
+LULUS  gaya kartu terpasang
+LULUS  gaya kartu: dock dan jam tampil
+LULUS  kartu: taskbar pinjaman tidak tertutup dock
+LULUS  kartu: dock kembali
+LULUS  Pengaturan terbuka lagi (kartu)  [1.7 detik]
+       gaya koran: 0.7 detik, {'gaya': 'koran', 'dipasang': 'koran', 'css': 'koran.css', 'tampak': 'visible', 'huruf': 'loaded', 'lewat': {}, 'urutan': 4, 'wallpaper': 'er?v=1798202763902168100'}
+LULUS  gaya koran terpasang
+LULUS  gaya koran: dock dan jam tampil
+LULUS  Pengaturan terbuka lagi (koran)  [1.5 detik]
+       gaya stasiun: 0.6 detik, {'gaya': 'stasiun', 'dipasang': 'stasiun', 'css': 'stasiun.css', 'tampak': 'visible', 'huruf': 'loaded', 'lewat': {}, 'urutan': 5, 'wallpaper': 'er?v=1798202763902168100'}
+LULUS  gaya stasiun terpasang
+LULUS  gaya stasiun: dock dan jam tampil
+LULUS  Pengaturan terbuka lagi (stasiun)  [1.5 detik]
+       gaya arloji: 0.6 detik, {'gaya': 'arloji', 'dipasang': 'arloji', 'css': 'arloji.css', 'tampak': 'visible', 'huruf': 'loaded', 'lewat': {}, 'urutan': 6, 'wallpaper': 'er?v=1798202763902168100'}
+LULUS  gaya arloji terpasang
+LULUS  gaya arloji: dock dan jam tampil
+LULUS  Pengaturan terbuka lagi (arloji)  [1.5 detik]
+       gaya kaset: 0.7 detik, {'gaya': 'kaset', 'dipasang': 'kaset', 'css': 'kaset.css', 'tampak': 'visible', 'huruf': 'loaded', 'lewat': {}, 'urutan': 7, 'wallpaper': 'er?v=1798202763902168100'}
+LULUS  gaya kaset terpasang
+LULUS  gaya kaset: dock dan jam tampil
+LULUS  Pengaturan terbuka lagi (kaset)  [1.8 detik]
+       gaya peta: 0.7 detik, {'gaya': 'peta', 'dipasang': 'peta', 'css': 'peta.css', 'tampak': 'visible', 'huruf': 'loaded', 'lewat': {}, 'urutan': 8, 'wallpaper': 'er?v=1798202763902168100'}
+LULUS  gaya peta terpasang
+LULUS  gaya peta: dock dan jam tampil
+LULUS  Pengaturan terbuka lagi (peta)  [1.5 detik]
+       gaya bioskop: 0.6 detik, {'gaya': 'bioskop', 'dipasang': 'bioskop', 'css': 'bioskop.css', 'tampak': 'visible', 'huruf': 'loaded', 'lewat': {}, 'urutan': 9, 'wallpaper': 'er?v=1798202763902168100'}
+LULUS  gaya bioskop terpasang
+LULUS  gaya bioskop: dock dan jam tampil
+LULUS  Pengaturan terbuka lagi (bioskop)  [1.4 detik]
+       gaya komik: 0.7 detik, {'gaya': 'komik', 'dipasang': 'komik', 'css': 'komik.css', 'tampak': 'visible', 'huruf': 'loaded', 'lewat': {}, 'urutan': 10, 'wallpaper': 'er?v=1798202763902168100'}
+LULUS  gaya komik terpasang
+LULUS  gaya komik: dock dan jam tampil
+LULUS  Pengaturan terbuka lagi (komik)  [1.5 detik]
+LULUS  Pengaturan terbuka lagi (koleksi)  [0.0 detik]
+LULUS  gambar yang tidak ada di situs: tidak ada yang berubah  [['C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\DesktopSpotlight\\Assets\\Images\\image_1.jpg', '10', '0']]
+LULUS  gambar rusak ditolak
+LULUS  aurora-biru terpasang  [['C:\\Users\\runneradmin\\AppData\\Local\\Glowdesk\\wallpaper\\aurora-biru.jpg', '10', '0']]
+LULUS  aurora-biru: widget ikut memakainya
+LULUS  fuji-merah terpasang  [['C:\\Users\\runneradmin\\AppData\\Local\\Glowdesk\\wallpaper\\fuji-merah.jpg', '10', '0']]
+LULUS  fuji-merah: widget ikut memakainya
+LULUS  yang sudah diunduh bisa dipakai tanpa internet
+LULUS  wallpaper semula kembali  [['C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\DesktopSpotlight\\Assets\\Images\\image_1.jpg', '10', '0']]
+LULUS  dock dimatikan: taskbar kembali
+LULUS  setelan sembunyi otomatis taskbar dikembalikan
+LULUS  log Glowdesk tanpa galat  [0]
+LULUS  uninstall bersih walau dock sedang menyala
+LULUS  taskbar kembali setelah uninstall

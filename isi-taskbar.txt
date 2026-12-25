@@ -1,0 +1,34 @@
+Windows.UI.Input.InputSite.WindowClass |  |  | 0,1032,1920,48
+Taskbar.TaskbarFrameAutomationPeer | TaskbarFrame |  | 0,1032,1920,48
+ToggleButton | WidgetsButton | Widgets | 10,1032,44,48
+Image | BadgeAnchorSmallTicker |  | 20,1044,24,24
+ToggleButton | StartButton | Start | 650,1032,45,48
+ToggleButton | SearchButton | Search | 697,1040,220,32
+TextBlock | SearchBoxTextBlock | Search | 734,1046,42,19
+Button | SearchGleamButton | Search - Reindeer in winter, Lapland, Finland | 861,1040,56,32
+Image | DynamicSearchBoxGleamImage |  | 862,1043,52,26
+ToggleButton | TaskViewButton | Task View | 919,1032,44,48
+Taskbar.TaskListButtonAutomationPeer | Appid: Microsoft.MicrosoftOfficeHub_8wekyb3d8bbwe!Microsoft.MicrosoftOfficeHub | Copilot pinned | 963,1032,44,48
+Taskbar.TaskListButtonAutomationPeer | Appid: Microsoft.Windows.Explorer | File Explorer - 1 running window pinned | 1007,1032,44,48
+Taskbar.TaskListButtonAutomationPeer | Appid: MSEdge | Microsoft Edge pinned | 1051,1032,44,48
+Taskbar.TaskListButtonAutomationPeer | Appid: Microsoft.WindowsStore_8wekyb3d8bbwe!App | Microsoft Store pinned | 1095,1032,44,48
+Taskbar.TaskListButtonAutomationPeer | Appid: *PID00000a78 | C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent - 1 running window | 1139,1032,44,48
+Taskbar.TaskListButtonAutomationPeer | Appid: Microsoft.WindowsNotepad_8wekyb3d8bbwe!App | Notepad - 1 running window | 1183,1032,44,48
+Taskbar.TaskListButtonAutomationPeer | Appid: Microsoft.WindowsTerminal_8wekyb3d8bbwe!App | Terminal - 1 running window | 1227,1032,44,48
+SystemTray.NormalButton | SystemTrayIcon | Show Hidden Icons Hide | 1678,1032,32,48
+SystemTray.NormalButton | NotifyItemIcon |  OneDrive - Personal
+Not signed in | 1710,1032,32,48
+Image |  |  | 1718,1048,16,16
+SystemTray.AccentButton | SystemTrayIcon | Network Network
+Internet access
+
+Ethernet 6
+No internet access | 1746,1032,24,48
+SystemTray.OmniButtonRight | SystemTrayIcon | Volume No audio device is installed | 1774,1032,24,48
+SystemTray.OmniButtonLeft | SystemTrayIcon | Clock 4:47 AM
+â€Ž12/â€Ž25/â€Ž2026 | 1806,1032,70,48
+SystemTray.OmniButtonRight | SystemTrayIcon | Notifications No new notifications (Do not disturb on) | 1880,1032,24,48
+SystemTray.ShowDesktopButton | SystemTrayIcon | Show Desktop | 1908,1032,12,48
+TrayNotifyWnd |  |  | 1678,1032,242,48
+ReBarWindow32 | 40965 |  | 649,1032,445,48
+MSTaskSwWClass |  | Running applications | 649,1032,445,48
