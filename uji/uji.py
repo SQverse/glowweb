@@ -176,8 +176,8 @@ def start(state=None):
     if state is not None:
         DATA.mkdir(parents=True, exist_ok=True)
         (DATA / "state.json").write_text(json.dumps(state), "utf8")
-    env = {**os.environ, "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS": "--disable-gpu --allow-file-access-from-files "
-           f"--process-per-site --renderer-process-limit=1 --remote-debugging-port=0 --remote-allow-origins=*", "GLOWDESK_PERIKSA": "1"}
+    # Nomor port diikuti argumen yang sama dengan pemakaian biasa
+    env = {**os.environ, "GLOWDESK_PERIKSA": "0 --remote-allow-origins=* --disable-gpu --process-per-site --renderer-process-limit=1"}
     subprocess.Popen([str(EXE)], env=env)
 
 
@@ -196,7 +196,7 @@ def alive():
 
 
 def part(call):
-    if call not in (install, first_run, wallpapers) and not alive():
+    if call not in (install, first_run, wallpapers, dock) and not alive():
         check(f"Glowdesk masih hidup sebelum {call.__name__}", False)
         keep_logs(call.__name__)
         start()
@@ -218,7 +218,8 @@ def keep_logs(when):
 
 def clear_screen():
     """Mesin baru menutupi layar dengan pertanyaan privasi dan jendela sistem."""
-    for name in ("WWAHost.exe", "UserOOBEBroker.exe", "SystemPropertiesAdvanced.exe", "SystemPropertiesComputerName.exe"):
+    for name in ("WWAHost.exe", "UserOOBEBroker.exe", "SystemPropertiesAdvanced.exe", "SystemPropertiesComputerName.exe",
+                 "SystemPropertiesPerformance.exe", "wsl.exe", "StartMenuExperienceHost.exe"):
         subprocess.run(["taskkill", "/f", "/im", name], capture_output=True)
     for x in windows():
         if x["class"] in ("#32770", "Shell_OOBEProxy"):
@@ -257,6 +258,7 @@ def install():
 
 def first_run():
     """Pemakai baru: hanya widget dan jendela perkenalan, taskbar tidak disentuh."""
+    clear_screen()
     before = autohide()
     start()
     check("jendela perkenalan terbuka", until(lambda: ours("Glowdesk settings"), 60))
@@ -279,6 +281,7 @@ def first_run():
 
 
 def dock():
+    clear_screen()
     start(FULL)
     check("dock tampil", until(lambda: ours("Glowdesk dock") and ours("Glowdesk dock")["rect"][0] >= 0, 60))
     time.sleep(6)
