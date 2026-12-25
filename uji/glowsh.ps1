@@ -18,10 +18,15 @@ function Jalankan($file, $menit, $argumen) {
     if (-not $p.WaitForExit($menit * 60000)) { Catat "MACET $file"; Foto "macet-$file"; Stop-Process -Id $p.Id -Force; return 'macet' }
     return $p.ExitCode
 }
+# Di windows-2025 program pengujinya sendiri berjalan di dalam Terminal, jadi yang sudah ada sejak awal dibiarkan
+$awal = @(Get-Process WindowsTerminal -ErrorAction SilentlyContinue).Id
+function Tutup-Terminal { Get-Process WindowsTerminal -ErrorAction SilentlyContinue | Where-Object { $_.Id -notin $awal } | Stop-Process -Force -ErrorAction SilentlyContinue }
+# PowerShell 5.1 harus mulai dengan daftar modulnya sendiri, bukan warisan PowerShell 7 yang menjalankan uji ini
+$env:PSModulePath = "$HOME\Documents\WindowsPowerShell\Modules;$env:ProgramFiles\WindowsPowerShell\Modules;$env:WINDIR\system32\WindowsPowerShell\v1.0\Modules"
 function Bersih { 'WWAHost','UserOOBEBroker','SystemPropertiesAdvanced','SystemPropertiesComputerName','wsl' | ForEach-Object { Stop-Process -Name $_ -Force -ErrorAction SilentlyContinue } }
 $punya = Test-Path $pkg
 Catat "Terminal terpasang: $punya, settings.json sebelum dipasang: $(Test-Path $atur)"
-if ($punya -and (Test-Path $atur)) { Stop-Process -Name WindowsTerminal -Force -ErrorAction SilentlyContinue; Remove-Item $atur; Catat 'settings.json dibuang supaya seperti belum pernah dibuka' }
+if ($punya -and (Test-Path $atur)) { Tutup-Terminal; Remove-Item $atur; Catat 'settings.json dibuang supaya seperti belum pernah dibuka' }
 
 $kode = Jalankan 'pasang.txt' 6 "-NoProfile -ExecutionPolicy Bypass -File `"$akar\glowsh\install.ps1`""
 $pasang = Get-Content "$Hasil\pasang.txt" -Raw
@@ -40,12 +45,12 @@ if ($punya) {
 [void](Jalankan 'pakai.txt' 3 '-ExecutionPolicy Bypass -Command "glowsh version; glowsh greet; gti; foreach ($e in $Error) { \"GALAT: $e\" }"')
 Cek 'versi 0.6.1' ((Get-Content "$Hasil\pakai.txt" -Raw) -match '0\.6\.1') ''
 if ($punya) {
-    Bersih; Stop-Process -Name WindowsTerminal -Force -ErrorAction SilentlyContinue; Start-Process explorer.exe 'shell:AppsFolder\Microsoft.WindowsTerminal_8wekyb3d8bbwe!App'; Start-Sleep 16; Bersih; Start-Sleep 1; Foto 'terminal'
+    Bersih; Tutup-Terminal; Start-Process explorer.exe 'shell:AppsFolder\Microsoft.WindowsTerminal_8wekyb3d8bbwe!App'; Start-Sleep 16; Bersih; Start-Sleep 1; Foto 'terminal'
     $j = Get-Content $atur -Raw | ConvertFrom-Json
     Copy-Item $atur "$Hasil\settings-dibuka.json"
     Cek 'tema bertahan setelah Terminal dibuka' ($j.profiles.defaults.colorScheme -like 'Glowsh *') $j.profiles.defaults.colorScheme
     Cek 'Terminal mengisi daftar profilnya' (@($j.profiles.list).Count -gt 0) (@($j.profiles.list).name -join ', ')
-    Stop-Process -Name WindowsTerminal -Force -ErrorAction SilentlyContinue; Start-Sleep 2
+    Tutup-Terminal; Start-Sleep 2
 }
 $kode = Jalankan 'copot.txt' 3 "-NoProfile -ExecutionPolicy Bypass -File `"$HOME\.glowsh\uninstall.ps1`""
 Cek 'uninstall selesai' ((Get-Content "$Hasil\copot.txt" -Raw) -notmatch '\[X\]') "kode $kode"
