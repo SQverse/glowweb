@@ -2,6 +2,7 @@
 param([string]$Hasil)
 if ($env:GITHUB_ACTIONS -ne 'true') { throw 'Hanya untuk mesin uji GitHub Actions.' }
 New-Item -ItemType Directory -Force $Hasil | Out-Null
+$ErrorActionPreference = 'Continue'
 $env:GLOWSH_LANG = 'en'; $env:GLOWSH_THEME = 'senja'; $env:GLOWSH_YES = '1'
 $akar = Split-Path $PSScriptRoot
 $pkg = "$env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe"
@@ -9,36 +10,53 @@ $atur = "$pkg\LocalState\settings.json"
 function Catat($t) { $t | Out-File "$Hasil\hasil.txt" -Append -Encoding utf8 }
 function Cek($nama, $ok, $isi) { Catat ("{0}  {1}  [{2}]" -f $(if ($ok) { 'LULUS' } else { 'GAGAL' }), $nama, $isi) }
 function Foto($nama) { python -c "import sys; from PIL import ImageGrab; ImageGrab.grab().convert('RGB').save(sys.argv[1], quality=85)" "$Hasil\$nama.jpg" }
+# Keluarannya ke file, dan yang ditunggu hanya proses itu sendiri: Terminal yang ikut dibuka tidak menahan pengujian
+function Jalankan($file, $menit, $argumen) {
+    Catat "mulai $file $(Get-Date -Format HH:mm:ss)"
+    $p = Start-Process powershell -ArgumentList $argumen -PassThru -WindowStyle Hidden -RedirectStandardOutput "$Hasil\$file" -RedirectStandardError "$Hasil\galat-$file"
+    [void]$p.Handle
+    if (-not $p.WaitForExit($menit * 60000)) { Catat "MACET $file"; Foto "macet-$file"; Stop-Process -Id $p.Id -Force; return 'macet' }
+    return $p.ExitCode
+}
 function Bersih { 'WWAHost','UserOOBEBroker','SystemPropertiesAdvanced','SystemPropertiesComputerName','wsl' | ForEach-Object { Stop-Process -Name $_ -Force -ErrorAction SilentlyContinue } }
 $punya = Test-Path $pkg
 Catat "Terminal terpasang: $punya, settings.json sebelum dipasang: $(Test-Path $atur)"
 if ($punya -and (Test-Path $atur)) { Stop-Process -Name WindowsTerminal -Force -ErrorAction SilentlyContinue; Remove-Item $atur; Catat 'settings.json dibuang supaya seperti belum pernah dibuka' }
 
-powershell -NoProfile -ExecutionPolicy Bypass -File "$akar\glowsh\install.ps1" *>&1 | Out-File "$Hasil\pasang.txt" -Encoding utf8
+$kode = Jalankan 'pasang.txt' 6 "-NoProfile -ExecutionPolicy Bypass -File `"$akar\glowsh\install.ps1`""
 $pasang = Get-Content "$Hasil\pasang.txt" -Raw
-Cek 'pemasangan selesai tanpa tanda gagal' ($LASTEXITCODE -eq 0 -and $pasang -notmatch '\[X\]') "kode $LASTEXITCODE"
+Cek 'pemasangan selesai tanpa tanda gagal' ($kode -eq 0 -and $pasang -notmatch '\[X\]') "kode $kode"
+$paket = [bool](Get-AppxPackage Microsoft.WindowsTerminal -ErrorAction SilentlyContinue)
+Catat "paket Terminal: $paket, wt: $((Get-Command wt.exe -ErrorAction SilentlyContinue).Source)"
+$punya = $punya -or $paket
+$cmdKey = 'HKCU:\Software\Microsoft\Command Processor'
+Cek 'Clink terpasang di CMD' ((Get-ItemProperty $cmdKey -Name AutoRun -ErrorAction SilentlyContinue).AutoRun -match 'glowsh') ''
 if ($punya) {
     Cek 'settings.json dibuat' (Test-Path $atur) $atur
     $j = Get-Content $atur -Raw | ConvertFrom-Json
     Cek 'tema Glowsh terpasang' ($j.profiles.defaults.colorScheme -like 'Glowsh *') $j.profiles.defaults.colorScheme
     Copy-Item $atur "$Hasil\settings-dipasang.json"
 }
-powershell -ExecutionPolicy Bypass -Command 'glowsh version; glowsh doctor; glowsh greet; gti; foreach ($e in $Error) { "GALAT: $e" }' *>&1 | Out-File "$Hasil\pakai.txt" -Encoding utf8
+[void](Jalankan 'pakai.txt' 3 '-ExecutionPolicy Bypass -Command "glowsh version; glowsh greet; gti; foreach ($e in $Error) { \"GALAT: $e\" }"')
 Cek 'versi 0.6.1' ((Get-Content "$Hasil\pakai.txt" -Raw) -match '0\.6\.1') ''
 if ($punya) {
-    Bersih; Start-Process wt.exe; Start-Sleep 16; Bersih; Start-Sleep 1; Foto 'terminal'
+    Bersih; Stop-Process -Name WindowsTerminal -Force -ErrorAction SilentlyContinue; Start-Process explorer.exe 'shell:AppsFolder\Microsoft.WindowsTerminal_8wekyb3d8bbwe!App'; Start-Sleep 16; Bersih; Start-Sleep 1; Foto 'terminal'
     $j = Get-Content $atur -Raw | ConvertFrom-Json
     Copy-Item $atur "$Hasil\settings-dibuka.json"
     Cek 'tema bertahan setelah Terminal dibuka' ($j.profiles.defaults.colorScheme -like 'Glowsh *') $j.profiles.defaults.colorScheme
     Cek 'Terminal mengisi daftar profilnya' (@($j.profiles.list).Count -gt 0) (@($j.profiles.list).name -join ', ')
     Stop-Process -Name WindowsTerminal -Force -ErrorAction SilentlyContinue; Start-Sleep 2
 }
-powershell -NoProfile -ExecutionPolicy Bypass -File "$HOME\.glowsh\uninstall.ps1" *>&1 | Out-File "$Hasil\copot.txt" -Encoding utf8
-Cek 'uninstall selesai' ((Get-Content "$Hasil\copot.txt" -Raw) -notmatch '\[X\]') "kode $LASTEXITCODE"
+$kode = Jalankan 'copot.txt' 3 "-NoProfile -ExecutionPolicy Bypass -File `"$HOME\.glowsh\uninstall.ps1`""
+Cek 'uninstall selesai' ((Get-Content "$Hasil\copot.txt" -Raw) -notmatch '\[X\]') "kode $kode"
+Cek 'folder .glowsh terhapus' (-not (Test-Path "$HOME\.glowsh")) ((Get-ChildItem "$HOME\.glowsh" -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 5).Name -join ', ')
+Cek 'CMD tidak lagi memanggil Glowsh' (-not ((Get-ItemProperty $cmdKey -Name AutoRun -ErrorAction SilentlyContinue).AutoRun -match 'glowsh')) ''
+$cmd = (cmd /c "echo halo" 2>&1 | Out-String).Trim()
+Cek 'CMD terbuka tanpa galat' ($cmd -eq 'halo') $cmd
 if ($punya) {
     $t = Get-Content $atur -Raw
     Cek 'tidak ada sisa tema Glowsh' ($t -notmatch 'Glowsh') ''
     Copy-Item $atur "$Hasil\settings-dicopot.json"
-    Bersih; Start-Process wt.exe; Start-Sleep 10; Bersih; Start-Sleep 1; Foto 'terminal-dicopot'
+    Bersih; Start-Process explorer.exe 'shell:AppsFolder\Microsoft.WindowsTerminal_8wekyb3d8bbwe!App'; Start-Sleep 10; Bersih; Start-Sleep 1; Foto 'terminal-dicopot'
 }
 exit 0

@@ -21,6 +21,7 @@ jobs:
         run: python -u uji/uji.py (Get-Item uji/*-Setup.exe).FullName hasil
         shell: pwsh
       - if: matrix.apa == 'glowsh'
+        timeout-minutes: 14
         run: ./uji/glowsh.ps1 -Hasil hasil
         shell: pwsh
       - name: Simpan hasil
