@@ -485,11 +485,20 @@ def start_menu():
     time.sleep(1)
 
 
+def reopen_settings(when):
+    """Glowdesk dijalankan lagi: Pengaturan muncul di layar, dan isinya siap."""
+    began = time.time()
+    subprocess.Popen([str(EXE)])
+    seen = until(lambda: (ours("Glowdesk settings") or {"rect": (-1,)})["rect"][0] >= 0, 25)
+    ready = seen and until(lambda: page("pengaturan", "Boolean(window.pywebview?.api?.set_style && data)"), 15)
+    check(f"Pengaturan terbuka lagi ({when})", ready, f"{time.time() - began:.1f} detik")
+    return ready
+
+
 def styles():
     """Tiap gaya bergantian tanpa menyalakan ulang, lewat jendela Pengaturan."""
-    subprocess.Popen([str(EXE)])  # dibuka lagi: memunculkan Pengaturan
-    if not until(lambda: ours("Glowdesk settings"), 20):
-        return check("Pengaturan terbuka saat dijalankan lagi", False)
+    if not reopen_settings("awal"):
+        return
     for name in ("kartu", "koran", "stasiun", "arloji", "kaset", "peta", "bioskop", "komik"):
         page("pengaturan", f"window.pywebview.api.set_style('{name}')")
         applied = until(lambda: page("jam", "data.style") == name, 8)
@@ -513,9 +522,7 @@ def styles():
             keys(0x1B)
             click(u.GetSystemMetrics(0) // 2, u.GetSystemMetrics(1) // 3)
             check("kartu: dock kembali", until(lambda: ours("Glowdesk dock") and not taskbar_shown(), 8))
-        subprocess.Popen([str(EXE)])
-        until(lambda: ours("Glowdesk settings"), 20)
-        time.sleep(1)
+        reopen_settings(name)
 
 
 def dock_off():
