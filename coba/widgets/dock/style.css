@@ -3,7 +3,7 @@
   position: relative; height: 100%; padding: 18px 0 10px;
   display: flex; flex-direction: column; justify-content: space-between;
 }
-body.floating { --ink: #fff !important; }
+body.floating { --ink: #fff !important; --accent: var(--accent-dark); }
 body.floating #backdrop { display: none; }
 body.floating #dock { color: #fff; background: #111; box-shadow: inset -1px 0 rgb(255 255 255 / .12); }
 
@@ -12,6 +12,10 @@ button:focus-visible { background: color-mix(in srgb, currentColor 18%, transpar
 svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 svg.solid, .dot, .level, .speaker { fill: currentColor; }
 svg.solid, .dot, .level { stroke: none; }
+
+/* Di atas wallpaper, tiap bagian memakai tinta sesuai wallpaper di belakangnya sendiri (tint di main.js) */
+body:not(.floating) .tinted { --accent: var(--side-accent); color: var(--side-ink); }
+body:not(.floating) .tinted.mixed { filter: drop-shadow(0 0 1px var(--side-shade)) drop-shadow(0 0 3px var(--side-shade)); }
 
 /* --size diatur main.js dari jarak kursor; tetangganya ikut bergeser memberi ruang */
 .app {
@@ -62,7 +66,7 @@ svg.solid, .dot, .level { stroke: none; }
 #notifications { position: relative; }
 #unseen {
   position: absolute; top: 4px; left: 25px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 8px;
-  font-size: 10px; font-weight: 600; line-height: 15px; text-align: center; color: #111; background: var(--accent);
+  font-size: 10px; font-weight: 600; line-height: 15px; text-align: center; color: #111; background: var(--accent-dark);
 }
 
 .weak { opacity: .28; }

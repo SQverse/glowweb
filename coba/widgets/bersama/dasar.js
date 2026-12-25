@@ -54,61 +54,111 @@ function drawBackdrop() {
     const ratios = [p.screenWidth / w, p.screenHeight / h];
     const scale = { fill: Math.max(...ratios), fit: Math.min(...ratios), center: 1 }[wallpaper.fit];
     const width = scale ? w * scale : p.screenWidth, height = scale ? h * scale : p.screenHeight;
-    ctx.drawImage(image, (p.screenWidth - width) / 2, (p.screenHeight - height) / 2, width, height);
+    // Pilihan Fill: Windows memotong sepertiga dari atas dan dua pertiga dari bawah
+    const top = (p.screenHeight - height) / (wallpaper.fit === "fill" ? 3 : 2);
+    ctx.drawImage(image, (p.screenWidth - width) / 2, top, width, height);
   }
   ctx.restore();
 }
 
 // ---------- warna: tinta mengikuti terang-gelapnya wallpaper, aksen dari tema. Gaya lain memakai warna dari dress()
 
-const contrast = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-
 function paintColors() {
   const { data: px } = backdrop.getContext("2d").getImageData(0, 0, backdrop.width, backdrop.height);
   let behind = 0, count = 0;
   for (let i = 0; i < px.length; i += 4 * 97, count++) behind += brightness([px[i], px[i + 1], px[i + 2]]);
   behind /= count;
-  const dark = contrast(1, behind) >= contrast(0, behind);
+  const dark = ratio(1, behind) >= ratio(0, behind);
   const ink = dark ? 255 : 0;
-  let accent = channels(data.colors.a1);
-  for (let i = 0; i < 20 && contrast(brightness(accent), behind) < 4.5; i++) {
-    accent = accent.map(v => v + (ink - v) * 0.1);
-  }
+  const accent = readable(channels(data.colors.a1), behind, ink);
   const root = document.documentElement.style;
   root.setProperty("--ink", dark ? "#fff" : "#111");
   root.setProperty("--shade", dark ? "#111" : "#fff");
-  root.setProperty("--accent", `rgb(${accent.map(Math.round)})`);
-  if (data.style === "cahaya") hooks.paint?.(`rgb(${accent.map(Math.round)})`, dark ? "#fff" : "#111");
+  root.setProperty("--accent", accent);
+  root.setProperty("--accent-dark", readable(channels(data.colors.a1), 0.008, 255));  // untuk dipakai di atas #161616
+  if (data.style === "cahaya") hooks.paint?.(accent, dark ? "#fff" : "#111");
   else hooks.paint?.(data.colors.glow, getComputedStyle(document.documentElement).getPropertyValue("--scene-ink").trim() || data.colors.fg);
 }
 
+// Browser bisa menahan decode() dan tanda CSS siap tanpa batas. Tidak satu pun boleh menahan data baru.
+const late = {};  // langkah yang pernah lewat batas, dibaca pengujian
+const within = (ms, step, work) => Promise.race([work, new Promise(done => setTimeout(done, ms, "late"))])
+  .then(result => (result === "late" && (late[step] = (late[step] ?? 0) + 1), result));
+
+const again = (src, mark) => src + (src.includes("?") ? "&" : "?") + mark;  // alamat baru, supaya tidak diambil dari cache
 async function loadImage(src) {
   if (!src) return null;
-  const next = new Image();
-  next.src = src;
-  try {
-    await next.decode();
-    return next;
-  } catch {
-    return null;
+  for (let turn = 1; turn <= 6; turn++) {  // berkasnya bisa sedang ditulis ulang oleh Windows
+    const next = new Image();
+    next.src = turn > 1 ? again(src, `lagi=${turn}`) : src;
+    try {
+      if (await within(3000, "gambar", next.decode()) !== "late" || next.naturalWidth) return next;
+    } catch {
+      await new Promise(done => setTimeout(done, 250 * turn));
+    }
   }
+  return null;
+}
+
+// Gambar besar (wallpaper 4K) kadang gagal digambar tanpa galat saat semua widget memuatnya bersamaan:
+// kanvasnya tinggal warna latar. Kalau begitu, muat dan gambar lagi.
+function blank() {
+  const { width, height } = backdrop, { data: px } = backdrop.getContext("2d").getImageData(0, 0, width, height);
+  const step = 4 * Math.max(1, Math.floor(width * height / 400));
+  for (let i = step; i < px.length; i += step) if (px[i] !== px[0] || px[i + 1] !== px[1] || px[i + 2] !== px[2]) return false;
+  return true;
+}
+
+let repairing = false, plain = null;  // plain: wallpaper yang memang satu warna, tidak perlu dicoba terus
+async function repair() {
+  if (repairing || plain === data.wallpaper.src) return;
+  repairing = true;
+  for (let turn = 1; turn <= 6 && data.wallpaper.src && blank(); turn++) {
+    await new Promise(done => setTimeout(done, 300 * turn));
+    const { src } = data.wallpaper;
+    const fresh = await loadImage(again(src, `ulang=${turn}`));
+    if (src !== data.wallpaper.src) continue;
+    image = fresh ?? image;
+    drawBackdrop();
+    paintColors();
+    window.glowdesk.repaired = turn;
+  }
+  if (data.wallpaper.src && blank()) plain = data.wallpaper.src;
+  repairing = false;
 }
 
 // ---------- dipanggil glowdesk.py
 
+// Hurufnya baru siap setelah isinya digambar: ukur dan gambar lagi
+addEventListener("fontslate", () => {
+  if (!data) return;
+  hooks.restyle?.();
+  hooks.render(Date.now());
+});
+
+let latest = 0, restyle = false;  // update() yang datang selagi yang lama masih memuat, yang lama dilepas
+let placed = null;  // letak terbaru, juga yang datang selagi update() menunggu gambarnya
+
 window.glowdesk = {
   async update(next) {
-    const changed = next.wallpaper.src !== data?.wallpaper.src;
-    const [loaded, restyled] = await Promise.all([changed ? loadImage(next.wallpaper.src) : image, dress(next)]);
+    placed = null;
+    const turn = ++latest, changed = next.wallpaper.src !== data?.wallpaper.src;
+    const [loaded, restyled] = await Promise.all([changed ? loadImage(next.wallpaper.src) : image, within(3000, "css", dress(next))]);
+    restyle ||= Boolean(restyled);
+    if (turn !== latest) return;
     data = next;
+    if (placed) data.placement = placed;
     image = loaded;
     drawBackdrop();
     paintColors();
-    if (restyled) hooks.restyle?.();
+    repair();
+    if (restyle) hooks.restyle?.();
+    restyle = false;
     hooks.render(Date.now());
   },
   setAwake: awake => hooks.setAwake?.(awake),
   move(placement) {
+    placed = placement;
     if (!data) return;
     data.placement = placement;
     drawBackdrop();

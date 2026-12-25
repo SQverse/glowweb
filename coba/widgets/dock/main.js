@@ -10,9 +10,34 @@ const along = event => (flat() ? event.clientX : event.clientY);
 const boxOf = button => { const { left, top, right, bottom } = button.getBoundingClientRect(); return [left, top, right, bottom]; };
 const accentNow = () => {
   const style = getComputedStyle(document.documentElement);
-  return (style.getPropertyValue("--lit") || style.getPropertyValue("--accent")).trim();
+  return (style.getPropertyValue("--lit") || style.getPropertyValue("--accent-dark")).trim();
 };
 
+// ---------- tinta di atas wallpaper: atas dan bawah dock bisa sangat berbeda terangnya
+
+let tinted = 0;  // jumlah aplikasi saat terakhir dihitung
+function tint() {
+  tinted = apps.children.length;
+  for (const side of [$("desktop"), apps, $("status")]) {
+    side.classList.toggle("tinted", data.style === "cahaya");
+    if (data.style !== "cahaya") continue;
+    const box = side.getBoundingClientRect(), scale = backdrop.width / innerWidth;
+    const height = Math.max(1, Math.round(Math.max(box.height, 12) * scale));
+    const { data: px } = backdrop.getContext("2d").getImageData(0, Math.max(0, Math.round(box.top * scale)), backdrop.width, height);
+    const rows = [];  // terangnya tiap 12 baris
+    for (let y = 0; y < height; y += 12) {
+      let sum = 0, count = 0;
+      for (let i = y * backdrop.width * 4; i < Math.min(y + 12, height) * backdrop.width * 4; i += 4 * 7, count++) sum += brightness([px[i], px[i + 1], px[i + 2]]);
+      rows.push(sum / count);
+    }
+    const worst = ink => Math.min(...rows.map(row => ratio(ink, row)));
+    const white = worst(1) >= worst(0.006), average = rows.reduce((a, b) => a + b) / rows.length;
+    side.classList.toggle("mixed", Math.max(worst(1), worst(0.006)) < 4.5);
+    side.style.setProperty("--side-ink", white ? "#fff" : "#111");
+    side.style.setProperty("--side-shade", white ? "#111" : "#fff");
+    side.style.setProperty("--side-accent", readable(channels(data.colors.a1), average, white ? 255 : 0));
+  }
+}
 // ---------- ikon membesar mengikuti kursor
 
 function magnify(y) {  // hanya di Cahaya; gaya lain menyorot ikonnya lewat CSS
@@ -98,7 +123,7 @@ function drawStatus(next) {
   $("notifications").title = T("Notifikasi", "Notifications") + (unseen ? ` (${unseen} ${T("baru", "new")})` : "");
 
   const weak = (id, part, value) => $(id).querySelector(part).classList.toggle("weak", value);
-  $("wifi").title = wifi ? `${wifi.name} (${wifi.quality}%)` : T("WiFi tidak tersambung", "WiFi not connected");
+  $("wifi").title = wifi ? `${wifi.name ?? T("WiFi tersambung", "WiFi connected")} (${wifi.quality}%)` : T("WiFi tidak tersambung", "WiFi not connected");
   weak("wifi", ".dot", !wifi);
   weak("wifi", ".w1", !wifi || wifi.quality < 20);
   weak("wifi", ".w2", !wifi || wifi.quality < 45);
@@ -203,6 +228,7 @@ document.addEventListener("contextmenu", event => { event.preventDefault(); even
 window.glowdesk.setContent = ({ items, status, floating }) => {
   document.body.classList.toggle("floating", floating);
   drawApps(items);
+  if (data && apps.children.length !== tinted) tint();
   drawStatus(status);
   reshape();
 };
@@ -221,6 +247,7 @@ new ResizeObserver(reshape).observe(dock);
 window.glowdesk.reset = () => magnify(null);
 
 startWidget({
+  paint: tint,
   busy: () => true,  // dock tidak bisa digeser
   restyle() {
     shaped = undefined;  // potongan dari gaya sebelumnya selalu dilepas

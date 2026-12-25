@@ -8,6 +8,14 @@ function brightness(color) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
+const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+
+// Warna digeser ke arah tinta (0 hitam, 255 putih) sampai terbaca di atas latar seterang behind
+function readable(color, behind, ink, goal = 4.5) {
+  for (let i = 0; i < 20 && ratio(brightness(color), behind) < goal; i++) color = color.map(v => v + (ink - v) * 0.1);
+  return `rgb(${color.map(Math.round)})`;
+}
+
 // Selesai setelah CSS gayanya siap, supaya ukuran huruf sudah benar saat isinya digambar.
 // Isinya true kalau gaya atau bahasanya berganti.
 function dress({ style, colors, edge, lang }) {
@@ -25,7 +33,16 @@ function dress({ style, colors, edge, lang }) {
     return Promise.resolve(true);
   }
   return new Promise(done => {
-    extra.onload = extra.onerror = () => document.fonts.ready.then(() => done(true));
+    // fonts.ready bisa tertahan selama jendelanya tidak digambar (tertutup jendela lain), jadi ditunggu sebentar saja
+    extra.onload = extra.onerror = () => {
+      let late = false;
+      const timer = setTimeout(() => { late = true; done(true); }, 1200);
+      document.fonts.ready.then(() => {
+        clearTimeout(timer);
+        if (late && dressing.dataset.style === style) dispatchEvent(new Event("fontslate"));
+        done(true);
+      });
+    };
     extra.href = `../gaya/${style}.css`;
   });
 }
