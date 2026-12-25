@@ -6,6 +6,7 @@ python uji.py <Setup.exe> <folder hasil>
 import ctypes
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -178,7 +179,8 @@ def start(state=None):
         DATA.mkdir(parents=True, exist_ok=True)
         (DATA / "state.json").write_text(json.dumps(state), "utf8")
     # Nomor port diikuti argumen yang sama dengan pemakaian biasa
-    env = {**os.environ, "GLOWDESK_PERIKSA": "0 --remote-allow-origins=* --disable-gpu --process-per-site --renderer-process-limit=1"}
+    env = {**os.environ, "GLOWDESK_PERIKSA": "0 --remote-allow-origins=* --disable-gpu --process-per-site --renderer-process-limit=1",
+           "GLOWDESK_KOLEKSI": "http://127.0.0.1:8123/"}
     subprocess.Popen([str(EXE)], env=env)
 
 
@@ -529,6 +531,51 @@ def styles():
         reopen_settings(name)
 
 
+def gallery():
+    """Wallpaper dari koleksi: diunduh, dipasang, ditolak kalau rusak, dan yang lama kembali persis."""
+    import hashlib
+    import winreg
+
+    def hung():
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Control Panel\Desktop") as key:
+            return [winreg.QueryValueEx(key, name)[0] for name in ("WallPaper", "WallpaperStyle", "TileWallpaper")]
+
+    def hang(name):
+        code = f"window.pywebview.api.set_wallpaper({json.dumps(name)}).then(look => look && [look.hung, Boolean(look.before)])"
+        return page("pengaturan", code)
+
+    if not reopen_settings("koleksi"):
+        return
+    folder = Path(__file__).parent / "koleksi"  # beberapa gambar asli, satu di antaranya sengaja dirusak
+    good = sorted(f.stem for f in folder.glob("*.jpg") if f.stem != "rusak")
+    items = json.loads(page("pengaturan", "JSON.stringify(data.collection)"))
+    original, picture = hung(), hashlib.sha256(Path(hung()[0]).read_bytes()).hexdigest()
+    server = subprocess.Popen([sys.executable, "-m", "http.server", "8123", "--bind", "127.0.0.1", "-d", str(folder)],
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    time.sleep(2)
+    try:
+        other = next(item["id"] for item in items if item["id"] not in good)
+        check("gambar yang tidak ada di situs: tidak ada yang berubah", hang(other) is None and hung() == original, hung())
+        shutil.copy(folder / "rusak.jpg", folder / f"{other}.jpg")
+        check("gambar rusak ditolak", hang(other) is None and hung() == original and not (DATA / f"wallpaper/{other}.jpg").exists())
+        (folder / f"{other}.jpg").unlink()
+        for name in good:
+            answer = hang(name)
+            check(f"{name} terpasang", answer == [name, True] and Path(hung()[0]) == DATA / f"wallpaper/{name}.jpg" and hung()[1:] == ["10", "0"], hung())
+            check(f"{name}: widget ikut memakainya", until(lambda: page("jam", "!blank() && image?.naturalWidth") == 2560, 12))
+            page("pengaturan", "openPage('wallpaper')")
+            time.sleep(1)
+            shot(f"24-{name}")
+    finally:
+        server.kill()
+    check("yang sudah diunduh bisa dipakai tanpa internet", hang(good[0]) == [good[0], True])
+    answer, now = hang(None), hung()
+    same = Path(now[0]).is_file() and hashlib.sha256(Path(now[0]).read_bytes()).hexdigest() == picture
+    check("wallpaper semula kembali", answer == [None, False] and same and now[1:] == original[1:], now)
+    time.sleep(1.5)
+    shot("25-semula")
+
+
 def dock_off():
     page("pengaturan", "window.pywebview.api.set_option('dock', false)")
     check("dock dimatikan: taskbar kembali", until(taskbar_shown, 8) and not ours("Glowdesk dock"))
@@ -558,7 +605,7 @@ clear_screen()
 note(f"Windows {sys.getwindowsversion().platform_version}, layar {u.GetSystemMetrics(0)}x{u.GetSystemMetrics(1)}, DPI {u.GetDpiForSystem()}")
 shot("00-awal")
 dump("awal")
-for step in (wallpapers, install, first_run, dock, covered, alt_tab, show_desktop, right_click, panels, tray, start_menu, styles, dock_off, uninstall):
+for step in (wallpapers, install, first_run, dock, covered, alt_tab, show_desktop, right_click, panels, tray, start_menu, styles, gallery, dock_off, uninstall):
     part(step)
     (OUT / "hasil.txt").write_text("\n".join(notes), "utf8")
 events = subprocess.run(["powershell", "-NoProfile", "-Command", "Get-WinEvent -FilterHashtable @{LogName='Application';Level=2} -MaxEvents 8 |"
