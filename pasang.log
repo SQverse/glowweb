@@ -1,0 +1,1553 @@
+﻿2026-12-25 12:46:03.454   Log opened. (Time zone: UTC+00:00)
+2026-12-25 12:46:03.454   Setup version: Inno Setup version 6.7.4
+2026-12-25 12:46:03.454   Original Setup EXE: D:\a\glowweb\glowweb\uji\Glowdesk-0.12.0-Setup.exe
+2026-12-25 12:46:03.454   Setup command line: /SL5="$50174,13228155,865280,D:\a\glowweb\glowweb\uji\Glowdesk-0.12.0-Setup.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LANG=en /LOG=D:\a\glowweb\glowweb\hasil\pasang.log
+2026-12-25 12:46:03.454   Windows version: 10.0.26100
+2026-12-25 12:46:03.454   Windows architecture: x64 (64-bit)
+2026-12-25 12:46:03.454   Machine types supported by system: x86 x64
+2026-12-25 12:46:03.455   User privileges: Administrative
+2026-12-25 12:46:03.458   Administrative install mode: No
+2026-12-25 12:46:03.458   Install mode root key: HKEY_CURRENT_USER
+2026-12-25 12:46:03.458   64-bit install mode: Yes
+2026-12-25 12:46:03.458   RedirectionGuard status for current process: Enabled in enforcing mode
+2026-12-25 12:46:03.459   Created protected temporary directory: C:\Users\RUNNER~1\AppData\Local\Temp\is-KKOF7QNB4J.tmp
+2026-12-25 12:46:03.908   Starting the installation process.
+2026-12-25 12:46:03.910   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk
+2026-12-25 12:46:03.910   Directory for uninstall files: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk
+2026-12-25 12:46:03.910   Creating new uninstall log: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\unins000.dat
+2026-12-25 12:46:03.992   -- File entry --
+2026-12-25 12:46:03.992   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\unins000.exe
+2026-12-25 12:46:03.992   Non-default bitness: 32-bit
+2026-12-25 12:46:04.097   Time stamp of our file: 2026-12-25 12:46:03.109
+2026-12-25 12:46:04.097   Installing the file.
+2026-12-25 12:46:04.111   Successfully installed the file.
+2026-12-25 12:46:04.111   -- File entry --
+2026-12-25 12:46:04.111   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\Glowdesk.exe
+2026-12-25 12:46:04.111   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.111   Installing the file.
+2026-12-25 12:46:04.178   Successfully installed the file.
+2026-12-25 12:46:04.178   -- File entry --
+2026-12-25 12:46:04.178   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\base_library.zip
+2026-12-25 12:46:04.178   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.178   Installing the file.
+2026-12-25 12:46:04.178   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal
+2026-12-25 12:46:04.206   Successfully installed the file.
+2026-12-25 12:46:04.206   -- File entry --
+2026-12-25 12:46:04.206   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\libcrypto-3.dll
+2026-12-25 12:46:04.206   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.206   Installing the file.
+2026-12-25 12:46:04.317   Successfully installed the file.
+2026-12-25 12:46:04.317   -- File entry --
+2026-12-25 12:46:04.318   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\libffi-8.dll
+2026-12-25 12:46:04.318   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.318   Installing the file.
+2026-12-25 12:46:04.321   Successfully installed the file.
+2026-12-25 12:46:04.321   -- File entry --
+2026-12-25 12:46:04.321   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\libssl-3.dll
+2026-12-25 12:46:04.322   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.322   Installing the file.
+2026-12-25 12:46:04.338   Successfully installed the file.
+2026-12-25 12:46:04.338   -- File entry --
+2026-12-25 12:46:04.338   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\pyexpat.pyd
+2026-12-25 12:46:04.338   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.338   Installing the file.
+2026-12-25 12:46:04.344   Successfully installed the file.
+2026-12-25 12:46:04.344   -- File entry --
+2026-12-25 12:46:04.346   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\python313.dll
+2026-12-25 12:46:04.346   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.346   Installing the file.
+2026-12-25 12:46:04.490   Successfully installed the file.
+2026-12-25 12:46:04.492   -- File entry --
+2026-12-25 12:46:04.492   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\quotes.json
+2026-12-25 12:46:04.492   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.492   Installing the file.
+2026-12-25 12:46:04.492   Successfully installed the file.
+2026-12-25 12:46:04.492   -- File entry --
+2026-12-25 12:46:04.492   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\select.pyd
+2026-12-25 12:46:04.492   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.492   Installing the file.
+2026-12-25 12:46:04.494   Successfully installed the file.
+2026-12-25 12:46:04.494   -- File entry --
+2026-12-25 12:46:04.494   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\sqlite3.dll
+2026-12-25 12:46:04.494   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.494   Installing the file.
+2026-12-25 12:46:04.579   Successfully installed the file.
+2026-12-25 12:46:04.579   -- File entry --
+2026-12-25 12:46:04.581   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\unicodedata.pyd
+2026-12-25 12:46:04.581   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.581   Installing the file.
+2026-12-25 12:46:04.599   Successfully installed the file.
+2026-12-25 12:46:04.599   -- File entry --
+2026-12-25 12:46:04.599   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\VCRUNTIME140.dll
+2026-12-25 12:46:04.599   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.599   Installing the file.
+2026-12-25 12:46:04.603   Successfully installed the file.
+2026-12-25 12:46:04.603   -- File entry --
+2026-12-25 12:46:04.603   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\VCRUNTIME140_1.dll
+2026-12-25 12:46:04.603   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.603   Installing the file.
+2026-12-25 12:46:04.605   Successfully installed the file.
+2026-12-25 12:46:04.605   -- File entry --
+2026-12-25 12:46:04.605   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\_asyncio.pyd
+2026-12-25 12:46:04.605   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.605   Installing the file.
+2026-12-25 12:46:04.608   Successfully installed the file.
+2026-12-25 12:46:04.608   -- File entry --
+2026-12-25 12:46:04.608   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\_bz2.pyd
+2026-12-25 12:46:04.609   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.609   Installing the file.
+2026-12-25 12:46:04.611   Successfully installed the file.
+2026-12-25 12:46:04.611   -- File entry --
+2026-12-25 12:46:04.611   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\_cffi_backend.cp313-win_amd64.pyd
+2026-12-25 12:46:04.611   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.611   Installing the file.
+2026-12-25 12:46:04.617   Successfully installed the file.
+2026-12-25 12:46:04.617   -- File entry --
+2026-12-25 12:46:04.617   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\_ctypes.pyd
+2026-12-25 12:46:04.617   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.617   Installing the file.
+2026-12-25 12:46:04.621   Successfully installed the file.
+2026-12-25 12:46:04.621   -- File entry --
+2026-12-25 12:46:04.621   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\_decimal.pyd
+2026-12-25 12:46:04.621   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.621   Installing the file.
+2026-12-25 12:46:04.628   Successfully installed the file.
+2026-12-25 12:46:04.629   -- File entry --
+2026-12-25 12:46:04.629   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\_elementtree.pyd
+2026-12-25 12:46:04.629   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.629   Installing the file.
+2026-12-25 12:46:04.633   Successfully installed the file.
+2026-12-25 12:46:04.633   -- File entry --
+2026-12-25 12:46:04.633   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\_hashlib.pyd
+2026-12-25 12:46:04.633   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.633   Installing the file.
+2026-12-25 12:46:04.635   Successfully installed the file.
+2026-12-25 12:46:04.635   -- File entry --
+2026-12-25 12:46:04.635   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\_lzma.pyd
+2026-12-25 12:46:04.635   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.635   Installing the file.
+2026-12-25 12:46:04.640   Successfully installed the file.
+2026-12-25 12:46:04.640   -- File entry --
+2026-12-25 12:46:04.640   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\_multiprocessing.pyd
+2026-12-25 12:46:04.641   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.641   Installing the file.
+2026-12-25 12:46:04.642   Successfully installed the file.
+2026-12-25 12:46:04.642   -- File entry --
+2026-12-25 12:46:04.642   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\_overlapped.pyd
+2026-12-25 12:46:04.642   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.642   Installing the file.
+2026-12-25 12:46:04.644   Successfully installed the file.
+2026-12-25 12:46:04.644   -- File entry --
+2026-12-25 12:46:04.644   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\_queue.pyd
+2026-12-25 12:46:04.644   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.644   Installing the file.
+2026-12-25 12:46:04.646   Successfully installed the file.
+2026-12-25 12:46:04.646   -- File entry --
+2026-12-25 12:46:04.646   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\_socket.pyd
+2026-12-25 12:46:04.646   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.646   Installing the file.
+2026-12-25 12:46:04.651   Successfully installed the file.
+2026-12-25 12:46:04.651   -- File entry --
+2026-12-25 12:46:04.651   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\_sqlite3.pyd
+2026-12-25 12:46:04.651   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.651   Installing the file.
+2026-12-25 12:46:04.654   Successfully installed the file.
+2026-12-25 12:46:04.654   -- File entry --
+2026-12-25 12:46:04.654   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\_ssl.pyd
+2026-12-25 12:46:04.655   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.655   Installing the file.
+2026-12-25 12:46:04.659   Successfully installed the file.
+2026-12-25 12:46:04.659   -- File entry --
+2026-12-25 12:46:04.659   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\_uuid.pyd
+2026-12-25 12:46:04.659   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.659   Installing the file.
+2026-12-25 12:46:04.660   Successfully installed the file.
+2026-12-25 12:46:04.660   -- File entry --
+2026-12-25 12:46:04.660   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\_wmi.pyd
+2026-12-25 12:46:04.660   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.660   Installing the file.
+2026-12-25 12:46:04.662   Successfully installed the file.
+2026-12-25 12:46:04.662   -- File entry --
+2026-12-25 12:46:04.662   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\clr_loader\ffi\dlls\amd64\ClrLoader.dll
+2026-12-25 12:46:04.662   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.662   Installing the file.
+2026-12-25 12:46:04.662   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\clr_loader
+2026-12-25 12:46:04.662   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\clr_loader\ffi
+2026-12-25 12:46:04.666   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\clr_loader\ffi\dlls
+2026-12-25 12:46:04.666   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\clr_loader\ffi\dlls\amd64
+2026-12-25 12:46:04.668   Successfully installed the file.
+2026-12-25 12:46:04.668   -- File entry --
+2026-12-25 12:46:04.668   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\clr_loader\ffi\dlls\x86\ClrLoader.dll
+2026-12-25 12:46:04.668   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.668   Installing the file.
+2026-12-25 12:46:04.668   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\clr_loader\ffi\dlls\x86
+2026-12-25 12:46:04.668   Successfully installed the file.
+2026-12-25 12:46:04.668   -- File entry --
+2026-12-25 12:46:04.668   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\ikon\glowdesk.ico
+2026-12-25 12:46:04.668   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.668   Installing the file.
+2026-12-25 12:46:04.668   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\ikon
+2026-12-25 12:46:04.672   Successfully installed the file.
+2026-12-25 12:46:04.672   -- File entry --
+2026-12-25 12:46:04.672   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\ikon\png\brave.png
+2026-12-25 12:46:04.672   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.672   Installing the file.
+2026-12-25 12:46:04.672   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\ikon\png
+2026-12-25 12:46:04.672   Successfully installed the file.
+2026-12-25 12:46:04.672   -- File entry --
+2026-12-25 12:46:04.672   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\ikon\png\code.png
+2026-12-25 12:46:04.674   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.674   Installing the file.
+2026-12-25 12:46:04.674   Successfully installed the file.
+2026-12-25 12:46:04.674   -- File entry --
+2026-12-25 12:46:04.674   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\ikon\png\discord.png
+2026-12-25 12:46:04.674   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.674   Installing the file.
+2026-12-25 12:46:04.676   Successfully installed the file.
+2026-12-25 12:46:04.676   -- File entry --
+2026-12-25 12:46:04.676   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\ikon\png\folder.png
+2026-12-25 12:46:04.676   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.676   Installing the file.
+2026-12-25 12:46:04.676   Successfully installed the file.
+2026-12-25 12:46:04.676   -- File entry --
+2026-12-25 12:46:04.676   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\ikon\png\googlechrome.png
+2026-12-25 12:46:04.676   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.676   Installing the file.
+2026-12-25 12:46:04.678   Successfully installed the file.
+2026-12-25 12:46:04.678   -- File entry --
+2026-12-25 12:46:04.678   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\ikon\png\postman.png
+2026-12-25 12:46:04.678   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.678   Installing the file.
+2026-12-25 12:46:04.680   Successfully installed the file.
+2026-12-25 12:46:04.680   -- File entry --
+2026-12-25 12:46:04.680   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\ikon\png\spotify.png
+2026-12-25 12:46:04.680   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.680   Installing the file.
+2026-12-25 12:46:04.682   Successfully installed the file.
+2026-12-25 12:46:04.682   -- File entry --
+2026-12-25 12:46:04.682   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\ikon\png\steam.png
+2026-12-25 12:46:04.682   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.682   Installing the file.
+2026-12-25 12:46:04.682   Successfully installed the file.
+2026-12-25 12:46:04.682   -- File entry --
+2026-12-25 12:46:04.682   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\ikon\png\telegram.png
+2026-12-25 12:46:04.682   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.682   Installing the file.
+2026-12-25 12:46:04.684   Successfully installed the file.
+2026-12-25 12:46:04.684   -- File entry --
+2026-12-25 12:46:04.684   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\ikon\png\terminal.png
+2026-12-25 12:46:04.684   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.684   Installing the file.
+2026-12-25 12:46:04.684   Successfully installed the file.
+2026-12-25 12:46:04.684   -- File entry --
+2026-12-25 12:46:04.684   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\ikon\png\whatsapp.png
+2026-12-25 12:46:04.684   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.684   Installing the file.
+2026-12-25 12:46:04.686   Successfully installed the file.
+2026-12-25 12:46:04.686   -- File entry --
+2026-12-25 12:46:04.686   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\ikon\png\youtubemusic.png
+2026-12-25 12:46:04.686   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.686   Installing the file.
+2026-12-25 12:46:04.688   Successfully installed the file.
+2026-12-25 12:46:04.688   -- File entry --
+2026-12-25 12:46:04.688   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\ikon\png\zoom.png
+2026-12-25 12:46:04.688   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.688   Installing the file.
+2026-12-25 12:46:04.688   Successfully installed the file.
+2026-12-25 12:46:04.688   -- File entry --
+2026-12-25 12:46:04.688   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\pythonnet\runtime\Python.Runtime.deps.json
+2026-12-25 12:46:04.688   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.688   Installing the file.
+2026-12-25 12:46:04.688   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\pythonnet
+2026-12-25 12:46:04.690   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\pythonnet\runtime
+2026-12-25 12:46:04.690   Successfully installed the file.
+2026-12-25 12:46:04.690   -- File entry --
+2026-12-25 12:46:04.690   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\pythonnet\runtime\Python.Runtime.dll
+2026-12-25 12:46:04.690   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.690   Installing the file.
+2026-12-25 12:46:04.702   Successfully installed the file.
+2026-12-25 12:46:04.702   -- File entry --
+2026-12-25 12:46:04.702   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\pythonnet\runtime\Python.Runtime.xml
+2026-12-25 12:46:04.702   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.702   Installing the file.
+2026-12-25 12:46:04.706   Successfully installed the file.
+2026-12-25 12:46:04.706   -- File entry --
+2026-12-25 12:46:04.706   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\setuptools\_vendor\jaraco\text\Lorem ipsum.txt
+2026-12-25 12:46:04.706   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.706   Installing the file.
+2026-12-25 12:46:04.706   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\setuptools
+2026-12-25 12:46:04.706   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\setuptools\_vendor
+2026-12-25 12:46:04.706   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\setuptools\_vendor\jaraco
+2026-12-25 12:46:04.707   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\setuptools\_vendor\jaraco\text
+2026-12-25 12:46:04.711   Successfully installed the file.
+2026-12-25 12:46:04.711   -- File entry --
+2026-12-25 12:46:04.711   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\js\api.js
+2026-12-25 12:46:04.711   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.711   Installing the file.
+2026-12-25 12:46:04.711   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview
+2026-12-25 12:46:04.711   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\js
+2026-12-25 12:46:04.711   Successfully installed the file.
+2026-12-25 12:46:04.711   -- File entry --
+2026-12-25 12:46:04.711   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\js\customize.js
+2026-12-25 12:46:04.711   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.711   Installing the file.
+2026-12-25 12:46:04.713   Successfully installed the file.
+2026-12-25 12:46:04.713   -- File entry --
+2026-12-25 12:46:04.713   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\js\finish.js
+2026-12-25 12:46:04.713   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.713   Installing the file.
+2026-12-25 12:46:04.713   Successfully installed the file.
+2026-12-25 12:46:04.713   -- File entry --
+2026-12-25 12:46:04.713   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\js\state.js
+2026-12-25 12:46:04.713   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.713   Installing the file.
+2026-12-25 12:46:04.715   Successfully installed the file.
+2026-12-25 12:46:04.715   -- File entry --
+2026-12-25 12:46:04.715   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\js\lib\dom_json.js
+2026-12-25 12:46:04.715   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.715   Installing the file.
+2026-12-25 12:46:04.715   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\js\lib
+2026-12-25 12:46:04.717   Successfully installed the file.
+2026-12-25 12:46:04.717   -- File entry --
+2026-12-25 12:46:04.717   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\js\lib\polyfill.js
+2026-12-25 12:46:04.717   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.717   Installing the file.
+2026-12-25 12:46:04.717   Successfully installed the file.
+2026-12-25 12:46:04.717   -- File entry --
+2026-12-25 12:46:04.720   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\lib\Microsoft.Web.WebView2.Core.dll
+2026-12-25 12:46:04.720   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.720   Installing the file.
+2026-12-25 12:46:04.720   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\lib
+2026-12-25 12:46:04.731   Successfully installed the file.
+2026-12-25 12:46:04.731   -- File entry --
+2026-12-25 12:46:04.731   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\lib\Microsoft.Web.WebView2.WinForms.dll
+2026-12-25 12:46:04.731   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.731   Installing the file.
+2026-12-25 12:46:04.733   Successfully installed the file.
+2026-12-25 12:46:04.733   -- File entry --
+2026-12-25 12:46:04.733   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\lib\pywebview-android.jar
+2026-12-25 12:46:04.733   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.733   Installing the file.
+2026-12-25 12:46:04.735   Successfully installed the file.
+2026-12-25 12:46:04.735   -- File entry --
+2026-12-25 12:46:04.735   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\lib\WebBrowserInterop.x64.dll
+2026-12-25 12:46:04.737   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.737   Installing the file.
+2026-12-25 12:46:04.738   Successfully installed the file.
+2026-12-25 12:46:04.738   -- File entry --
+2026-12-25 12:46:04.738   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\lib\WebBrowserInterop.x86.dll
+2026-12-25 12:46:04.738   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.738   Installing the file.
+2026-12-25 12:46:04.739   Successfully installed the file.
+2026-12-25 12:46:04.739   -- File entry --
+2026-12-25 12:46:04.739   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\lib\runtimes\win-arm64\native\WebView2Loader.dll
+2026-12-25 12:46:04.739   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.739   Installing the file.
+2026-12-25 12:46:04.739   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\lib\runtimes
+2026-12-25 12:46:04.739   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\lib\runtimes\win-arm64
+2026-12-25 12:46:04.739   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\lib\runtimes\win-arm64\native
+2026-12-25 12:46:04.743   Successfully installed the file.
+2026-12-25 12:46:04.743   -- File entry --
+2026-12-25 12:46:04.743   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\lib\runtimes\win-x64\native\WebView2Loader.dll
+2026-12-25 12:46:04.743   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.743   Installing the file.
+2026-12-25 12:46:04.743   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\lib\runtimes\win-x64
+2026-12-25 12:46:04.745   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\lib\runtimes\win-x64\native
+2026-12-25 12:46:04.749   Successfully installed the file.
+2026-12-25 12:46:04.749   -- File entry --
+2026-12-25 12:46:04.749   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\lib\runtimes\win-x86\native\WebView2Loader.dll
+2026-12-25 12:46:04.749   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.749   Installing the file.
+2026-12-25 12:46:04.749   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\lib\runtimes\win-x86
+2026-12-25 12:46:04.749   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\webview\lib\runtimes\win-x86\native
+2026-12-25 12:46:04.755   Successfully installed the file.
+2026-12-25 12:46:04.755   -- File entry --
+2026-12-25 12:46:04.755   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\akun\index.html
+2026-12-25 12:46:04.755   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.755   Installing the file.
+2026-12-25 12:46:04.755   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets
+2026-12-25 12:46:04.755   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\akun
+2026-12-25 12:46:04.755   Successfully installed the file.
+2026-12-25 12:46:04.755   -- File entry --
+2026-12-25 12:46:04.757   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\akun\main.js
+2026-12-25 12:46:04.757   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.757   Installing the file.
+2026-12-25 12:46:04.757   Successfully installed the file.
+2026-12-25 12:46:04.757   -- File entry --
+2026-12-25 12:46:04.757   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\akun\style.css
+2026-12-25 12:46:04.757   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.757   Installing the file.
+2026-12-25 12:46:04.759   Successfully installed the file.
+2026-12-25 12:46:04.759   -- File entry --
+2026-12-25 12:46:04.759   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\alttab\index.html
+2026-12-25 12:46:04.759   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.759   Installing the file.
+2026-12-25 12:46:04.759   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\alttab
+2026-12-25 12:46:04.759   Successfully installed the file.
+2026-12-25 12:46:04.759   -- File entry --
+2026-12-25 12:46:04.759   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\alttab\main.js
+2026-12-25 12:46:04.759   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.759   Installing the file.
+2026-12-25 12:46:04.761   Successfully installed the file.
+2026-12-25 12:46:04.761   -- File entry --
+2026-12-25 12:46:04.761   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\alttab\style.css
+2026-12-25 12:46:04.761   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.761   Installing the file.
+2026-12-25 12:46:04.761   Successfully installed the file.
+2026-12-25 12:46:04.761   -- File entry --
+2026-12-25 12:46:04.761   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\bersama\bahasa.js
+2026-12-25 12:46:04.761   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.761   Installing the file.
+2026-12-25 12:46:04.761   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\bersama
+2026-12-25 12:46:04.763   Successfully installed the file.
+2026-12-25 12:46:04.763   -- File entry --
+2026-12-25 12:46:04.763   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\bersama\dasar.css
+2026-12-25 12:46:04.763   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.763   Installing the file.
+2026-12-25 12:46:04.763   Successfully installed the file.
+2026-12-25 12:46:04.763   -- File entry --
+2026-12-25 12:46:04.763   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\bersama\dasar.js
+2026-12-25 12:46:04.763   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.763   Installing the file.
+2026-12-25 12:46:04.765   Successfully installed the file.
+2026-12-25 12:46:04.765   -- File entry --
+2026-12-25 12:46:04.765   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\bersama\gaya.js
+2026-12-25 12:46:04.765   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.765   Installing the file.
+2026-12-25 12:46:04.765   Successfully installed the file.
+2026-12-25 12:46:04.765   -- File entry --
+2026-12-25 12:46:04.765   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\bersama\langit.js
+2026-12-25 12:46:04.765   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.765   Installing the file.
+2026-12-25 12:46:04.767   Successfully installed the file.
+2026-12-25 12:46:04.767   -- File entry --
+2026-12-25 12:46:04.767   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\bersama\panel.css
+2026-12-25 12:46:04.767   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.767   Installing the file.
+2026-12-25 12:46:04.769   Successfully installed the file.
+2026-12-25 12:46:04.769   -- File entry --
+2026-12-25 12:46:04.769   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\bersama\panel.js
+2026-12-25 12:46:04.769   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.769   Installing the file.
+2026-12-25 12:46:04.771   Successfully installed the file.
+2026-12-25 12:46:04.771   -- File entry --
+2026-12-25 12:46:04.771   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\bersama\sholat.js
+2026-12-25 12:46:04.771   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.771   Installing the file.
+2026-12-25 12:46:04.771   Successfully installed the file.
+2026-12-25 12:46:04.771   -- File entry --
+2026-12-25 12:46:04.771   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\cari\index.html
+2026-12-25 12:46:04.771   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.771   Installing the file.
+2026-12-25 12:46:04.771   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\cari
+2026-12-25 12:46:04.775   Successfully installed the file.
+2026-12-25 12:46:04.775   -- File entry --
+2026-12-25 12:46:04.775   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\cari\main.js
+2026-12-25 12:46:04.775   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.775   Installing the file.
+2026-12-25 12:46:04.777   Successfully installed the file.
+2026-12-25 12:46:04.777   -- File entry --
+2026-12-25 12:46:04.777   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\cari\style.css
+2026-12-25 12:46:04.777   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.777   Installing the file.
+2026-12-25 12:46:04.777   Successfully installed the file.
+2026-12-25 12:46:04.777   -- File entry --
+2026-12-25 12:46:04.777   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\catatan\index.html
+2026-12-25 12:46:04.777   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.777   Installing the file.
+2026-12-25 12:46:04.777   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\catatan
+2026-12-25 12:46:04.779   Successfully installed the file.
+2026-12-25 12:46:04.779   -- File entry --
+2026-12-25 12:46:04.779   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\catatan\main.js
+2026-12-25 12:46:04.779   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.779   Installing the file.
+2026-12-25 12:46:04.779   Successfully installed the file.
+2026-12-25 12:46:04.779   -- File entry --
+2026-12-25 12:46:04.779   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\catatan\style.css
+2026-12-25 12:46:04.779   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.779   Installing the file.
+2026-12-25 12:46:04.781   Successfully installed the file.
+2026-12-25 12:46:04.781   -- File entry --
+2026-12-25 12:46:04.781   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\cepat\index.html
+2026-12-25 12:46:04.781   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.781   Installing the file.
+2026-12-25 12:46:04.781   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\cepat
+2026-12-25 12:46:04.781   Successfully installed the file.
+2026-12-25 12:46:04.781   -- File entry --
+2026-12-25 12:46:04.781   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\cepat\main.js
+2026-12-25 12:46:04.782   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.782   Installing the file.
+2026-12-25 12:46:04.783   Successfully installed the file.
+2026-12-25 12:46:04.783   -- File entry --
+2026-12-25 12:46:04.783   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\cepat\style.css
+2026-12-25 12:46:04.783   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.783   Installing the file.
+2026-12-25 12:46:04.784   Successfully installed the file.
+2026-12-25 12:46:04.784   -- File entry --
+2026-12-25 12:46:04.784   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\cuaca\index.html
+2026-12-25 12:46:04.784   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.784   Installing the file.
+2026-12-25 12:46:04.784   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\cuaca
+2026-12-25 12:46:04.785   Successfully installed the file.
+2026-12-25 12:46:04.785   -- File entry --
+2026-12-25 12:46:04.785   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\cuaca\main.js
+2026-12-25 12:46:04.785   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.785   Installing the file.
+2026-12-25 12:46:04.786   Successfully installed the file.
+2026-12-25 12:46:04.787   -- File entry --
+2026-12-25 12:46:04.787   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\cuaca\scene.js
+2026-12-25 12:46:04.787   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.787   Installing the file.
+2026-12-25 12:46:04.787   Successfully installed the file.
+2026-12-25 12:46:04.787   -- File entry --
+2026-12-25 12:46:04.787   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\cuaca\style.css
+2026-12-25 12:46:04.787   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.787   Installing the file.
+2026-12-25 12:46:04.789   Successfully installed the file.
+2026-12-25 12:46:04.789   -- File entry --
+2026-12-25 12:46:04.789   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\dock\index.html
+2026-12-25 12:46:04.789   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.789   Installing the file.
+2026-12-25 12:46:04.789   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\dock
+2026-12-25 12:46:04.791   Successfully installed the file.
+2026-12-25 12:46:04.791   -- File entry --
+2026-12-25 12:46:04.793   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\dock\main.js
+2026-12-25 12:46:04.793   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.793   Installing the file.
+2026-12-25 12:46:04.793   Successfully installed the file.
+2026-12-25 12:46:04.793   -- File entry --
+2026-12-25 12:46:04.793   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\dock\style.css
+2026-12-25 12:46:04.793   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.793   Installing the file.
+2026-12-25 12:46:04.793   Successfully installed the file.
+2026-12-25 12:46:04.793   -- File entry --
+2026-12-25 12:46:04.793   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\foto\index.html
+2026-12-25 12:46:04.795   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.795   Installing the file.
+2026-12-25 12:46:04.795   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\foto
+2026-12-25 12:46:04.795   Successfully installed the file.
+2026-12-25 12:46:04.795   -- File entry --
+2026-12-25 12:46:04.795   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\foto\main.js
+2026-12-25 12:46:04.795   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.795   Installing the file.
+2026-12-25 12:46:04.795   Successfully installed the file.
+2026-12-25 12:46:04.795   -- File entry --
+2026-12-25 12:46:04.797   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\foto\style.css
+2026-12-25 12:46:04.797   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.797   Installing the file.
+2026-12-25 12:46:04.797   Successfully installed the file.
+2026-12-25 12:46:04.797   -- File entry --
+2026-12-25 12:46:04.797   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\arloji.css
+2026-12-25 12:46:04.797   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.797   Installing the file.
+2026-12-25 12:46:04.797   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya
+2026-12-25 12:46:04.799   Successfully installed the file.
+2026-12-25 12:46:04.799   -- File entry --
+2026-12-25 12:46:04.799   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\bioskop.css
+2026-12-25 12:46:04.799   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.799   Installing the file.
+2026-12-25 12:46:04.799   Successfully installed the file.
+2026-12-25 12:46:04.799   -- File entry --
+2026-12-25 12:46:04.799   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf.css
+2026-12-25 12:46:04.799   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.799   Installing the file.
+2026-12-25 12:46:04.799   Successfully installed the file.
+2026-12-25 12:46:04.799   -- File entry --
+2026-12-25 12:46:04.799   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\kartu.css
+2026-12-25 12:46:04.801   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.801   Installing the file.
+2026-12-25 12:46:04.801   Successfully installed the file.
+2026-12-25 12:46:04.801   -- File entry --
+2026-12-25 12:46:04.801   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\kaset.css
+2026-12-25 12:46:04.801   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.801   Installing the file.
+2026-12-25 12:46:04.802   Successfully installed the file.
+2026-12-25 12:46:04.802   -- File entry --
+2026-12-25 12:46:04.802   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\komik.css
+2026-12-25 12:46:04.802   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.802   Installing the file.
+2026-12-25 12:46:04.804   Successfully installed the file.
+2026-12-25 12:46:04.804   -- File entry --
+2026-12-25 12:46:04.804   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\koran.css
+2026-12-25 12:46:04.804   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.804   Installing the file.
+2026-12-25 12:46:04.804   Successfully installed the file.
+2026-12-25 12:46:04.804   -- File entry --
+2026-12-25 12:46:04.804   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\panel.css
+2026-12-25 12:46:04.804   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.804   Installing the file.
+2026-12-25 12:46:04.806   Successfully installed the file.
+2026-12-25 12:46:04.806   -- File entry --
+2026-12-25 12:46:04.806   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\peta.css
+2026-12-25 12:46:04.806   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.806   Installing the file.
+2026-12-25 12:46:04.806   Successfully installed the file.
+2026-12-25 12:46:04.806   -- File entry --
+2026-12-25 12:46:04.806   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\peta.svg
+2026-12-25 12:46:04.806   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.806   Installing the file.
+2026-12-25 12:46:04.809   Successfully installed the file.
+2026-12-25 12:46:04.809   -- File entry --
+2026-12-25 12:46:04.809   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\stasiun.css
+2026-12-25 12:46:04.809   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.809   Installing the file.
+2026-12-25 12:46:04.810   Successfully installed the file.
+2026-12-25 12:46:04.810   -- File entry --
+2026-12-25 12:46:04.810   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\bangers.woff2
+2026-12-25 12:46:04.810   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.810   Installing the file.
+2026-12-25 12:46:04.810   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf
+2026-12-25 12:46:04.813   Successfully installed the file.
+2026-12-25 12:46:04.813   -- File entry --
+2026-12-25 12:46:04.813   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\barlowc-500.woff2
+2026-12-25 12:46:04.813   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.813   Installing the file.
+2026-12-25 12:46:04.815   Successfully installed the file.
+2026-12-25 12:46:04.815   -- File entry --
+2026-12-25 12:46:04.815   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\barlowc-600.woff2
+2026-12-25 12:46:04.815   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.815   Installing the file.
+2026-12-25 12:46:04.817   Successfully installed the file.
+2026-12-25 12:46:04.817   -- File entry --
+2026-12-25 12:46:04.817   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\bodoni.woff2
+2026-12-25 12:46:04.817   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.817   Installing the file.
+2026-12-25 12:46:04.818   Successfully installed the file.
+2026-12-25 12:46:04.818   -- File entry --
+2026-12-25 12:46:04.818   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\caveat.woff2
+2026-12-25 12:46:04.818   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.818   Installing the file.
+2026-12-25 12:46:04.820   Successfully installed the file.
+2026-12-25 12:46:04.820   -- File entry --
+2026-12-25 12:46:04.820   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\comicneue-400.woff2
+2026-12-25 12:46:04.820   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.820   Installing the file.
+2026-12-25 12:46:04.820   Successfully installed the file.
+2026-12-25 12:46:04.820   -- File entry --
+2026-12-25 12:46:04.820   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\comicneue-700.woff2
+2026-12-25 12:46:04.820   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.820   Installing the file.
+2026-12-25 12:46:04.822   Successfully installed the file.
+2026-12-25 12:46:04.822   -- File entry --
+2026-12-25 12:46:04.822   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\dseg7.woff2
+2026-12-25 12:46:04.822   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.822   Installing the file.
+2026-12-25 12:46:04.822   Successfully installed the file.
+2026-12-25 12:46:04.822   -- File entry --
+2026-12-25 12:46:04.822   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\jakarta.woff2
+2026-12-25 12:46:04.822   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.822   Installing the file.
+2026-12-25 12:46:04.824   Successfully installed the file.
+2026-12-25 12:46:04.824   -- File entry --
+2026-12-25 12:46:04.824   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\josefin.woff2
+2026-12-25 12:46:04.824   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.824   Installing the file.
+2026-12-25 12:46:04.824   Successfully installed the file.
+2026-12-25 12:46:04.824   -- File entry --
+2026-12-25 12:46:04.824   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\jost.woff2
+2026-12-25 12:46:04.824   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.824   Installing the file.
+2026-12-25 12:46:04.826   Successfully installed the file.
+2026-12-25 12:46:04.826   -- File entry --
+2026-12-25 12:46:04.826   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\limelight.woff2
+2026-12-25 12:46:04.828   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.828   Installing the file.
+2026-12-25 12:46:04.830   Successfully installed the file.
+2026-12-25 12:46:04.830   -- File entry --
+2026-12-25 12:46:04.830   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\LISENSI-bangers.txt
+2026-12-25 12:46:04.830   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.830   Installing the file.
+2026-12-25 12:46:04.830   Successfully installed the file.
+2026-12-25 12:46:04.830   -- File entry --
+2026-12-25 12:46:04.830   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\LISENSI-barlow-condensed.txt
+2026-12-25 12:46:04.830   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.830   Installing the file.
+2026-12-25 12:46:04.832   Successfully installed the file.
+2026-12-25 12:46:04.832   -- File entry --
+2026-12-25 12:46:04.832   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\LISENSI-bodoni-moda.txt
+2026-12-25 12:46:04.832   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.832   Installing the file.
+2026-12-25 12:46:04.832   Successfully installed the file.
+2026-12-25 12:46:04.832   -- File entry --
+2026-12-25 12:46:04.832   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\LISENSI-caveat.txt
+2026-12-25 12:46:04.832   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.832   Installing the file.
+2026-12-25 12:46:04.834   Successfully installed the file.
+2026-12-25 12:46:04.834   -- File entry --
+2026-12-25 12:46:04.834   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\LISENSI-comic-neue.txt
+2026-12-25 12:46:04.834   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.834   Installing the file.
+2026-12-25 12:46:04.834   Successfully installed the file.
+2026-12-25 12:46:04.834   -- File entry --
+2026-12-25 12:46:04.834   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\LISENSI-dseg.txt
+2026-12-25 12:46:04.834   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.836   Installing the file.
+2026-12-25 12:46:04.838   Successfully installed the file.
+2026-12-25 12:46:04.838   -- File entry --
+2026-12-25 12:46:04.838   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\LISENSI-josefin-sans.txt
+2026-12-25 12:46:04.838   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.838   Installing the file.
+2026-12-25 12:46:04.838   Successfully installed the file.
+2026-12-25 12:46:04.838   -- File entry --
+2026-12-25 12:46:04.838   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\LISENSI-jost.txt
+2026-12-25 12:46:04.838   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.838   Installing the file.
+2026-12-25 12:46:04.840   Successfully installed the file.
+2026-12-25 12:46:04.840   -- File entry --
+2026-12-25 12:46:04.840   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\LISENSI-limelight.txt
+2026-12-25 12:46:04.840   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.840   Installing the file.
+2026-12-25 12:46:04.840   Successfully installed the file.
+2026-12-25 12:46:04.840   -- File entry --
+2026-12-25 12:46:04.840   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\LISENSI-newsreader.txt
+2026-12-25 12:46:04.840   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.840   Installing the file.
+2026-12-25 12:46:04.842   Successfully installed the file.
+2026-12-25 12:46:04.842   -- File entry --
+2026-12-25 12:46:04.842   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\LISENSI-overpass.txt
+2026-12-25 12:46:04.842   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.842   Installing the file.
+2026-12-25 12:46:04.842   Successfully installed the file.
+2026-12-25 12:46:04.842   -- File entry --
+2026-12-25 12:46:04.842   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\LISENSI-plus-jakarta-sans.txt
+2026-12-25 12:46:04.842   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.842   Installing the file.
+2026-12-25 12:46:04.844   Successfully installed the file.
+2026-12-25 12:46:04.844   -- File entry --
+2026-12-25 12:46:04.844   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\LISENSI-saira.txt
+2026-12-25 12:46:04.844   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.844   Installing the file.
+2026-12-25 12:46:04.844   Successfully installed the file.
+2026-12-25 12:46:04.844   -- File entry --
+2026-12-25 12:46:04.844   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\newsreader-i.woff2
+2026-12-25 12:46:04.844   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.844   Installing the file.
+2026-12-25 12:46:04.848   Successfully installed the file.
+2026-12-25 12:46:04.848   -- File entry --
+2026-12-25 12:46:04.848   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\newsreader.woff2
+2026-12-25 12:46:04.848   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.848   Installing the file.
+2026-12-25 12:46:04.848   Successfully installed the file.
+2026-12-25 12:46:04.850   -- File entry --
+2026-12-25 12:46:04.850   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\overpass.woff2
+2026-12-25 12:46:04.850   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.850   Installing the file.
+2026-12-25 12:46:04.854   Successfully installed the file.
+2026-12-25 12:46:04.854   -- File entry --
+2026-12-25 12:46:04.854   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\gaya\huruf\saira.woff2
+2026-12-25 12:46:04.854   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.854   Installing the file.
+2026-12-25 12:46:04.856   Successfully installed the file.
+2026-12-25 12:46:04.856   -- File entry --
+2026-12-25 12:46:04.856   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\jam\dial.js
+2026-12-25 12:46:04.856   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.856   Installing the file.
+2026-12-25 12:46:04.858   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\jam
+2026-12-25 12:46:04.858   Successfully installed the file.
+2026-12-25 12:46:04.858   -- File entry --
+2026-12-25 12:46:04.858   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\jam\index.html
+2026-12-25 12:46:04.858   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.858   Installing the file.
+2026-12-25 12:46:04.858   Successfully installed the file.
+2026-12-25 12:46:04.858   -- File entry --
+2026-12-25 12:46:04.860   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\jam\main.js
+2026-12-25 12:46:04.860   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.860   Installing the file.
+2026-12-25 12:46:04.860   Successfully installed the file.
+2026-12-25 12:46:04.860   -- File entry --
+2026-12-25 12:46:04.860   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\jam\sky.js
+2026-12-25 12:46:04.860   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.860   Installing the file.
+2026-12-25 12:46:04.860   Successfully installed the file.
+2026-12-25 12:46:04.860   -- File entry --
+2026-12-25 12:46:04.860   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\jam\style.css
+2026-12-25 12:46:04.860   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.860   Installing the file.
+2026-12-25 12:46:04.863   Successfully installed the file.
+2026-12-25 12:46:04.863   -- File entry --
+2026-12-25 12:46:04.864   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\kalender\index.html
+2026-12-25 12:46:04.864   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.864   Installing the file.
+2026-12-25 12:46:04.864   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\kalender
+2026-12-25 12:46:04.865   Successfully installed the file.
+2026-12-25 12:46:04.865   -- File entry --
+2026-12-25 12:46:04.865   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\kalender\main.js
+2026-12-25 12:46:04.865   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.865   Installing the file.
+2026-12-25 12:46:04.866   Successfully installed the file.
+2026-12-25 12:46:04.866   -- File entry --
+2026-12-25 12:46:04.866   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\kalender\style.css
+2026-12-25 12:46:04.866   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.866   Installing the file.
+2026-12-25 12:46:04.866   Successfully installed the file.
+2026-12-25 12:46:04.866   -- File entry --
+2026-12-25 12:46:04.866   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\andromeda.webp
+2026-12-25 12:46:04.866   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.866   Installing the file.
+2026-12-25 12:46:04.866   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi
+2026-12-25 12:46:04.868   Successfully installed the file.
+2026-12-25 12:46:04.868   -- File entry --
+2026-12-25 12:46:04.868   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\aurora-berlin.webp
+2026-12-25 12:46:04.868   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.868   Installing the file.
+2026-12-25 12:46:04.868   Successfully installed the file.
+2026-12-25 12:46:04.868   -- File entry --
+2026-12-25 12:46:04.868   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\aurora-biru.webp
+2026-12-25 12:46:04.870   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.870   Installing the file.
+2026-12-25 12:46:04.872   Successfully installed the file.
+2026-12-25 12:46:04.872   -- File entry --
+2026-12-25 12:46:04.872   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\aurora-bumi.webp
+2026-12-25 12:46:04.872   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.872   Installing the file.
+2026-12-25 12:46:04.872   Successfully installed the file.
+2026-12-25 12:46:04.872   -- File entry --
+2026-12-25 12:46:04.872   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\aurora-lofoten.webp
+2026-12-25 12:46:04.872   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.872   Installing the file.
+2026-12-25 12:46:04.874   Successfully installed the file.
+2026-12-25 12:46:04.874   -- File entry --
+2026-12-25 12:46:04.874   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\aurora-magenta.webp
+2026-12-25 12:46:04.874   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.874   Installing the file.
+2026-12-25 12:46:04.874   Successfully installed the file.
+2026-12-25 12:46:04.874   -- File entry --
+2026-12-25 12:46:04.874   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\aurora-orbit.webp
+2026-12-25 12:46:04.874   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.874   Installing the file.
+2026-12-25 12:46:04.876   Successfully installed the file.
+2026-12-25 12:46:04.876   -- File entry --
+2026-12-25 12:46:04.876   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\aurora-salju.webp
+2026-12-25 12:46:04.876   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.876   Installing the file.
+2026-12-25 12:46:04.876   Successfully installed the file.
+2026-12-25 12:46:04.876   -- File entry --
+2026-12-25 12:46:04.878   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\awan-roma.webp
+2026-12-25 12:46:04.878   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.878   Installing the file.
+2026-12-25 12:46:04.878   Successfully installed the file.
+2026-12-25 12:46:04.878   -- File entry --
+2026-12-25 12:46:04.878   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\balon.webp
+2026-12-25 12:46:04.878   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.878   Installing the file.
+2026-12-25 12:46:04.880   Successfully installed the file.
+2026-12-25 12:46:04.880   -- File entry --
+2026-12-25 12:46:04.880   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\bimasakti-emas.webp
+2026-12-25 12:46:04.880   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.880   Installing the file.
+2026-12-25 12:46:04.882   Successfully installed the file.
+2026-12-25 12:46:04.882   -- File entry --
+2026-12-25 12:46:04.882   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\bimasakti-silverthorne.webp
+2026-12-25 12:46:04.882   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.882   Installing the file.
+2026-12-25 12:46:04.882   Successfully installed the file.
+2026-12-25 12:46:04.882   -- File entry --
+2026-12-25 12:46:04.882   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\bimasakti.webp
+2026-12-25 12:46:04.882   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.882   Installing the file.
+2026-12-25 12:46:04.884   Successfully installed the file.
+2026-12-25 12:46:04.884   -- File entry --
+2026-12-25 12:46:04.884   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\bioskop-lama.webp
+2026-12-25 12:46:04.884   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.884   Installing the file.
+2026-12-25 12:46:04.884   Successfully installed the file.
+2026-12-25 12:46:04.884   -- File entry --
+2026-12-25 12:46:04.884   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\buih-laut.webp
+2026-12-25 12:46:04.884   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.884   Installing the file.
+2026-12-25 12:46:04.886   Successfully installed the file.
+2026-12-25 12:46:04.886   -- File entry --
+2026-12-25 12:46:04.886   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\bukit-pasir-senja.webp
+2026-12-25 12:46:04.886   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.886   Installing the file.
+2026-12-25 12:46:04.886   Successfully installed the file.
+2026-12-25 12:46:04.886   -- File entry --
+2026-12-25 12:46:04.886   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\buku-tua.webp
+2026-12-25 12:46:04.886   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.886   Installing the file.
+2026-12-25 12:46:04.888   Successfully installed the file.
+2026-12-25 12:46:04.888   -- File entry --
+2026-12-25 12:46:04.888   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\bulan-yoshiwara.webp
+2026-12-25 12:46:04.888   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.888   Installing the file.
+2026-12-25 12:46:04.890   Successfully installed the file.
+2026-12-25 12:46:04.890   -- File entry --
+2026-12-25 12:46:04.890   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\cahaya-normandia.webp
+2026-12-25 12:46:04.890   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.890   Installing the file.
+2026-12-25 12:46:04.892   Successfully installed the file.
+2026-12-25 12:46:04.892   -- File entry --
+2026-12-25 12:46:04.892   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\cermin-gunung.webp
+2026-12-25 12:46:04.892   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.892   Installing the file.
+2026-12-25 12:46:04.892   Successfully installed the file.
+2026-12-25 12:46:04.892   -- File entry --
+2026-12-25 12:46:04.892   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\daftar.json
+2026-12-25 12:46:04.892   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.892   Installing the file.
+2026-12-25 12:46:04.894   Successfully installed the file.
+2026-12-25 12:46:04.894   -- File entry --
+2026-12-25 12:46:04.894   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\danau-bintang.webp
+2026-12-25 12:46:04.894   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.894   Installing the file.
+2026-12-25 12:46:04.896   Successfully installed the file.
+2026-12-25 12:46:04.896   -- File entry --
+2026-12-25 12:46:04.896   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\danau-paxson.webp
+2026-12-25 12:46:04.896   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.896   Installing the file.
+2026-12-25 12:46:04.896   Successfully installed the file.
+2026-12-25 12:46:04.896   -- File entry --
+2026-12-25 12:46:04.898   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\dubai-malam.webp
+2026-12-25 12:46:04.898   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.898   Installing the file.
+2026-12-25 12:46:04.898   Successfully installed the file.
+2026-12-25 12:46:04.898   -- File entry --
+2026-12-25 12:46:04.898   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\emmerich.webp
+2026-12-25 12:46:04.898   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.898   Installing the file.
+2026-12-25 12:46:04.900   Successfully installed the file.
+2026-12-25 12:46:04.900   -- File entry --
+2026-12-25 12:46:04.900   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\florence.webp
+2026-12-25 12:46:04.900   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.900   Installing the file.
+2026-12-25 12:46:04.900   Successfully installed the file.
+2026-12-25 12:46:04.900   -- File entry --
+2026-12-25 12:46:04.900   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\fuji-merah.webp
+2026-12-25 12:46:04.902   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.902   Installing the file.
+2026-12-25 12:46:04.904   Successfully installed the file.
+2026-12-25 12:46:04.904   -- File entry --
+2026-12-25 12:46:04.904   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\galaksi-biru.webp
+2026-12-25 12:46:04.904   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.904   Installing the file.
+2026-12-25 12:46:04.904   Successfully installed the file.
+2026-12-25 12:46:04.904   -- File entry --
+2026-12-25 12:46:04.904   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\galaksi-ungu.webp
+2026-12-25 12:46:04.904   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.904   Installing the file.
+2026-12-25 12:46:04.906   Successfully installed the file.
+2026-12-25 12:46:04.906   -- File entry --
+2026-12-25 12:46:04.906   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\gunung-berkabut.webp
+2026-12-25 12:46:04.906   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.906   Installing the file.
+2026-12-25 12:46:04.906   Successfully installed the file.
+2026-12-25 12:46:04.906   -- File entry --
+2026-12-25 12:46:04.906   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\gunung-salju.webp
+2026-12-25 12:46:04.906   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.906   Installing the file.
+2026-12-25 12:46:04.907   Successfully installed the file.
+2026-12-25 12:46:04.907   -- File entry --
+2026-12-25 12:46:04.908   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\gunung-schroon.webp
+2026-12-25 12:46:04.908   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.908   Installing the file.
+2026-12-25 12:46:04.908   Successfully installed the file.
+2026-12-25 12:46:04.908   -- File entry --
+2026-12-25 12:46:04.908   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\gunung-scuol.webp
+2026-12-25 12:46:04.908   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.908   Installing the file.
+2026-12-25 12:46:04.909   Successfully installed the file.
+2026-12-25 12:46:04.909   -- File entry --
+2026-12-25 12:46:04.910   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\gurun-new-mexico.webp
+2026-12-25 12:46:04.910   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.910   Installing the file.
+2026-12-25 12:46:04.910   Successfully installed the file.
+2026-12-25 12:46:04.910   -- File entry --
+2026-12-25 12:46:04.910   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\hujan-di-bawah-fuji.webp
+2026-12-25 12:46:04.910   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.910   Installing the file.
+2026-12-25 12:46:04.911   Successfully installed the file.
+2026-12-25 12:46:04.911   -- File entry --
+2026-12-25 12:46:04.912   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\hutan-beku.webp
+2026-12-25 12:46:04.912   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.912   Installing the file.
+2026-12-25 12:46:04.913   Successfully installed the file.
+2026-12-25 12:46:04.913   -- File entry --
+2026-12-25 12:46:04.913   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\hutan-berkabut.webp
+2026-12-25 12:46:04.913   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.913   Installing the file.
+2026-12-25 12:46:04.913   Successfully installed the file.
+2026-12-25 12:46:04.915   -- File entry --
+2026-12-25 12:46:04.915   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\italia-malam.webp
+2026-12-25 12:46:04.915   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.915   Installing the file.
+2026-12-25 12:46:04.916   Successfully installed the file.
+2026-12-25 12:46:04.916   -- File entry --
+2026-12-25 12:46:04.916   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\jalan-atlanta.webp
+2026-12-25 12:46:04.916   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.916   Installing the file.
+2026-12-25 12:46:04.916   Successfully installed the file.
+2026-12-25 12:46:04.916   -- File entry --
+2026-12-25 12:46:04.917   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\jalan-kiso.webp
+2026-12-25 12:46:04.917   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.917   Installing the file.
+2026-12-25 12:46:04.918   Successfully installed the file.
+2026-12-25 12:46:04.918   -- File entry --
+2026-12-25 12:46:04.918   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\jalan-tol-malam.webp
+2026-12-25 12:46:04.918   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.918   Installing the file.
+2026-12-25 12:46:04.919   Successfully installed the file.
+2026-12-25 12:46:04.919   -- File entry --
+2026-12-25 12:46:04.919   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\jam-astronomi.webp
+2026-12-25 12:46:04.919   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.919   Installing the file.
+2026-12-25 12:46:04.920   Successfully installed the file.
+2026-12-25 12:46:04.920   -- File entry --
+2026-12-25 12:46:04.920   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\jembatan-brokat.webp
+2026-12-25 12:46:04.920   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.920   Installing the file.
+2026-12-25 12:46:04.921   Successfully installed the file.
+2026-12-25 12:46:04.921   -- File entry --
+2026-12-25 12:46:04.921   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\jembatan-brooklyn.webp
+2026-12-25 12:46:04.921   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.921   Installing the file.
+2026-12-25 12:46:04.922   Successfully installed the file.
+2026-12-25 12:46:04.922   -- File entry --
+2026-12-25 12:46:04.922   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\kabut-pinus.webp
+2026-12-25 12:46:04.922   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.922   Installing the file.
+2026-12-25 12:46:04.925   Successfully installed the file.
+2026-12-25 12:46:04.925   -- File entry --
+2026-12-25 12:46:04.925   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\kabut-ungu.webp
+2026-12-25 12:46:04.925   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.925   Installing the file.
+2026-12-25 12:46:04.926   Successfully installed the file.
+2026-12-25 12:46:04.926   -- File entry --
+2026-12-25 12:46:04.926   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\kanazawa-malam.webp
+2026-12-25 12:46:04.926   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.926   Installing the file.
+2026-12-25 12:46:04.927   Successfully installed the file.
+2026-12-25 12:46:04.927   -- File entry --
+2026-12-25 12:46:04.927   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\kayu-abu.webp
+2026-12-25 12:46:04.927   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.927   Installing the file.
+2026-12-25 12:46:04.928   Successfully installed the file.
+2026-12-25 12:46:04.928   -- File entry --
+2026-12-25 12:46:04.928   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\kereta-malam.webp
+2026-12-25 12:46:04.928   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.928   Installing the file.
+2026-12-25 12:46:04.929   Successfully installed the file.
+2026-12-25 12:46:04.929   -- File entry --
+2026-12-25 12:46:04.929   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\kereta-melintas.webp
+2026-12-25 12:46:04.929   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.929   Installing the file.
+2026-12-25 12:46:04.929   Successfully installed the file.
+2026-12-25 12:46:04.929   -- File entry --
+2026-12-25 12:46:04.929   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\kereta-uap.webp
+2026-12-25 12:46:04.929   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.929   Installing the file.
+2026-12-25 12:46:04.931   Successfully installed the file.
+2026-12-25 12:46:04.931   -- File entry --
+2026-12-25 12:46:04.931   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\kino-urania.webp
+2026-12-25 12:46:04.931   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.931   Installing the file.
+2026-12-25 12:46:04.935   Successfully installed the file.
+2026-12-25 12:46:04.935   -- File entry --
+2026-12-25 12:46:04.935   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\kopi-dan-pensil.webp
+2026-12-25 12:46:04.935   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.935   Installing the file.
+2026-12-25 12:46:04.937   Successfully installed the file.
+2026-12-25 12:46:04.937   -- File entry --
+2026-12-25 12:46:04.939   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\kota-terang.webp
+2026-12-25 12:46:04.939   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.939   Installing the file.
+2026-12-25 12:46:04.939   Successfully installed the file.
+2026-12-25 12:46:04.939   -- File entry --
+2026-12-25 12:46:04.939   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\kursi-teater.webp
+2026-12-25 12:46:04.939   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.939   Installing the file.
+2026-12-25 12:46:04.939   Successfully installed the file.
+2026-12-25 12:46:04.939   -- File entry --
+2026-12-25 12:46:04.939   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\lampu-chicago.webp
+2026-12-25 12:46:04.939   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.939   Installing the file.
+2026-12-25 12:46:04.941   Successfully installed the file.
+2026-12-25 12:46:04.941   -- File entry --
+2026-12-25 12:46:04.941   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\lampu-dan-buku.webp
+2026-12-25 12:46:04.941   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.941   Installing the file.
+2026-12-25 12:46:04.941   Successfully installed the file.
+2026-12-25 12:46:04.941   -- File entry --
+2026-12-25 12:46:04.941   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\lampu-neon.webp
+2026-12-25 12:46:04.941   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.941   Installing the file.
+2026-12-25 12:46:04.943   Successfully installed the file.
+2026-12-25 12:46:04.943   -- File entry --
+2026-12-25 12:46:04.943   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\langit-musim-dingin.webp
+2026-12-25 12:46:04.943   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.943   Installing the file.
+2026-12-25 12:46:04.943   Successfully installed the file.
+2026-12-25 12:46:04.943   -- File entry --
+2026-12-25 12:46:04.945   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\laut-berkabut.webp
+2026-12-25 12:46:04.945   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.945   Installing the file.
+2026-12-25 12:46:04.945   Successfully installed the file.
+2026-12-25 12:46:04.945   -- File entry --
+2026-12-25 12:46:04.945   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\laut-mahia.webp
+2026-12-25 12:46:04.945   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.945   Installing the file.
+2026-12-25 12:46:04.945   Successfully installed the file.
+2026-12-25 12:46:04.947   -- File entry --
+2026-12-25 12:46:04.947   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\lembah-mcmurdo.webp
+2026-12-25 12:46:04.947   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.947   Installing the file.
+2026-12-25 12:46:04.950   Successfully installed the file.
+2026-12-25 12:46:04.950   -- File entry --
+2026-12-25 12:46:04.950   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\london-1647.webp
+2026-12-25 12:46:04.950   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.950   Installing the file.
+2026-12-25 12:46:04.950   Successfully installed the file.
+2026-12-25 12:46:04.950   -- File entry --
+2026-12-25 12:46:04.950   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\lorong-beton.webp
+2026-12-25 12:46:04.950   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.950   Installing the file.
+2026-12-25 12:46:04.952   Successfully installed the file.
+2026-12-25 12:46:04.952   -- File entry --
+2026-12-25 12:46:04.952   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\marmer.webp
+2026-12-25 12:46:04.952   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.952   Installing the file.
+2026-12-25 12:46:04.952   Successfully installed the file.
+2026-12-25 12:46:04.952   -- File entry --
+2026-12-25 12:46:04.952   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\marzuq.webp
+2026-12-25 12:46:04.952   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.952   Installing the file.
+2026-12-25 12:46:04.953   Successfully installed the file.
+2026-12-25 12:46:04.954   -- File entry --
+2026-12-25 12:46:04.954   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\matterhorn.webp
+2026-12-25 12:46:04.954   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.954   Installing the file.
+2026-12-25 12:46:04.954   Successfully installed the file.
+2026-12-25 12:46:04.954   -- File entry --
+2026-12-25 12:46:04.954   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\namib.webp
+2026-12-25 12:46:04.954   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.954   Installing the file.
+2026-12-25 12:46:04.955   Successfully installed the file.
+2026-12-25 12:46:04.955   -- File entry --
+2026-12-25 12:46:04.956   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\ombak-hijau.webp
+2026-12-25 12:46:04.956   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.956   Installing the file.
+2026-12-25 12:46:04.956   Successfully installed the file.
+2026-12-25 12:46:04.956   -- File entry --
+2026-12-25 12:46:04.956   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\ounianga.webp
+2026-12-25 12:46:04.956   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.956   Installing the file.
+2026-12-25 12:46:04.957   Successfully installed the file.
+2026-12-25 12:46:04.957   -- File entry --
+2026-12-25 12:46:04.958   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\pantai-berbatu.webp
+2026-12-25 12:46:04.958   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.958   Installing the file.
+2026-12-25 12:46:04.960   Successfully installed the file.
+2026-12-25 12:46:04.960   -- File entry --
+2026-12-25 12:46:04.960   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\pantai-dari-atas.webp
+2026-12-25 12:46:04.960   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.960   Installing the file.
+2026-12-25 12:46:04.961   Successfully installed the file.
+2026-12-25 12:46:04.961   -- File entry --
+2026-12-25 12:46:04.961   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\pantai-senja.webp
+2026-12-25 12:46:04.961   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.961   Installing the file.
+2026-12-25 12:46:04.961   Successfully installed the file.
+2026-12-25 12:46:04.961   -- File entry --
+2026-12-25 12:46:04.961   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\papan-biru.webp
+2026-12-25 12:46:04.961   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.961   Installing the file.
+2026-12-25 12:46:04.961   Successfully installed the file.
+2026-12-25 12:46:04.961   -- File entry --
+2026-12-25 12:46:04.963   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\papan-gudang.webp
+2026-12-25 12:46:04.963   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.963   Installing the file.
+2026-12-25 12:46:04.963   Successfully installed the file.
+2026-12-25 12:46:04.963   -- File entry --
+2026-12-25 12:46:04.963   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\papan-toska.webp
+2026-12-25 12:46:04.963   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.963   Installing the file.
+2026-12-25 12:46:04.965   Successfully installed the file.
+2026-12-25 12:46:04.965   -- File entry --
+2026-12-25 12:46:04.965   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\peron-hurka.webp
+2026-12-25 12:46:04.965   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.965   Installing the file.
+2026-12-25 12:46:04.965   Successfully installed the file.
+2026-12-25 12:46:04.965   -- File entry --
+2026-12-25 12:46:04.965   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\peselancar.webp
+2026-12-25 12:46:04.965   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.965   Installing the file.
+2026-12-25 12:46:04.967   Successfully installed the file.
+2026-12-25 12:46:04.967   -- File entry --
+2026-12-25 12:46:04.967   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\peta-hindia-1770.webp
+2026-12-25 12:46:04.967   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.967   Installing the file.
+2026-12-25 12:46:04.967   Successfully installed the file.
+2026-12-25 12:46:04.967   -- File entry --
+2026-12-25 12:46:04.967   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\peta-jawa-1718.webp
+2026-12-25 12:46:04.967   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.967   Installing the file.
+2026-12-25 12:46:04.969   Successfully installed the file.
+2026-12-25 12:46:04.969   -- File entry --
+2026-12-25 12:46:04.969   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\pilar-carina.webp
+2026-12-25 12:46:04.969   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.969   Installing the file.
+2026-12-25 12:46:04.969   Successfully installed the file.
+2026-12-25 12:46:04.969   -- File entry --
+2026-12-25 12:46:04.969   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\piringan-biru.webp
+2026-12-25 12:46:04.969   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.969   Installing the file.
+2026-12-25 12:46:04.971   Successfully installed the file.
+2026-12-25 12:46:04.971   -- File entry --
+2026-12-25 12:46:04.971   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\piringan-oranye.webp
+2026-12-25 12:46:04.971   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.971   Installing the file.
+2026-12-25 12:46:04.971   Successfully installed the file.
+2026-12-25 12:46:04.971   -- File entry --
+2026-12-25 12:46:04.971   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\pisang.webp
+2026-12-25 12:46:04.971   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.971   Installing the file.
+2026-12-25 12:46:04.973   Successfully installed the file.
+2026-12-25 12:46:04.973   -- File entry --
+2026-12-25 12:46:04.973   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\pohon-van-gogh.webp
+2026-12-25 12:46:04.973   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.973   Installing the file.
+2026-12-25 12:46:04.973   Successfully installed the file.
+2026-12-25 12:46:04.973   -- File entry --
+2026-12-25 12:46:04.973   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\pucuk-pohon.webp
+2026-12-25 12:46:04.973   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.973   Installing the file.
+2026-12-25 12:46:04.973   Successfully installed the file.
+2026-12-25 12:46:04.973   -- File entry --
+2026-12-25 12:46:04.975   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\rak-piringan.webp
+2026-12-25 12:46:04.975   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.975   Installing the file.
+2026-12-25 12:46:04.975   Successfully installed the file.
+2026-12-25 12:46:04.975   -- File entry --
+2026-12-25 12:46:04.975   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\rel-berkabut.webp
+2026-12-25 12:46:04.975   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.975   Installing the file.
+2026-12-25 12:46:04.977   Successfully installed the file.
+2026-12-25 12:46:04.977   -- File entry --
+2026-12-25 12:46:04.977   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\rel-hutan.webp
+2026-12-25 12:46:04.977   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.977   Installing the file.
+2026-12-25 12:46:04.979   Successfully installed the file.
+2026-12-25 12:46:04.980   -- File entry --
+2026-12-25 12:46:04.980   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\rel-malam.webp
+2026-12-25 12:46:04.980   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.980   Installing the file.
+2026-12-25 12:46:04.980   Successfully installed the file.
+2026-12-25 12:46:04.980   -- File entry --
+2026-12-25 12:46:04.980   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\rel-senja.webp
+2026-12-25 12:46:04.980   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.980   Installing the file.
+2026-12-25 12:46:04.981   Successfully installed the file.
+2026-12-25 12:46:04.981   -- File entry --
+2026-12-25 12:46:04.982   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\riak-laut.webp
+2026-12-25 12:46:04.982   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.982   Installing the file.
+2026-12-25 12:46:04.982   Successfully installed the file.
+2026-12-25 12:46:04.982   -- File entry --
+2026-12-25 12:46:04.982   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\rubah-kutub.webp
+2026-12-25 12:46:04.983   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.983   Installing the file.
+2026-12-25 12:46:04.983   Successfully installed the file.
+2026-12-25 12:46:04.983   -- File entry --
+2026-12-25 12:46:04.984   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\sahara-aljazair.webp
+2026-12-25 12:46:04.984   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.984   Installing the file.
+2026-12-25 12:46:04.984   Successfully installed the file.
+2026-12-25 12:46:04.984   -- File entry --
+2026-12-25 12:46:04.984   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\salju-kambara.webp
+2026-12-25 12:46:04.984   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.984   Installing the file.
+2026-12-25 12:46:04.985   Successfully installed the file.
+2026-12-25 12:46:04.985   -- File entry --
+2026-12-25 12:46:04.985   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\senja-di-rimba.webp
+2026-12-25 12:46:04.986   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.986   Installing the file.
+2026-12-25 12:46:04.986   Successfully installed the file.
+2026-12-25 12:46:04.986   -- File entry --
+2026-12-25 12:46:04.986   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\senja-tropis.webp
+2026-12-25 12:46:04.987   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.987   Installing the file.
+2026-12-25 12:46:04.987   Successfully installed the file.
+2026-12-25 12:46:04.987   -- File entry --
+2026-12-25 12:46:04.988   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\stasiun-boulogne.webp
+2026-12-25 12:46:04.988   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.988   Installing the file.
+2026-12-25 12:46:04.988   Successfully installed the file.
+2026-12-25 12:46:04.988   -- File entry --
+2026-12-25 12:46:04.988   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\tassili.webp
+2026-12-25 12:46:04.988   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.988   Installing the file.
+2026-12-25 12:46:04.989   Successfully installed the file.
+2026-12-25 12:46:04.989   -- File entry --
+2026-12-25 12:46:04.989   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\tebing-beg-ar-fry.webp
+2026-12-25 12:46:04.989   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.989   Installing the file.
+2026-12-25 12:46:04.989   Successfully installed the file.
+2026-12-25 12:46:04.989   -- File entry --
+2026-12-25 12:46:04.989   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\teluk-juan-griego.webp
+2026-12-25 12:46:04.989   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.989   Installing the file.
+2026-12-25 12:46:04.991   Successfully installed the file.
+2026-12-25 12:46:04.991   -- File entry --
+2026-12-25 12:46:04.991   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\tifernine.webp
+2026-12-25 12:46:04.991   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.991   Installing the file.
+2026-12-25 12:46:04.991   Successfully installed the file.
+2026-12-25 12:46:04.991   -- File entry --
+2026-12-25 12:46:04.991   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\tirai-merah.webp
+2026-12-25 12:46:04.991   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.991   Installing the file.
+2026-12-25 12:46:04.993   Successfully installed the file.
+2026-12-25 12:46:04.993   -- File entry --
+2026-12-25 12:46:04.993   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\tokyo-malam.webp
+2026-12-25 12:46:04.993   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.993   Installing the file.
+2026-12-25 12:46:04.995   Successfully installed the file.
+2026-12-25 12:46:04.995   -- File entry --
+2026-12-25 12:46:04.995   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\tumpukan-kayu.webp
+2026-12-25 12:46:04.995   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.995   Installing the file.
+2026-12-25 12:46:04.995   Successfully installed the file.
+2026-12-25 12:46:04.997   -- File entry --
+2026-12-25 12:46:04.997   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\koleksi\yosemite-malam.webp
+2026-12-25 12:46:04.997   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.997   Installing the file.
+2026-12-25 12:46:04.997   Successfully installed the file.
+2026-12-25 12:46:04.997   -- File entry --
+2026-12-25 12:46:04.997   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\konteks\index.html
+2026-12-25 12:46:04.997   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.997   Installing the file.
+2026-12-25 12:46:04.997   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\konteks
+2026-12-25 12:46:04.999   Successfully installed the file.
+2026-12-25 12:46:04.999   -- File entry --
+2026-12-25 12:46:04.999   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\konteks\main.js
+2026-12-25 12:46:04.999   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:04.999   Installing the file.
+2026-12-25 12:46:05.000   Successfully installed the file.
+2026-12-25 12:46:05.000   -- File entry --
+2026-12-25 12:46:05.000   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\konteks\style.css
+2026-12-25 12:46:05.000   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.000   Installing the file.
+2026-12-25 12:46:05.001   Successfully installed the file.
+2026-12-25 12:46:05.001   -- File entry --
+2026-12-25 12:46:05.001   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\menu\index.html
+2026-12-25 12:46:05.001   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.001   Installing the file.
+2026-12-25 12:46:05.001   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\menu
+2026-12-25 12:46:05.002   Successfully installed the file.
+2026-12-25 12:46:05.002   -- File entry --
+2026-12-25 12:46:05.002   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\menu\main.js
+2026-12-25 12:46:05.002   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.002   Installing the file.
+2026-12-25 12:46:05.003   Successfully installed the file.
+2026-12-25 12:46:05.003   -- File entry --
+2026-12-25 12:46:05.003   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\menu\style.css
+2026-12-25 12:46:05.003   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.003   Installing the file.
+2026-12-25 12:46:05.004   Successfully installed the file.
+2026-12-25 12:46:05.004   -- File entry --
+2026-12-25 12:46:05.004   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\musik\index.html
+2026-12-25 12:46:05.004   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.004   Installing the file.
+2026-12-25 12:46:05.004   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\musik
+2026-12-25 12:46:05.008   Successfully installed the file.
+2026-12-25 12:46:05.008   -- File entry --
+2026-12-25 12:46:05.008   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\musik\main.js
+2026-12-25 12:46:05.008   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.008   Installing the file.
+2026-12-25 12:46:05.009   Successfully installed the file.
+2026-12-25 12:46:05.009   -- File entry --
+2026-12-25 12:46:05.009   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\musik\style.css
+2026-12-25 12:46:05.009   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.009   Installing the file.
+2026-12-25 12:46:05.009   Successfully installed the file.
+2026-12-25 12:46:05.009   -- File entry --
+2026-12-25 12:46:05.009   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\notifikasi\index.html
+2026-12-25 12:46:05.009   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.009   Installing the file.
+2026-12-25 12:46:05.009   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\notifikasi
+2026-12-25 12:46:05.011   Successfully installed the file.
+2026-12-25 12:46:05.011   -- File entry --
+2026-12-25 12:46:05.011   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\notifikasi\main.js
+2026-12-25 12:46:05.011   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.011   Installing the file.
+2026-12-25 12:46:05.011   Successfully installed the file.
+2026-12-25 12:46:05.011   -- File entry --
+2026-12-25 12:46:05.011   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\notifikasi\style.css
+2026-12-25 12:46:05.011   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.011   Installing the file.
+2026-12-25 12:46:05.011   Successfully installed the file.
+2026-12-25 12:46:05.011   -- File entry --
+2026-12-25 12:46:05.013   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\pengaturan\index.html
+2026-12-25 12:46:05.013   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.013   Installing the file.
+2026-12-25 12:46:05.013   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\pengaturan
+2026-12-25 12:46:05.013   Successfully installed the file.
+2026-12-25 12:46:05.013   -- File entry --
+2026-12-25 12:46:05.013   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\pengaturan\main.js
+2026-12-25 12:46:05.013   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.013   Installing the file.
+2026-12-25 12:46:05.015   Successfully installed the file.
+2026-12-25 12:46:05.015   -- File entry --
+2026-12-25 12:46:05.015   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\pengaturan\style.css
+2026-12-25 12:46:05.015   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.015   Installing the file.
+2026-12-25 12:46:05.017   Successfully installed the file.
+2026-12-25 12:46:05.017   -- File entry --
+2026-12-25 12:46:05.017   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\pratinjau\index.html
+2026-12-25 12:46:05.017   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.017   Installing the file.
+2026-12-25 12:46:05.017   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\pratinjau
+2026-12-25 12:46:05.017   Successfully installed the file.
+2026-12-25 12:46:05.017   -- File entry --
+2026-12-25 12:46:05.017   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\pratinjau\main.js
+2026-12-25 12:46:05.017   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.017   Installing the file.
+2026-12-25 12:46:05.017   Successfully installed the file.
+2026-12-25 12:46:05.019   -- File entry --
+2026-12-25 12:46:05.019   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\pratinjau\style.css
+2026-12-25 12:46:05.019   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.019   Installing the file.
+2026-12-25 12:46:05.019   Successfully installed the file.
+2026-12-25 12:46:05.019   -- File entry --
+2026-12-25 12:46:05.019   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\quotes\index.html
+2026-12-25 12:46:05.019   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.019   Installing the file.
+2026-12-25 12:46:05.019   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\quotes
+2026-12-25 12:46:05.019   Successfully installed the file.
+2026-12-25 12:46:05.021   -- File entry --
+2026-12-25 12:46:05.021   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\quotes\main.js
+2026-12-25 12:46:05.021   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.021   Installing the file.
+2026-12-25 12:46:05.021   Successfully installed the file.
+2026-12-25 12:46:05.021   -- File entry --
+2026-12-25 12:46:05.021   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\quotes\style.css
+2026-12-25 12:46:05.021   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.021   Installing the file.
+2026-12-25 12:46:05.021   Successfully installed the file.
+2026-12-25 12:46:05.021   -- File entry --
+2026-12-25 12:46:05.021   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\quotes\font\CormorantGaramond-Italic.ttf
+2026-12-25 12:46:05.021   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.021   Installing the file.
+2026-12-25 12:46:05.021   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\quotes\font
+2026-12-25 12:46:05.037   Successfully installed the file.
+2026-12-25 12:46:05.037   -- File entry --
+2026-12-25 12:46:05.037   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\quotes\font\OFL.txt
+2026-12-25 12:46:05.038   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.038   Installing the file.
+2026-12-25 12:46:05.039   Successfully installed the file.
+2026-12-25 12:46:05.039   -- File entry --
+2026-12-25 12:46:05.039   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\sholat\course.js
+2026-12-25 12:46:05.039   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.039   Installing the file.
+2026-12-25 12:46:05.039   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\sholat
+2026-12-25 12:46:05.039   Successfully installed the file.
+2026-12-25 12:46:05.039   -- File entry --
+2026-12-25 12:46:05.039   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\sholat\index.html
+2026-12-25 12:46:05.039   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.039   Installing the file.
+2026-12-25 12:46:05.040   Successfully installed the file.
+2026-12-25 12:46:05.040   -- File entry --
+2026-12-25 12:46:05.040   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\sholat\main.js
+2026-12-25 12:46:05.040   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.040   Installing the file.
+2026-12-25 12:46:05.040   Successfully installed the file.
+2026-12-25 12:46:05.040   -- File entry --
+2026-12-25 12:46:05.040   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\sholat\style.css
+2026-12-25 12:46:05.040   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.040   Installing the file.
+2026-12-25 12:46:05.042   Successfully installed the file.
+2026-12-25 12:46:05.042   -- File entry --
+2026-12-25 12:46:05.042   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\tray\index.html
+2026-12-25 12:46:05.042   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.042   Installing the file.
+2026-12-25 12:46:05.042   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\tray
+2026-12-25 12:46:05.042   Successfully installed the file.
+2026-12-25 12:46:05.042   -- File entry --
+2026-12-25 12:46:05.042   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\tray\main.js
+2026-12-25 12:46:05.042   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.042   Installing the file.
+2026-12-25 12:46:05.045   Successfully installed the file.
+2026-12-25 12:46:05.045   -- File entry --
+2026-12-25 12:46:05.045   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\widgets\tray\style.css
+2026-12-25 12:46:05.045   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.045   Installing the file.
+2026-12-25 12:46:05.045   Successfully installed the file.
+2026-12-25 12:46:05.045   -- File entry --
+2026-12-25 12:46:05.045   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\_winrt.cp313-win_amd64.pyd
+2026-12-25 12:46:05.045   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.045   Installing the file.
+2026-12-25 12:46:05.045   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt
+2026-12-25 12:46:05.060   Successfully installed the file.
+2026-12-25 12:46:05.060   -- File entry --
+2026-12-25 12:46:05.060   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\data\xml\dom\_table.pywinrt
+2026-12-25 12:46:05.060   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.060   Installing the file.
+2026-12-25 12:46:05.061   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows
+2026-12-25 12:46:05.061   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\data
+2026-12-25 12:46:05.061   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\data\xml
+2026-12-25 12:46:05.061   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\data\xml\dom
+2026-12-25 12:46:05.063   Successfully installed the file.
+2026-12-25 12:46:05.063   -- File entry --
+2026-12-25 12:46:05.063   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\devices\bluetooth\_table.pywinrt
+2026-12-25 12:46:05.064   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.064   Installing the file.
+2026-12-25 12:46:05.064   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\devices
+2026-12-25 12:46:05.064   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\devices\bluetooth
+2026-12-25 12:46:05.066   Successfully installed the file.
+2026-12-25 12:46:05.066   -- File entry --
+2026-12-25 12:46:05.066   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\devices\enumeration\_table.pywinrt
+2026-12-25 12:46:05.066   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.066   Installing the file.
+2026-12-25 12:46:05.066   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\devices\enumeration
+2026-12-25 12:46:05.068   Successfully installed the file.
+2026-12-25 12:46:05.068   -- File entry --
+2026-12-25 12:46:05.068   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\devices\radios\_table.pywinrt
+2026-12-25 12:46:05.068   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.068   Installing the file.
+2026-12-25 12:46:05.068   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\devices\radios
+2026-12-25 12:46:05.069   Successfully installed the file.
+2026-12-25 12:46:05.069   -- File entry --
+2026-12-25 12:46:05.070   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\foundation\_table.pywinrt
+2026-12-25 12:46:05.070   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.070   Installing the file.
+2026-12-25 12:46:05.070   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\foundation
+2026-12-25 12:46:05.070   Successfully installed the file.
+2026-12-25 12:46:05.070   -- File entry --
+2026-12-25 12:46:05.071   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\foundation\collections\_table.pywinrt
+2026-12-25 12:46:05.071   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.071   Installing the file.
+2026-12-25 12:46:05.071   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\foundation\collections
+2026-12-25 12:46:05.071   Successfully installed the file.
+2026-12-25 12:46:05.071   -- File entry --
+2026-12-25 12:46:05.071   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\media\control\_table.pywinrt
+2026-12-25 12:46:05.071   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.071   Installing the file.
+2026-12-25 12:46:05.071   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\media
+2026-12-25 12:46:05.071   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\media\control
+2026-12-25 12:46:05.078   Successfully installed the file.
+2026-12-25 12:46:05.078   -- File entry --
+2026-12-25 12:46:05.078   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\storage\streams\_table.pywinrt
+2026-12-25 12:46:05.078   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.078   Installing the file.
+2026-12-25 12:46:05.078   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\storage
+2026-12-25 12:46:05.078   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\storage\streams
+2026-12-25 12:46:05.080   Successfully installed the file.
+2026-12-25 12:46:05.080   -- File entry --
+2026-12-25 12:46:05.080   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\ui\notifications\_table.pywinrt
+2026-12-25 12:46:05.080   Time stamp of our file: 2026-12-25 19:41:52.000
+2026-12-25 12:46:05.080   Installing the file.
+2026-12-25 12:46:05.080   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\ui
+2026-12-25 12:46:05.080   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glowdesk\_internal\winrt\windows\ui\notifications
+2026-12-25 12:46:05.082   Successfully installed the file.
+2026-12-25 12:46:05.082   -- Icon entry --
+2026-12-25 12:46:05.082   Dest filename: C:\Users\runneradmin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Glowdesk.lnk
+2026-12-25 12:46:05.082   Creating the icon.
+2026-12-25 12:46:05.450   Successfully created the icon.
+2026-12-25 12:46:05.456   Saving uninstall information.
+2026-12-25 12:46:05.456   Creating new uninstall key: HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\{6B0E5C1D-0E0B-4B7C-9B5E-6C1F5B1D7A42}_is1
+2026-12-25 12:46:05.456   Writing uninstall key values.
+2026-12-25 12:46:05.456   Detected previous administrative 64-bit install? No
+2026-12-25 12:46:05.456   Detected previous administrative 32-bit install? No
+2026-12-25 12:46:05.487   Installation process succeeded.
+2026-12-25 12:46:05.487   Need to restart Windows? No
+2026-12-25 12:46:05.489   Deinitializing Setup.
+2026-12-25 12:46:05.493   Log closed.

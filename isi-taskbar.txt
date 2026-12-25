@@ -1,0 +1,26 @@
+TrayNotifyWnd |  |  | 1686,1032,234,48
+ReBarWindow32 | 40965 |  | 760,1032,312,48
+MSTaskSwWClass |  | Running applications | 760,1032,312,48
+Windows.UI.Input.InputSite.WindowClass |  |  | 0,1032,1920,48
+Taskbar.TaskbarFrameAutomationPeer | TaskbarFrame |  | 0,1032,1920,48
+ToggleButton | StartButton | Start | 716,1032,45,48
+ToggleButton | SearchButton | Search | 763,1040,220,32
+TextBlock | SearchBoxTextBlock | Search | 800,1046,42,19
+ToggleButton | TaskViewButton | Task View | 985,1032,44,48
+Taskbar.TaskListButtonAutomationPeer | Appid: Microsoft.Windows.Explorer | File Explorer - 1 running window pinned | 1029,1032,44,48
+Taskbar.TaskListButtonAutomationPeer | Appid: MSEdge | Microsoft Edge pinned | 1073,1032,44,48
+Taskbar.TaskListButtonAutomationPeer | Appid: Microsoft.WindowsTerminal_8wekyb3d8bbwe!App | Terminal - 1 running window | 1117,1032,44,48
+Taskbar.TaskListButtonAutomationPeer | Appid: {1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\notepad.exe | Notepad - 1 running window | 1161,1032,44,48
+SystemTray.NormalButton | SystemTrayIcon | Show Hidden Icons Hide | 1686,1032,32,48
+SystemTray.NormalButton | NotifyItemIcon | Azure Arc | 1718,1032,32,48
+Image |  |  | 1726,1048,16,16
+SystemTray.AccentButton | SystemTrayIcon | Network Network
+Internet access
+
+Ethernet 4
+No internet access | 1750,1032,28,48
+SystemTray.OmniButtonRight | SystemTrayIcon | Volume No audio device is installed | 1778,1032,28,48
+SystemTray.OmniButtonLeft | SystemTrayIcon | Clock 12:47 PM
+â€Ž12/â€Ž25/â€Ž2026 | 1806,1032,74,48
+SystemTray.OmniButtonRight | SystemTrayIcon | Notifications No new notifications (Do not disturb on) | 1880,1032,28,48
+SystemTray.ShowDesktopButton | SystemTrayIcon | Show Desktop | 1908,1032,12,48
