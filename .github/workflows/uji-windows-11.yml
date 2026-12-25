@@ -1,0 +1,32 @@
+# Menguji installer Glowdesk dan Glowsh di Windows 11, lalu menyimpan fotonya di cabang hasil-uji.
+name: Uji Windows 11
+on:
+  push:
+    branches: [uji-windows-11]
+permissions:
+  contents: write
+jobs:
+  uji:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-11-arm, windows-2025, windows-2022]
+        apa: [glowdesk, glowsh]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install --quiet pillow websocket-client
+      - if: matrix.apa == 'glowdesk'
+        run: python -u uji/uji.py (Get-Item uji/*-Setup.exe).FullName hasil
+        shell: pwsh
+      - if: matrix.apa == 'glowsh'
+        run: ./uji/glowsh.ps1 -Hasil hasil
+        shell: pwsh
+      - name: Simpan hasil
+        if: always()
+        shell: bash
+        run: |
+          mkdir kirim && cd kirim && cp -r ../hasil/. . && git init -q -b "hasil-uji/${{ matrix.os }}-${{ matrix.apa }}"
+          git add . && git -c user.name=uji -c user.email=uji@users.noreply.github.com commit -qm "Hasil uji"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD
