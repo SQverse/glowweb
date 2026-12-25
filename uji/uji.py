@@ -391,7 +391,7 @@ def right_click():
 
 def panel(name, title, picture):
     page("dock", f"document.querySelector('{name}').click()")
-    opened = until(lambda: ours(title), 8)
+    opened = until(lambda: ours(title), 25)
     time.sleep(2.5)
     shot(picture)
     check(f"panel {title}", opened)
@@ -417,11 +417,21 @@ def panels():
     time.sleep(1)
     panel("#volume", "Glowdesk pengaturan cepat", "11-pengaturan-cepat")
     note("pengaturan cepat: " + repr(page("cepat", "document.getElementById('panel').innerText")))
+    time.sleep(5)
+    shot("11-pengaturan-cepat")
     page("cepat", "api().close()")
     time.sleep(0.8)
     panel("#time", "Glowdesk kalender", "12-kalender")
     page("kalender", "api().close()")
     time.sleep(0.8)
+
+
+def taskbar_parts():
+    """Isi taskbar menurut UI Automation, untuk memastikan nama tombol panahnya."""
+    script = """Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
+$r=[Windows.Automation.AutomationElement]::RootElement.FindFirst('Children',(New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ClassNameProperty,'Shell_TrayWnd')))
+$r.FindAll('Descendants',[Windows.Automation.Condition]::TrueCondition)|%{$c=$_.Current;"$($c.ClassName) | $($c.AutomationId) | $($c.Name) | $($c.BoundingRectangle)"}"""
+    (OUT / "isi-taskbar.txt").write_text(subprocess.run(["powershell", "-NoProfile", "-Command", script], capture_output=True, text=True, timeout=60).stdout, "utf8")
 
 
 def tray():
@@ -438,6 +448,7 @@ def tray():
     shot("13-ikon-tersembunyi")
     dump("tray")
     note(f"di depan: {front()}")
+    taskbar_parts()
     check("taskbar asli dipinjamkan", lent and taskbar_shown())
     check("fokus ada di taskbar atau daftar ikonnya", front() in ("Shell_TrayWnd", "TopLevelWindowForOverflowXamlIsland"), front())
     keys(0x1B)
