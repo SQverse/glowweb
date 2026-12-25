@@ -1,0 +1,307 @@
+{
+    "$help": "https://aka.ms/terminal-documentation",
+    "$schema": "https://aka.ms/terminal-profiles-schema",
+    "actions": [],
+    "defaultProfile": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+    "keybindings":
+    [
+        {
+            "id": "Terminal.CopyToClipboard",
+            "keys": "ctrl+c"
+        },
+        {
+            "id": "Terminal.PasteFromClipboard",
+            "keys": "ctrl+v"
+        }
+    ],
+    "newTabMenu":
+    [
+        {
+            "type": "remainingProfiles"
+        }
+    ],
+    "profiles":
+    {
+        "defaults":
+        {
+            "colorScheme": "Glowsh Senja",
+            "font":
+            {
+                "face": "MesloLGM Nerd Font"
+            },
+            "opacity": 92,
+            "useAcrylic": true
+        },
+        "list":
+        [
+            {
+                "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+                "hidden": false,
+                "name": "Windows PowerShell"
+            },
+            {
+                "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
+                "hidden": false,
+                "name": "Command Prompt"
+            },
+            {
+                "guid": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+                "hidden": false,
+                "name": "PowerShell",
+                "source": "Windows.Terminal.PowershellCore"
+            },
+            {
+                "guid": "{b453ae62-4e3d-5e58-b989-0a998ec441b8}",
+                "hidden": false,
+                "name": "Azure Cloud Shell",
+                "source": "Windows.Terminal.Azure"
+            },
+            {
+                "guid": "{d5ec1a69-85b8-5eb4-bbbb-f0419eee52ac}",
+                "hidden": false,
+                "name": "Developer Command Prompt for VS 18",
+                "source": "Windows.Terminal.VisualStudio"
+            },
+            {
+                "guid": "{d80a8a28-a59f-5d67-91e8-1f46af77caa1}",
+                "hidden": false,
+                "name": "Developer PowerShell for VS 18",
+                "source": "Windows.Terminal.VisualStudio"
+            }
+        ]
+    },
+    "schemes":
+    [
+        {
+            "background": "#1E1E2E",
+            "black": "#45475A",
+            "blue": "#89B4FA",
+            "brightBlack": "#585B70",
+            "brightBlue": "#89B4FA",
+            "brightCyan": "#94E2D5",
+            "brightGreen": "#A6E3A1",
+            "brightPurple": "#F5C2E7",
+            "brightRed": "#F38BA8",
+            "brightWhite": "#A6ADC8",
+            "brightYellow": "#F9E2AF",
+            "cursorColor": "#F5E0DC",
+            "cyan": "#94E2D5",
+            "foreground": "#CDD6F4",
+            "green": "#A6E3A1",
+            "name": "Glowsh Catppuccin",
+            "purple": "#F5C2E7",
+            "red": "#F38BA8",
+            "selectionBackground": "#585B70",
+            "white": "#BAC2DE",
+            "yellow": "#F9E2AF"
+        },
+        {
+            "background": "#282A36",
+            "black": "#21222C",
+            "blue": "#BD93F9",
+            "brightBlack": "#6272A4",
+            "brightBlue": "#D6ACFF",
+            "brightCyan": "#A4FFFF",
+            "brightGreen": "#69FF94",
+            "brightPurple": "#FF92DF",
+            "brightRed": "#FF6E6E",
+            "brightWhite": "#FFFFFF",
+            "brightYellow": "#FFFFA5",
+            "cursorColor": "#F8F8F2",
+            "cyan": "#8BE9FD",
+            "foreground": "#F8F8F2",
+            "green": "#50FA7B",
+            "name": "Glowsh Dracula",
+            "purple": "#FF79C6",
+            "red": "#FF5555",
+            "selectionBackground": "#44475A",
+            "white": "#F8F8F2",
+            "yellow": "#F1FA8C"
+        },
+        {
+            "background": "#0A1C24",
+            "black": "#12303B",
+            "blue": "#4FB3FF",
+            "brightBlack": "#3E6672",
+            "brightBlue": "#85CBFF",
+            "brightCyan": "#7DEBE3",
+            "brightGreen": "#8FF2BE",
+            "brightPurple": "#BDB2FF",
+            "brightRed": "#FFA49C",
+            "brightWhite": "#F0FFFD",
+            "brightYellow": "#FBE6A4",
+            "cursorColor": "#5EEAD4",
+            "cyan": "#3DDCD0",
+            "foreground": "#D8F3F0",
+            "green": "#5EE6A0",
+            "name": "Glowsh Laut",
+            "purple": "#9D8CFF",
+            "red": "#FF7A70",
+            "selectionBackground": "#16404D",
+            "white": "#C2E4E2",
+            "yellow": "#F7D774"
+        },
+        {
+            "background": "#1A0E10",
+            "black": "#352A2B",
+            "blue": "#6C9EE5",
+            "brightBlack": "#7A6F6F",
+            "brightBlue": "#91BAF3",
+            "brightCyan": "#91EBF3",
+            "brightGreen": "#91F3A9",
+            "brightPurple": "#D291F3",
+            "brightRed": "#F3919A",
+            "brightWhite": "#FFF4F2",
+            "brightYellow": "#F3D591",
+            "cursorColor": "#E8343F",
+            "cyan": "#6CDBE5",
+            "foreground": "#FFF4F2",
+            "green": "#6CE58A",
+            "name": "Glowsh Merdeka",
+            "purple": "#BD6CE5",
+            "red": "#E56C77",
+            "selectionBackground": "#58191E",
+            "white": "#DDD2D0",
+            "yellow": "#E5C16C"
+        },
+        {
+            "background": "#0B0A1A",
+            "black": "#1A1830",
+            "blue": "#4D7CFF",
+            "brightBlack": "#4A4670",
+            "brightBlue": "#85A5FF",
+            "brightCyan": "#7AF8FF",
+            "brightGreen": "#7DFFC4",
+            "brightPurple": "#D58CFF",
+            "brightRed": "#FF6EAE",
+            "brightWhite": "#FFFFFF",
+            "brightYellow": "#FFF09A",
+            "cursorColor": "#00F0FF",
+            "cyan": "#00F0FF",
+            "foreground": "#E0E6FF",
+            "green": "#3DFFA2",
+            "name": "Glowsh Neon",
+            "purple": "#B84DFF",
+            "red": "#FF2E88",
+            "selectionBackground": "#2A1B4D",
+            "white": "#C8D0F0",
+            "yellow": "#FFE45E"
+        },
+        {
+            "background": "#FBF7F0",
+            "black": "#2B2A33",
+            "blue": "#2765A5",
+            "brightBlack": "#9D9B9B",
+            "brightBlue": "#267FD9",
+            "brightCyan": "#26A2D9",
+            "brightGreen": "#26D961",
+            "brightPurple": "#9D26D9",
+            "brightRed": "#D94226",
+            "brightWhite": "#5F5D62",
+            "brightYellow": "#D9A626",
+            "cursorColor": "#D9622B",
+            "cyan": "#277FA5",
+            "foreground": "#2B2A33",
+            "green": "#27A550",
+            "name": "Glowsh Pagi",
+            "purple": "#7B27A5",
+            "red": "#A53B27",
+            "selectionBackground": "#F1CAB5",
+            "white": "#898688",
+            "yellow": "#A58127"
+        },
+        {
+            "background": "#0A1913",
+            "black": "#25342D",
+            "blue": "#6C9EE5",
+            "brightBlack": "#69766F",
+            "brightBlue": "#91BAF3",
+            "brightCyan": "#91EBF3",
+            "brightGreen": "#91F3B6",
+            "brightPurple": "#D291F3",
+            "brightRed": "#F39199",
+            "brightWhite": "#ECF6EE",
+            "brightYellow": "#F3D791",
+            "cursorColor": "#2FBF71",
+            "cyan": "#6CDBE5",
+            "foreground": "#ECF6EE",
+            "green": "#6CE599",
+            "name": "Glowsh Ramadan",
+            "purple": "#BD6CE5",
+            "red": "#E56C76",
+            "selectionBackground": "#154B2F",
+            "white": "#CAD5CD",
+            "yellow": "#E5C26C"
+        },
+        {
+            "background": "#1B1426",
+            "black": "#2A2038",
+            "blue": "#8C9EFF",
+            "brightBlack": "#5A4A6E",
+            "brightBlue": "#ADBBFF",
+            "brightCyan": "#A8F0E0",
+            "brightGreen": "#CFF5A8",
+            "brightPurple": "#F5B5EC",
+            "brightRed": "#FF8FA3",
+            "brightWhite": "#FFF5FB",
+            "brightYellow": "#FFD89B",
+            "cursorColor": "#FFB86B",
+            "cyan": "#7FDBCA",
+            "foreground": "#F3E6F0",
+            "green": "#B8E986",
+            "name": "Glowsh Senja",
+            "purple": "#E58FD8",
+            "red": "#FF5F7E",
+            "selectionBackground": "#3A2A4D",
+            "white": "#E6D6E8",
+            "yellow": "#FFC66D"
+        },
+        {
+            "background": "#0A0B1E",
+            "black": "#262639",
+            "blue": "#6C9EE5",
+            "brightBlack": "#6B6B7C",
+            "brightBlue": "#91BAF3",
+            "brightCyan": "#91F3E8",
+            "brightGreen": "#91F3A9",
+            "brightPurple": "#D291F3",
+            "brightRed": "#F391AD",
+            "brightWhite": "#F2F0FF",
+            "brightYellow": "#F3D991",
+            "cursorColor": "#FF5DA2",
+            "cyan": "#6CE5D8",
+            "foreground": "#F2F0FF",
+            "green": "#6CE58A",
+            "name": "Glowsh Tahun Baru",
+            "purple": "#BD6CE5",
+            "red": "#E56C8F",
+            "selectionBackground": "#542446",
+            "white": "#CFCEDD",
+            "yellow": "#E5C56C"
+        },
+        {
+            "background": "#1A1B26",
+            "black": "#15161E",
+            "blue": "#7AA2F7",
+            "brightBlack": "#414868",
+            "brightBlue": "#7AA2F7",
+            "brightCyan": "#7DCFFF",
+            "brightGreen": "#9ECE6A",
+            "brightPurple": "#BB9AF7",
+            "brightRed": "#F7768E",
+            "brightWhite": "#C0CAF5",
+            "brightYellow": "#E0AF68",
+            "cursorColor": "#C0CAF5",
+            "cyan": "#7DCFFF",
+            "foreground": "#C0CAF5",
+            "green": "#9ECE6A",
+            "name": "Glowsh Tokyo Night",
+            "purple": "#BB9AF7",
+            "red": "#F7768E",
+            "selectionBackground": "#33467C",
+            "white": "#A9B1D6",
+            "yellow": "#E0AF68"
+        }
+    ],
+    "themes": []
+}
