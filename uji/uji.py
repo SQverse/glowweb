@@ -306,6 +306,18 @@ def first_run():
     check("Glowdesk berhenti dengan rapi", stop())
 
 
+def backdrops(when):
+    """Wallpaper di belakang tiap widget benar-benar tergambar."""
+    empty = []
+    for name in ("jam", "cuaca", "quotes", "foto", "cari", "musik", "catatan", "dock"):
+        seen = page(name, "({kosong: blank(), diulang: glowdesk.repaired ?? 0, gambar: image && [image.naturalWidth, image.naturalHeight], letak: data.placement, susulan: placed})")
+        if seen["kosong"] or seen["diulang"]:
+            note(f"latar {name}: {seen}")
+        if seen["kosong"]:
+            empty.append(name)
+    check(f"latar semua widget tergambar {when}", not empty, empty)
+
+
 def dock():
     check("ikon desktop kembali setelah Glowdesk berhenti", icons_shown())
     clear_screen()
@@ -320,6 +332,8 @@ def dock():
     check("tidak ada ruang kosong sisa taskbar", r.bottom == u.GetSystemMetrics(1), (r.bottom, u.GetSystemMetrics(1)))
     names = [x["title"] for x in windows() if x["title"].startswith("Glowdesk ") and not x["cloaked"] and x["rect"][0] >= 0]
     check("semua widget tampil", len(names) >= 8, names)
+    time.sleep(3)
+    backdrops("setelah dock menyala")
     items = page("dock", "[...document.querySelectorAll('[data-key]')].map(e => e.dataset.key)")
     note(f"isi dock: {items}")
 
@@ -478,7 +492,13 @@ def styles():
         return check("Pengaturan terbuka saat dijalankan lagi", False)
     for name in ("kartu", "koran", "stasiun", "arloji", "kaset", "peta", "bioskop", "komik"):
         page("pengaturan", f"window.pywebview.api.set_style('{name}')")
-        time.sleep(3)
+        applied = until(lambda: page("jam", "data.style") == name, 8)
+        if not applied:  # jendelanya baru dibuka, permintaan pertama bisa datang terlalu cepat
+            note(f"gaya {name} dikirim ulang")
+            page("pengaturan", f"window.pywebview.api.set_style('{name}')")
+            applied = until(lambda: page("jam", "data.style") == name, 8)
+        check(f"gaya {name} terpasang", applied)
+        time.sleep(2)
         page("pengaturan", "window.pywebview.api.close && window.pywebview.api.close()")
         minimise()
         until(lambda: ours("Glowdesk dock"), 6)
