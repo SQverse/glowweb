@@ -503,7 +503,7 @@ def styles():
         page("pengaturan", f"window.pywebview.api.set_style('{name}')")
         began = time.time()
         applied = until(lambda: page("jam", "data.style") == name, 8)
-        state = "({gaya: data.style, dipasang: document.documentElement.dataset.style, css: extra.href.split('/').pop(), tampak: document.visibilityState, huruf: document.fonts.status})"
+        state = "({gaya: data.style, dipasang: document.documentElement.dataset.style, css: extra.href.split('/').pop(), tampak: document.visibilityState, huruf: document.fonts.status, lewat: late, urutan: latest, wallpaper: data.wallpaper.src?.slice(-24)})"
         note(f"gaya {name}: {time.time() - began:.1f} detik, {page('jam', state)}")
         shot(f"19-{name}-pengaturan-terbuka")
         if not applied:  # jendelanya baru dibuka, permintaan pertama bisa datang terlalu cepat
