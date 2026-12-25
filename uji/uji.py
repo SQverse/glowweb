@@ -24,7 +24,7 @@ SETUP, OUT = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
 OUT.mkdir(parents=True, exist_ok=True)
 DATA = Path(os.environ["LOCALAPPDATA"]) / "Glowdesk"
 EXE = Path(os.environ["LOCALAPPDATA"]) / "Programs/Glowdesk/Glowdesk.exe"
-PORT = 9333
+TEMP = Path(os.environ["TEMP"])
 BUILD = sys.getwindowsversion().build
 NEW_TASKBAR = BUILD >= 22621  # sama dengan winver.py
 u, dwm, shell = ctypes.WinDLL("user32"), ctypes.WinDLL("dwmapi"), ctypes.WinDLL("shell32")
@@ -154,7 +154,11 @@ def click(x, y, right=False):
 
 def page(part, code):
     """Jalankan JavaScript di halaman Glowdesk yang alamatnya memuat part."""
-    listing = json.load(urllib.request.urlopen(f"http://127.0.0.1:{PORT}/json", timeout=10))
+    # Nomornya dipilih WebView2 dan ditulis di folder datanya; nomor tetap ditolak di sebagian mesin
+    ports = sorted(TEMP.rglob("DevToolsActivePort"), key=lambda p: p.stat().st_mtime)
+    if not ports:
+        raise RuntimeError("DevToolsActivePort tidak ada")
+    listing = json.load(urllib.request.urlopen(f"http://127.0.0.1:{ports[-1].read_text().split()[0]}/json", timeout=10))
     target = next(t for t in listing if f"widgets/{part}/" in t["url"])
     link = websocket.create_connection(target["webSocketDebuggerUrl"], timeout=20, suppress_origin=True)
     try:
@@ -173,7 +177,7 @@ def start(state=None):
         DATA.mkdir(parents=True, exist_ok=True)
         (DATA / "state.json").write_text(json.dumps(state), "utf8")
     env = {**os.environ, "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS": "--disable-gpu --allow-file-access-from-files "
-           f"--process-per-site --renderer-process-limit=1 --remote-debugging-port={PORT} --remote-allow-origins=*"}
+           f"--process-per-site --renderer-process-limit=1 --remote-debugging-port=0 --remote-allow-origins=*", "GLOWDESK_PERIKSA": "1"}
     subprocess.Popen([str(EXE)], env=env)
 
 
@@ -187,13 +191,63 @@ FULL = {"style": "cahaya", "hidden": [], "dock": True, "desktop_menu": True, "sw
         "theme": "senja", "lang": "en", "location": CITY, "welcome": False}
 
 
+def alive():
+    return b"Glowdesk.exe" in subprocess.run(["tasklist"], capture_output=True).stdout
+
+
 def part(call):
+    if call not in (install, first_run, wallpapers) and not alive():
+        check(f"Glowdesk masih hidup sebelum {call.__name__}", False)
+        keep_logs(call.__name__)
+        start()
+        until(lambda: ours("Glowdesk dock"), 40)
+        time.sleep(3)
     try:
         call()
     except Exception as error:
         check(call.__name__, False, f"{type(error).__name__}: {error}")
         (OUT / f"galat-{call.__name__}.txt").write_text(traceback.format_exc(), "utf8")
         shot(f"galat-{call.__name__}")
+
+
+def keep_logs(when):
+    for name in ("glowdesk.log", "berhenti-mendadak.log"):
+        if (DATA / name).exists():
+            (OUT / f"{when}-{name}").write_bytes((DATA / name).read_bytes())
+
+
+def clear_screen():
+    """Mesin baru menutupi layar dengan pertanyaan privasi dan jendela sistem."""
+    for name in ("WWAHost.exe", "UserOOBEBroker.exe", "SystemPropertiesAdvanced.exe", "SystemPropertiesComputerName.exe"):
+        subprocess.run(["taskkill", "/f", "/im", name], capture_output=True)
+    for x in windows():
+        if x["class"] in ("#32770", "Shell_OOBEProxy"):
+            u.PostMessageW(x["hwnd"], 0x10, 0, 0)
+        elif x["class"] in ("ConsoleWindowClass", "CASCADIA_HOSTING_WINDOW_CLASS"):
+            u.ShowWindow(x["hwnd"], 6)
+    time.sleep(2)
+
+
+def wallpapers():
+    """Di mana Windows memotong wallpaper Fill. Tiap pixel gambarnya menyimpan letaknya sendiri."""
+    import winreg
+    import numpy as np
+    from PIL import Image
+    screen_w, screen_h = u.GetSystemMetrics(0), u.GetSystemMetrics(1)
+    with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Control Panel\Desktop", 0, winreg.KEY_ALL_ACCESS) as key:
+        original = winreg.QueryValueEx(key, "WallPaper")[0]
+        winreg.SetValueEx(key, "WallpaperStyle", 0, winreg.REG_SZ, "10")
+    for name, (width, height) in {"16:10": (1920, 1200), "4:3": (1920, 1440), "tegak": (1920, 2400), "lebar": (2880, 1080)}.items():
+        x, y = np.meshgrid(np.arange(width), np.arange(height))
+        Image.fromarray(np.dstack([x * 255 / width, y * 255 / height, np.full_like(x, 128)]).astype("uint8")).save(TEMP / f"w{width}-{height}.bmp")
+        u.SystemParametersInfoW(0x14, 0, str(TEMP / f"w{width}-{height}.bmp"), 3)
+        time.sleep(3)
+        seen = np.asarray(ImageGrab.grab().convert("RGB"), float)[300:700, screen_w // 2 - 200:screen_w // 2 + 200]
+        left = np.median(seen[..., 0]) * width / 255 - screen_w / 2
+        top = np.median(seen[..., 1]) * height / 255 - 500
+        note(f"wallpaper {name}: terpotong kiri {left:.0f} dari {width - screen_w}, atas {top:.0f} dari {height - screen_h}")
+    u.SystemParametersInfoW(0x14, 0, original, 3)
+    time.sleep(3)
 
 
 def install():
@@ -413,6 +467,7 @@ def dock_off():
 def uninstall():
     page("pengaturan", "window.pywebview.api.set_option('dock', true)")
     until(lambda: not taskbar_shown(), 8)
+    keep_logs("akhir")
     log = DATA / "glowdesk.log"
     errors = log.read_text("utf8") if log.exists() else ""
     (OUT / "glowdesk.log").write_text(errors, "utf8")
@@ -426,10 +481,15 @@ def uninstall():
 
 
 bigger_screen()
+clear_screen()
 note(f"Windows {sys.getwindowsversion().platform_version}, layar {u.GetSystemMetrics(0)}x{u.GetSystemMetrics(1)}, DPI {u.GetDpiForSystem()}")
 shot("00-awal")
 dump("awal")
-for step in (install, first_run, dock, covered, alt_tab, show_desktop, right_click, panels, tray, start_menu, styles, dock_off, uninstall):
+for step in (wallpapers, install, first_run, dock, covered, alt_tab, show_desktop, right_click, panels, tray, start_menu, styles, dock_off, uninstall):
     part(step)
     (OUT / "hasil.txt").write_text("\n".join(notes), "utf8")
+events = subprocess.run(["powershell", "-NoProfile", "-Command", "Get-WinEvent -FilterHashtable @{LogName='Application';Level=2} -MaxEvents 8 |"
+                         " Format-List TimeCreated,ProviderName,Message; Get-CimInstance Win32_Process -Filter \"Name='msedgewebview2.exe'\" |"
+                         " Select-Object -First 1 -ExpandProperty CommandLine"], capture_output=True, text=True)
+(OUT / "galat-windows.txt").write_text(events.stdout, "utf8")
 print(f"{sum(results)} dari {len(results)} lulus")
