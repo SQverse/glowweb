@@ -1,0 +1,19 @@
+Terminal terpasang: True, settings.json sebelum dipasang: True
+settings.json dibuang supaya seperti belum pernah dibuka
+mulai pasang.txt 06:38:58
+LULUS  pemasangan selesai tanpa tanda gagal  [kode 0]
+paket Terminal: True, wt: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps\wt.exe
+LULUS  Clink terpasang di CMD  []
+LULUS  settings.json dibuat  [C:\Users\runneradmin\AppData\Local\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json]
+LULUS  tema Glowsh terpasang  [Glowsh Senja]
+mulai pakai.txt 06:40:32
+LULUS  versi 0.6.1  []
+LULUS  tema bertahan setelah Terminal dibuka  [Glowsh Senja]
+LULUS  Terminal mengisi daftar profilnya  [Windows PowerShell, Command Prompt, PowerShell, Azure Cloud Shell, Developer Command Prompt for VS 18, Developer PowerShell for VS 18]
+mulai copot.txt 06:41:09
+terminal lain masih terbuka: True, memuat GlowshSys: False
+LULUS  uninstall selesai  [kode 0]
+LULUS  folder .glowsh terhapus  []
+LULUS  CMD tidak lagi memanggil Glowsh  []
+LULUS  CMD terbuka tanpa galat  [halo]
+LULUS  tidak ada sisa tema Glowsh  []
