@@ -22,8 +22,9 @@ function startDesktop(box) {
   const frames = new Map(), waiting = new Set();
   let style = STYLES[0], running = [], active = "code", turn = 0, awake = false, late = null, finish = null;
 
-  picker.lastElementChild.innerHTML = STYLES.map(({ id, title }, i) =>
-    `<label><input type="radio" name="gaya" value="${id}"${i ? "" : " checked"}>${layoutSketch(STYLES[i])}<span>${title}</span></label>`).join("");
+  const groups = { calm: T("Simpel dan klasik", "Simple and classic"), bold: T("Mencolok", "Eye-catching") };
+  picker.lastElementChild.innerHTML = Object.entries(groups).map(([kind, name]) => `<b>${name}</b>` + STYLES.filter(item => item.kind === kind).map(item =>
+    `<label><input type="radio" name="gaya" value="${item.id}"${item === style ? " checked" : ""}>${layoutSketch(item)}<span>${item.title}</span></label>`).join("")).join("");
   about.textContent = aboutStyle(style);
 
   const send = (name, message) => frames.get(name).contentWindow.postMessage(message, "*");
