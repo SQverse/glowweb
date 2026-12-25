@@ -332,6 +332,8 @@ def dock():
     r = w.RECT()
     u.SystemParametersInfoW(0x30, 0, ctypes.byref(r), 0)
     check("tidak ada ruang kosong sisa taskbar", r.bottom == u.GetSystemMetrics(1), (r.bottom, u.GetSystemMetrics(1)))
+    clear_screen()  # mesin GitHub kadang membuka jendelanya sendiri, dan dock memang sembunyi karenanya
+    until(lambda: ours("Glowdesk dock") and ours("Glowdesk dock")["rect"][0] >= 0, 10)
     names = [x["title"] for x in windows() if x["title"].startswith("Glowdesk ") and not x["cloaked"] and x["rect"][0] >= 0]
     check("semua widget tampil", len(names) >= 8, names)
     time.sleep(3)
