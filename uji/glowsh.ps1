@@ -28,7 +28,7 @@ $punya = Test-Path $pkg
 Catat "Terminal terpasang: $punya, settings.json sebelum dipasang: $(Test-Path $atur)"
 if ($punya -and (Test-Path $atur)) { Tutup-Terminal; Remove-Item $atur; Catat 'settings.json dibuang supaya seperti belum pernah dibuka' }
 
-$kode = Jalankan 'pasang.txt' 6 "-NoProfile -ExecutionPolicy Bypass -File `"$akar\glowsh\install.ps1`""
+$kode = Jalankan 'pasang.txt' 6 '-NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/SQverse/glowsh/main/install.ps1 | iex"'
 $pasang = Get-Content "$Hasil\pasang.txt" -Raw
 Cek 'pemasangan selesai tanpa tanda gagal' ($kode -eq 0 -and $pasang -notmatch '\[X\]') "kode $kode"
 $paket = [bool](Get-AppxPackage Microsoft.WindowsTerminal -ErrorAction SilentlyContinue)
