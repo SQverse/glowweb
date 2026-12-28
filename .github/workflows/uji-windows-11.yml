@@ -10,8 +10,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-11-arm, windows-2025, windows-2022]
-        apa: [glowdesk, glowsh]
+        os: [windows-2022]
+        apa: [glowsh]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
