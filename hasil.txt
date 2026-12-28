@@ -1,0 +1,35 @@
+Terminal terpasang: False, settings.json sebelum dipasang: False
+mulai pasang.txt 16:54:57
+LULUS  pemasangan selesai tanpa tanda gagal  [kode 0]
+paket Terminal: , wt: 
+LULUS  Clink terpasang di CMD  []
+mulai pakai.txt 16:57:14
+LULUS  versi 0.7.0  []
+LULUS  file bantu termuat di pwsh  [ASLI True]
+LULUS  file bantu termuat di powershell  [ASLI True]
+LULUS  file bantu termuat di pwsh  [ASLI True]
+isi bin: GlowshSys2-Core.dll, GlowshSys2-Desktop.dll
+mulai tema-sakura.txt 16:57:24
+LULUS  tema sakura tanpa galat  []
+mulai tema-peach.txt 16:57:27
+LULUS  tema peach tanpa galat  []
+mulai tema-mentega.txt 16:57:29
+LULUS  tema mentega tanpa galat  []
+mulai tema-matcha.txt 16:57:32
+LULUS  tema matcha tanpa galat  []
+mulai tema-awan.txt 16:57:34
+LULUS  tema awan tanpa galat  []
+mulai tema-lavender.txt 16:57:37
+LULUS  tema lavender tanpa galat  []
+mulai tema-latte.txt 16:57:39
+LULUS  tema latte tanpa galat  []
+mulai tema-beri.txt 16:57:42
+LULUS  tema beri tanpa galat  []
+mulai tema-pagi.txt 16:57:44
+LULUS  tema pagi tanpa galat  []
+mulai copot.txt 16:57:59
+terminal lain masih terbuka: True, memuat GlowshSys: False
+LULUS  uninstall selesai  [kode 0]
+LULUS  folder .glowsh terhapus  []
+LULUS  CMD tidak lagi memanggil Glowsh  []
+LULUS  CMD terbuka tanpa galat  [halo]
