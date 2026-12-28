@@ -44,6 +44,12 @@ if ($punya) {
 }
 [void](Jalankan 'pakai.txt' 3 '-ExecutionPolicy Bypass -Command "glowsh version; glowsh greet; foreach ($e in $Error) { \"GALAT: $e\" }"')
 Cek 'versi 0.7.0' ((Get-Content "$Hasil\pakai.txt" -Raw) -match '0\.7\.0') ''
+# Dua versi PowerShell bergantian memuat file bantunya sendiri
+foreach ($sh in 'pwsh', 'powershell', 'pwsh') {
+    $asli = (& $sh -ExecutionPolicy Bypass -Command "'ASLI ' + [bool]('GlowshSys.Native' -as [type])" 2>&1 | Out-String)
+    Cek "file bantu termuat di $sh" ($asli -match 'ASLI True') (@($asli -split "`n" | Select-Object -Last 2) -join ' ').Trim()
+}
+Catat "isi bin: $((Get-ChildItem "$HOME\.glowsh\bin" -Filter 'GlowshSys*').Name -join ', ')"
 if ($punya) {
     Bersih; Tutup-Terminal; Start-Process explorer.exe 'shell:AppsFolder\Microsoft.WindowsTerminal_8wekyb3d8bbwe!App'; Start-Sleep 16; Bersih; Start-Sleep 1; Foto 'terminal'
     $j = Get-Content $atur -Raw | ConvertFrom-Json

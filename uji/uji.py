@@ -518,7 +518,10 @@ def styles():
         time.sleep(2)
         page("pengaturan", "window.pywebview.api.close && window.pywebview.api.close()")
         minimise()
-        until(lambda: ours("Glowdesk dock"), 6)
+        if not until(lambda: ours("Glowdesk dock"), 6):  # jendela milik mesin uji terbuka di tengah jalan; dock memang sembunyi karenanya
+            note(f"{name}: ada jendela lain, {[x['title'] for x in windows() if not x['title'].startswith('Glowdesk') and not x['cloaked'] and not x['iconic']]}")
+            clear_screen()
+            until(lambda: ours("Glowdesk dock"), 10)
         time.sleep(0.6)
         shot(f"20-{name}")
         check(f"gaya {name}: dock dan jam tampil", ours("Glowdesk dock") and ours("Glowdesk jam"))
