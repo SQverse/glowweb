@@ -22,6 +22,7 @@ function dress({ style, colors, edge, lang }) {
   const spoken = speak(lang);
   const light = brightness(channels(colors.bg)) > 0.4, set = (name, value) => dressing.style.setProperty(name, value);
   for (const name of ["bg", "fg", "a1", "a2", "glow"]) set(`--${name}`, colors[name]);
+  set("--deep", light ? colors.a1 : colors.glow);  // glow tema terang bisa sepucat pastel, jadi tulisannya memakai a1
   set("--on-glow", brightness(channels(colors.glow)) > 0.179 ? "#0a0709" : "#fff");
   set("--mix", light ? "58%" : "84%");  // aksen di atas latar terang perlu lebih gelap supaya terbaca
   dressing.classList.toggle("light", light);

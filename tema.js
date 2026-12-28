@@ -10,6 +10,14 @@ const THEMES = {
   dracula: { name: "Dracula", glow: "#FF79C6", a1: "#FF79C6", a2: "#BD93F9", a3: "#8BE9FD", a4: "#F1FA8C", ok: "#50FA7B", err: "#FF5555", bg: "#282A36", fg: "#F8F8F2" },
   catppuccin: { name: "Catppuccin", glow: "#F5C2E7", a1: "#F5C2E7", a2: "#89B4FA", a3: "#94E2D5", a4: "#F9E2AF", ok: "#A6E3A1", err: "#F38BA8", bg: "#1E1E2E", fg: "#CDD6F4" },
   tokyonight: { name: "Tokyo Night", glow: "#BB9AF7", a1: "#BB9AF7", a2: "#7AA2F7", a3: "#7DCFFF", a4: "#E0AF68", ok: "#9ECE6A", err: "#F7768E", bg: "#1A1B26", fg: "#C0CAF5" },
+  sakura: { name: "Sakura", glow: "#F7AEC4", a1: "#C2416F", a2: "#5F8A57", a3: "#8A5BA6", a4: "#A8662B", ok: "#3F7F55", err: "#CF3F4F", bg: "#FFF4F6", fg: "#43232F" },
+  peach: { name: "Peach", glow: "#FFBF9F", a1: "#C2532C", a2: "#2F827C", a3: "#A84A72", a4: "#8F6A00", ok: "#3F7F55", err: "#CB3B46", bg: "#FFF4EC", fg: "#43291E" },
+  mentega: { name: "Mentega", glow: "#F9DD86", a1: "#8F6A00", a2: "#4A78AB", a3: "#A65A2E", a4: "#4F7F45", ok: "#4F7F45", err: "#C8452F", bg: "#FFFAE6", fg: "#392F14" },
+  matcha: { name: "Matcha", glow: "#B9CF8E", a1: "#557A2B", a2: "#A9682C", a3: "#2F7F78", a4: "#8A6D12", ok: "#3E7F4A", err: "#C24A3A", bg: "#F5F7E8", fg: "#2B3421" },
+  awan: { name: "Awan", glow: "#A9D3F2", a1: "#2A76B0", a2: "#C2587F", a3: "#6A62BD", a4: "#2B7F85", ok: "#2F7F5C", err: "#CF4157", bg: "#F1F8FE", fg: "#1D3247" },
+  lavender: { name: "Lavender", glow: "#C8B7F2", a1: "#7450BD", a2: "#B4508F", a3: "#3F74B5", a4: "#8F6420", ok: "#2F7F68", err: "#CB3F63", bg: "#F7F4FF", fg: "#2D2547" },
+  latte: { name: "Latte", glow: "#DBB997", a1: "#8F5A33", a2: "#5F7350", a3: "#9C4E3C", a4: "#7F6A14", ok: "#4F7540", err: "#BC4335", bg: "#FAF3EA", fg: "#3A291E" },
+  beri: { name: "Beri", glow: "#F47FA6", a1: "#F47FA6", a2: "#C99BEB", a3: "#8FB4F5", a4: "#F6C177", ok: "#8FD9A8", err: "#FF6B7D", bg: "#2B1220", fg: "#FDE9F1" },
 };
 
 function luminance(hex) {
@@ -21,7 +29,12 @@ function luminance(hex) {
 function paintTheme(element, id) {
   const theme = THEMES[id], light = luminance(theme.bg) > 0.5;
   for (const key of ["glow", "a1", "a2", "a3", "a4", "ok", "err", "bg", "fg"]) element.style.setProperty(`--${key}`, theme[key]);
+  const deep = light ? theme.a1 : theme.glow;
+  element.style.setProperty("--deep", deep);  // glow tema terang bisa sepucat pastel, jadi tulisannya memakai a1
+  element.style.setProperty("--on-deep", luminance(deep) > 0.179 ? "#0a0709" : "#fff");
   element.style.setProperty("--on-glow", luminance(theme.glow) > 0.179 ? "#0a0709" : "#fff");
+  element.style.setProperty("--dark", light ? theme.fg : theme.bg);
+  element.style.setProperty("--light", light ? theme.bg : theme.fg);
   element.style.setProperty("--shade", light ? "#fff" : "#000");
   element.style.setProperty("--mix", light ? "58%" : "84%");      // aksen di atas latar terang perlu lebih gelap supaya terbaca
   element.style.setProperty("--cloud", light ? ".75" : ".13");

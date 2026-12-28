@@ -1,6 +1,6 @@
 /* Kartu: satu radius untuk semua kartu, dan hanya kartu jam yang berwarna penuh */
 @import url("huruf.css");
-:root { --card: color-mix(in srgb, var(--fg) 7%, var(--bg)); --dim: color-mix(in srgb, var(--fg) 74%, var(--bg)); --line: color-mix(in srgb, var(--fg) 24%, var(--bg)); --lit: color-mix(in srgb, var(--glow) var(--mix), var(--fg)); }
+:root { --card: color-mix(in srgb, var(--fg) 7%, var(--bg)); --dim: color-mix(in srgb, var(--fg) 74%, var(--bg)); --line: color-mix(in srgb, var(--fg) 24%, var(--bg)); --lit: color-mix(in srgb, var(--deep) var(--mix), var(--fg)); }
 body { font: 500 15px/1.4 Jakarta, sans-serif; color: var(--fg); }
 #widget { padding: 20px 22px; border-radius: 28px; background: var(--card); text-shadow: none; mask-image: none; overflow: hidden; }
 #menu { background: var(--card); }

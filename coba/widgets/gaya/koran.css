@@ -1,6 +1,6 @@
 /* Koran: satu lembar dari beberapa jendela yang bersambung, dipisah garis, tanpa kotak dan tanpa sudut membulat */
 @import url("huruf.css");
-:root { --dim: color-mix(in srgb, var(--fg) 76%, var(--bg)); --line: color-mix(in srgb, var(--fg) 26%, var(--bg)); --lit: color-mix(in srgb, var(--glow) var(--mix), var(--fg)); }
+:root { --dim: color-mix(in srgb, var(--fg) 76%, var(--bg)); --line: color-mix(in srgb, var(--fg) 26%, var(--bg)); --lit: color-mix(in srgb, var(--deep) var(--mix), var(--fg)); }
 body { font: 400 16px/1.42 Newsreader, serif; color: var(--fg); }
 #widget { background: var(--bg); text-shadow: none; mask-image: none; }
 #menu { background: var(--bg); }

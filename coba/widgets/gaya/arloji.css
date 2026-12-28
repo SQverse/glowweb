@@ -1,6 +1,6 @@
 /* Arloji: lingkaran di mana-mana. --plate adalah pelat jam, --arc busur yang terisi */
 @import url("huruf.css");
-:root { --plate: color-mix(in srgb, var(--fg) 4%, var(--bg)); --dim: color-mix(in srgb, var(--fg) 76%, var(--bg)); --track: color-mix(in srgb, var(--fg) 34%, var(--bg)); --lit: color-mix(in srgb, var(--glow) var(--mix), var(--fg)); }
+:root { --plate: color-mix(in srgb, var(--fg) 4%, var(--bg)); --dim: color-mix(in srgb, var(--fg) 76%, var(--bg)); --track: color-mix(in srgb, var(--fg) 34%, var(--bg)); --lit: color-mix(in srgb, var(--deep) var(--mix), var(--fg)); }
 body { font: 400 16px/1.35 Jost, sans-serif; color: var(--fg); }
 #widget { padding: 0; text-shadow: none; mask-image: none; }
 #menu { background: var(--plate); } #menu button { color: var(--fg); border-radius: 20px; }

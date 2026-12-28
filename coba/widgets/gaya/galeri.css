@@ -1,0 +1,53 @@
+/* Galeri: semua yang dipajang berbingkai dan ber-passepartout, semua yang menjelaskan memakai kartu label */
+@import url("huruf.css");
+:root { --card: color-mix(in srgb, var(--fg) 5%, var(--bg)); --dim: color-mix(in srgb, var(--fg) 76%, var(--bg)); --line: color-mix(in srgb, var(--fg) 26%, var(--bg)); --lit: color-mix(in srgb, var(--deep) var(--mix), var(--fg)); --rim: color-mix(in srgb, var(--glow) 34%, #0f0c0b); &.light { --rim: color-mix(in srgb, var(--a1) 22%, var(--fg)); } }
+body { font: 400 16px/1.4 Jost, sans-serif; color: var(--fg); }
+#widget { isolation: isolate; padding: 40px 36px 38px; text-shadow: none; mask-image: none; }
+#widget::before { content: ""; position: absolute; z-index: -1; inset: 6px 10px 14px; border: 9px solid var(--rim); background: var(--card); box-shadow: 0 5px 9px rgb(0 0 0 / .38), inset 0 0 0 1px var(--line), inset 0 3px 5px rgb(0 0 0 / .22); }
+#menu { background: var(--card); } #menu button { color: var(--fg); }
+[data-widget="jam"] {
+  #widget { display: grid; align-content: center; justify-items: center; } #clock { margin: 0; font: 400 92px/1 Marcellus, serif; } #date { margin-top: 6px; font-size: 18px; font-weight: 500; } #hijri { font-size: 16px; opacity: 1; color: var(--dim); } #sky, #prayers, #empty { display: none; }
+}
+[data-widget="sholat"] {
+  #widget { display: flex; flex-direction: column; padding: 40px 42px 42px; } #heading { font: 400 25px/1.2 Marcellus, serif; } #note { color: var(--lit); font-weight: 500; } #prayers { flex: 1; display: grid; margin-top: 10px; }
+  li { display: grid; grid-template-columns: 1fr auto; align-items: center; font-size: 18px; border-top: 1px solid var(--line); } .name { order: -1; } .rest { display: none; } li.past { color: var(--dim); } li.next { font-weight: 600; color: var(--lit); } #empty { margin: auto; }
+}
+[data-widget="cuaca"] {
+  #widget { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 34px 40px 42px; } #now { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; } #scene { position: static; grid-area: 1 / 2; justify-self: end; width: 135px; height: 90px; }
+  #temperature { margin: 0; font: 400 62px/1 Marcellus, serif; } #condition, #place { grid-column: 1 / -1; margin: 0; } #condition { font-size: 18px; font-weight: 500; line-height: 1.25; } #place { font-size: 16px; opacity: 1; color: var(--dim); }
+  #rain { margin: 0; padding-top: 8px; border-top: 1px solid var(--line); } #rain h2 { font-size: 14px; opacity: 1; color: var(--dim); } #hours { margin-top: 2px; } #hours li, #hours li:first-child { font-size: 15px; font-weight: 500; line-height: 1.3; } #hours span { font-size: 13px; opacity: 1; color: var(--dim); }
+}
+[data-widget="foto"] { #widget { padding: 54px 58px 58px; } #widget::before { border-width: 15px; } #frame { border-radius: 0; box-shadow: 0 0 0 1px var(--line); } #message { color: var(--fg); background: color-mix(in srgb, var(--fg) 10%, var(--bg)); } }
+/* Kartu label di dinding: tanpa bingkai, bayangannya tipis */
+:is([data-widget="quotes"], [data-widget="catatan"], [data-widget="musik"]) #widget::before { inset: 4px 10px 10px; border: 0; box-shadow: 0 2px 4px rgb(0 0 0 / .34); }
+[data-widget="quotes"] {
+  #widget { justify-content: center; padding: 14px 32px 20px; text-align: left; } #text { font: 400 25px/1.25 Marcellus, serif; text-wrap: pretty; } [data-size="medium"] #text { font-size: 21px; } [data-size="long"] #text { font-size: 17px; } #source { margin-top: 6px; font-size: 16px; color: var(--dim); }
+}
+[data-widget="catatan"] {
+  body { padding: 0; } #widget { border: 0; border-radius: 0; background: none; padding: 14px 30px 20px; } nav button { height: 30px; font: 400 20px/1 Marcellus, serif; opacity: 1; color: var(--dim); } nav button[aria-selected="true"] { color: var(--fg); } #left { font: 600 13px/1 Jost; color: var(--card); background: var(--lit); }
+  section { margin-top: 2px; } .check { width: 17px; height: 17px; border: 1.5px solid var(--lit); border-radius: 0; } .check svg { stroke: var(--card); width: 11px; } li.done .check { background: var(--lit); opacity: 1; } li.done .text { opacity: 1; color: var(--dim); } #tasks li { min-height: 32px; }
+  .text, #new, #note { font-size: 17px; caret-color: var(--lit); } #add { height: 32px; margin: 0; opacity: 1; color: var(--dim); } #add svg { width: 17px; height: 17px; padding: 1px; stroke: var(--lit); } #clear { opacity: 1; color: var(--dim); }
+}
+[data-widget="cari"] {
+  #widget { padding: 0; background: var(--card); } #widget::before { display: none; } #pill, #pill:hover, body.open #pill { height: 56px; padding: 0 20px; border-radius: 0; background: none; font-size: 18px; } #pill:hover { background: color-mix(in srgb, var(--fg) 7%, transparent); } #query { caret-color: var(--lit); } #query::placeholder { color: var(--dim); opacity: 1; }
+  #results { margin: 0; padding: 0 8px 8px; border-radius: 0; background: none; } #results li { border-radius: 0; } #results li[aria-selected="true"] { background: color-mix(in srgb, var(--fg) 12%, transparent); } #results li span + span { opacity: 1; color: var(--dim); }
+}
+[data-widget="musik"] {
+  #widget { grid-template-columns: 82px minmax(0, 1fr); gap: 14px; padding: 4px 24px 10px; } #cover { width: 82px; height: 82px; border-radius: 0; background: color-mix(in srgb, var(--fg) 12%, transparent); } #placeholder { stroke: var(--dim); } #source { display: none; }
+  #title { margin: 0; font: 400 18px/1.25 Marcellus, serif; } #artist { font-size: 15px; } #artist, #elapsed, #length { color: var(--dim); } #elapsed, #length { font-size: 13px; } #progress { margin-top: 0; } #bar::before, #fill { height: 2px; top: 5px; border-radius: 0; } #bar::before { background: var(--line); } #fill { background: var(--lit); } body.idle #title { white-space: normal; }
+  #controls { margin-top: 0; } #controls svg { filter: none; } #controls button { width: 30px; height: 30px; color: var(--fg); border-radius: 0; } #controls button:hover:not(:disabled) { background: color-mix(in srgb, var(--fg) 13%, transparent); } #controls #toggle, #controls #toggle:hover:not(:disabled) { width: 32px; height: 30px; color: var(--card); background: var(--rim); } :root:not(.light)& #toggle { color: var(--fg) !important; }
+}
+/* Dock: papan lis di kaki dinding */
+[data-widget="dock"] {
+  body.floating { --ink: var(--fg) !important; }
+  #dock, body.floating #dock { flex-direction: row; align-items: center; justify-content: start; gap: 2px; padding: 8px 18px 0; color: var(--fg); background: linear-gradient(var(--rim) 0 3px, var(--card) 3px 7px, var(--line) 7px 8px, transparent 8px), color-mix(in srgb, var(--fg) 9%, var(--bg)); box-shadow: none; }
+  #dock::before { content: ""; order: -1; flex: 0 9999 270px; }  /* mengimbangi status di kanan, supaya ikonnya di tengah layar */
+  #apps { display: flex; justify-content: center; gap: 4px; min-width: 0; flex: 1; }
+  .app { flex: 0 1 46px; width: 46px; min-width: 32px; height: 44px; --size: 23px; } .app:hover { background: color-mix(in srgb, currentColor 13%, transparent); }
+  .app::before, .app.running::before { left: 50%; top: auto; bottom: 1px; width: 0; height: 3px; translate: -50%; border-radius: 2px; opacity: 1; transition: width .2s ease; } .app.running::before { width: 12px; }
+  #status { display: contents; } #status button { width: auto; min-width: 36px; min-height: 40px; padding: 0 6px !important; } #start { order: -2; margin: 0; }
+  #battery { display: flex !important; align-items: center; gap: 4px; } #battery.gone { display: none !important; } #battery svg { margin: 0; } #status span { font-size: 14px; opacity: 1; }
+  #time { display: flex !important; align-items: center; margin: 0; } #time i { display: inline; } #time span { margin: 0 0 0 9px; }
+  #desktop { position: relative; order: 9; flex: none; width: 14px; height: 36px; margin-left: 4px; } #desktop::after, #desktop:hover::after, #desktop:focus-visible::after { width: 3px; height: 22px; } #desktop::after { opacity: .5; }
+  .app.active, .app.active:hover { background: color-mix(in srgb, var(--fg) 15%, transparent); } .app.active::before { width: 24px; height: 3px; background: var(--lit); } #time b, #time i { font: 400 20px/1 Marcellus, serif; } #unseen { left: 19px; color: var(--card); background: var(--lit); }
+}

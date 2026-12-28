@@ -1,6 +1,6 @@
 # Wallpaper sources
 
-105 pictures used by Glowdesk. Every one is CC0 or in the public domain, cropped and resized to 2560 x 1440.
+181 pictures used by Glowdesk. Every one is CC0 or in the public domain, cropped and resized to 2560 x 1440.
 The Unsplash photos were published there under CC0, before the site changed its license in June 2017.
 
 This file and the pictures are made from `widgets/koleksi/daftar.json` in Glowdesk. The app checks each download against that list, so do not edit a picture here by itself.
@@ -112,3 +112,79 @@ This file and the pictures are made from `widgets/koleksi/daftar.json` in Glowde
 | [Teal Painted Planks](papan-toska.jpg) | Chris Barbalis, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Painted_square_planks_(Unsplash).jpg) |
 | [Blue Wooden Wall](papan-biru.jpg) | Math, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Blue_Wooden_Wall_(Unsplash).jpg) |
 | [Vintage Lamp and Books](lampu-dan-buku.jpg) | Jez Timms, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vintage_lamp_and_books_(Unsplash).jpg) |
+| [Cherry Blossoms, Pale Sky](sakura-langit.jpg) | Simon Launay, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cherry_Blossom_(Unsplash).jpg) |
+| [Cherry Tree in Bloom](sakura-mekar.jpg) | Arno Smit, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kungstr%C3%A4dg%C3%A5rden_cherry_blossom_(Unsplash).jpg) |
+| [Blossoms on Blue](sakura-langit-biru.jpg) | Jongjit Pramchom, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cherry-blossom-sky_(Unsplash).jpg) |
+| [Spring Branch](ranting-musim-semi.jpg) | Anthony DELANOIX, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Spring_flower_blossoms_on_branch_(Unsplash).jpg) |
+| [Kyoto Blossoms](sakura-kyoto.jpg) | Sidney Chiang, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pink-blossom-kyoto_(Unsplash).jpg) |
+| [Magenta Blossoms](sakura-magenta.jpg) | Débora Rousse, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cherry_BLOSSOM_(Unsplash).jpg) |
+| [Ueno Park Blossoms](sakura-ueno.jpg) | Don Kawahigashi, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Blossom-ueno-park_(Unsplash).jpg) |
+| [Chamomile](kamomil.jpg) | chaithanya krishnan, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fragrant_chamomile_(Unsplash).jpg) |
+| [Magenta Peony](peoni-magenta.jpg) | Alex Blăjan, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gr%C4%83dina_Botanic%C4%83,_Bucure%C8%99ti,_Romania_(Unsplash).jpg) |
+| [Red Flowers in a Basket](keranjang-bunga.jpg) | Ina Soulis, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Minimal_red_flower_basket_(Unsplash).jpg) |
+| [Flowers in a Vase](vas-bunga.jpg) | Math, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Flower_Vase_(Unsplash).jpg) |
+| [White Poppy](poppy-putih.jpg) | Dominik Scythe, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Blooming_white_flower_(Unsplash).jpg) |
+| [A Bed of Peonies](peoni-rapat.jpg) | Mira Bozhko, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dense_pink_peonies_(Unsplash).jpg) |
+| [Purple Tulips](tulip-ungu.jpg) | Sylwia Forysińska, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tulip_season_(Unsplash).jpg) |
+| [White Tulips](tulip-putih.jpg) | Beni Krausz beni, Wikimedia Commons | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:White_tulip_bouquet.jpg) |
+| [Yellow Tulips](tulip-kuning.jpg) | Alisa Anton, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Yellow-tulip-bouquet-stems_(Unsplash).jpg) |
+| [Lavender Field](ladang-lavender.jpg) | Annie Spratt, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lavender_field_(Unsplash).jpg) |
+| [Windswept Lavender](lavender-angin.jpg) | A Fox, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Windswept_lavender_(Unsplash).jpg) |
+| [Vienna Tulips](tulip-wina.jpg) | Gábor Juhász, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tulip-bouquet-vienna_(Unsplash).jpg) |
+| [Tulips at the Market](pasar-tulip.jpg) | Bianka Csenki, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tulips_in_the_flowermarket_(Unsplash).jpg) |
+| [Violet Forest Flower](bunga-hutan.jpg) | Pasi Jormalainen, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Spring_flower_(Unsplash).jpg) |
+| [Orange Tulips](tulip-jingga.jpg) | Leigh Kendell, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tulips_standing_at_attention_(Unsplash).jpg) |
+| [Violet Flowers on a Cliff](tebing-bunga.jpg) | Tiago Aguiar, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Violet_flowers_on_a_cliff_(Unsplash).jpg) |
+| [Pastel Roses](mawar-pastel.jpg) | Gerrit Klein, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Roses_in_pastel_pink_(Unsplash).jpg) |
+| [Pink Gerbera](gerbera.jpg) | Andrew Small, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pink_gerbera_up_close_(Unsplash).jpg) |
+| [Soft Violet Daisies](krisan-lembut.jpg) | Rodion Kutsaev, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rodion_Kutsaev_2016-03-25_(Unsplash).jpg) |
+| [Roses at Night](mawar-malam.jpg) | Sheelah Brennan, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:In_Bloom_(Unsplash).jpg) |
+| [Pale Pink Tulips](tulip-merah-muda.jpg) | Gabriela Popa, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pretty_in_pink_(Unsplash).jpg) |
+| [Garden Rose](mawar-taman.jpg) | Thomas Curryer, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Charming_pink_rose_(Unsplash).jpg) |
+| [Above the Clouds](awan-stratosfer.jpg) | Kaushik Panchal, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Clouds_in_the_stratosphere_(Unsplash).jpg) |
+| [Sea of Clouds](lautan-awan.jpg) | Alexandre Godreau, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Clouds_sea_(Unsplash).jpg) |
+| [Fog at Dusk](kabut-senja.jpg) | Ian Simmonds, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Clouds_over_Buena_Vista_Park_(Unsplash).jpg) |
+| [Clouds over the Ocean](awan-samudra.jpg) | Ben Duchac, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Clouds_above_ocean_drone_view_(Unsplash).jpg) |
+| [Ball of Yarn](benang-wol.jpg) | Philip Estrada, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ball_of_orange_yarn_(Unsplash).jpg) |
+| [Orange Dahlia](dahlia.jpg) | Alex Blăjan, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Minimal_orange_dahlia_(Unsplash).jpg) |
+| [Orange Roses](mawar-jingga.jpg) | Melinda Pack, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Orange_rose_bouquet_(Unsplash).jpg) |
+| [Crate of Lemons](peti-lemon.jpg) | Erol Ahmed, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Erol_Ahmed_2016-04-03_(Unsplash).jpg) |
+| [Lemon Slices](irisan-lemon.jpg) | Tirza van Dijk, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lemon_water_(Unsplash).jpg) |
+| [Oranges](jeruk.jpg) | Keilidh Ewan, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Orange_Fruit_(Unsplash).jpg) |
+| [Blueberries](bluberi.jpg) | Mr Lemon, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mr_Lemon_2015-07-27_(Unsplash).jpg) |
+| [Greenhouse](rumah-kaca.jpg) | Mr Lemon, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mr_Lemon_2015_(Unsplash).jpg) |
+| [Cappuccino](kapucino.jpg) | Drew Coffman, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Latte_art_on_cappuccino_(Unsplash).jpg) |
+| [Latte Art](latte-art.jpg) | Drew Coffman, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Two_Hands_Cafe_latte_art_(Unsplash).jpg) |
+| [Coffee on the Terrace](kopi-teras.jpg) | freddie marriage, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cup_saucer_and_coffee_art_(Unsplash).jpg) |
+| [Late Coffee](kopi-malam.jpg) | karl chor, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Coffee_with_cream_and_sugar_(Unsplash).jpg) |
+| [Coffee Cake](kue-kopi.jpg) | Stephanie McCabe, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Coffee_and_coffee_cake_(Unsplash).jpg) |
+| [Blue Cup](cangkir-biru.jpg) | rawpixel.com, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Blue_coffee_cup_(Unsplash).jpg) |
+| [Nuremberg Café](kafe-nurnberg.jpg) | Fabian Blank, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Di_Simo_Caff%C3%A8_e_Vino,_N%C3%BCrnberg_(Unsplash).jpg) |
+| [Black and White Coffee](kopi-hitam-putih.jpg) | PICSELI, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Monochrome_yin_yang_coffee_(Unsplash).jpg) |
+| [Breakfast Table](meja-sarapan.jpg) | Vicky Gu, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vicky_Gu_2016_(Unsplash).jpg) |
+| [Coffee on Wood](kopi-kayu.jpg) | Nick Karvounis, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Copenhagen,_Denmark_(Unsplash).jpg) |
+| [A Glass of Milk Coffee](gelas-kopi-susu.jpg) | Natalie Collins, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Urban_Bean_Coffeehouse_(Unsplash).jpg) |
+| [Strawberry and Blueberries](stroberi-hutan.jpg) | Jamie Street, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Strawberry_and_blueberries_(Unsplash_V6FcCG14q30).jpg) |
+| [Magenta Strawberries](stroberi-magenta.jpg) | veeterzy, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Collection_of_strawberry_(Unsplash).jpg) |
+| [Bowl of Strawberries](mangkuk-stroberi.jpg) | Hans Vivek, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Strawberries_(Unsplash).jpg) |
+| [Basket of Strawberries](keranjang-stroberi.jpg) | Danielle MacInnes, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Strawberries_2016-03-22_(Unsplash).jpg) |
+| [Journal and Knitting](jurnal-rajut.jpg) | Giulia Bertelli, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Giulia_Bertelli_2016_(Unsplash).jpg) |
+| [Rows of Lavender](lavender-berbaris.jpg) | Wilfredo Rodríguez, Wikimedia Commons | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lavender_field_at_La_Seigneurie_de_l%27%C3%8Ele_d%27Orl%C3%A9ans_2.jpg) |
+| [Lavender below Mount Hood](lavender-gunung-hood.jpg) | icetsarina from United States, Wikimedia Commons | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lavender_Valley,_Mt._Hood,_Oregon_(35632412491).jpg) |
+| [White Peony](peoni-putih.jpg) | Spring's Flowers, Wikimedia Commons | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_close-up_of_a_white_peony_flower_with_a_red_tint.jpg) |
+| [Peonies](peoni-feuerbach.jpg) | Anselm Feuerbach, 1871 | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Anselm.Feuerbach.Pfingstrosen.1871.Sammlung.Schack.P1024487.jpg) |
+| [Leaf Veins](urat-daun.jpg) | Vadim Gromov, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Leaf_texture_in_macro_(Unsplash).jpg) |
+| [White-Veined Leaves](daun-fittonia.jpg) | Paweł Wiśniewski, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Green_and_white_leaf_pattern_(Unsplash).jpg) |
+| [Fern](pakis.jpg) | Rowan Heuvel, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fern_Leaf_(Unsplash).jpg) |
+| [Green Rosettes](roset-hijau.jpg) | Albert Melu, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Green_leaf_rosettes_(Unsplash).jpg) |
+| [Nuwara Eliya Tea Hills](kebun-teh-nuwara-eliya.jpg) | Bergentroll, Wikimedia Commons | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tea-plantation_Nuwara_Eliya-2567.jpg) |
+| [West Sumatra Tea Fields](kebun-teh-sumatra.jpg) | Khaira13, Wikimedia Commons | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tes_Plantation_in_West_Sumatra.jpg) |
+| [Cherries](ceri.jpg) | Rodion Kutsaev, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cherries_With_Stems_(Unsplash).jpg) |
+| [Cherry Pie](pai-ceri.jpg) | Lucy Heath, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sparkling_cherry_pie_(Unsplash).jpg) |
+| [Bowl of Fruit](mangkuk-buah.jpg) | Iwona Łach, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bowl_of_Fresh_Fruit_(Unsplash).jpg) |
+| [Pink Cupcakes](kue-mangkuk-pink.jpg) | Jess Watters, Wikimedia Commons | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pink_Cupcakes.jpg) |
+| [Mint Cupcakes](kue-mangkuk-mint.jpg) | Brooke Lark, Unsplash | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Perfect_Cupcake_(Unsplash).jpg) |
+| [Plaid Fabric](kain-kotak.jpg) | ambientCG / Lennart Demes, Wikimedia Commons | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fabric080_8K-PNG_Color.png) |
+| [Peach Clouds](awan-persik.jpg) | W.carter, Wikimedia Commons | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bank_of_pink_clouds_over_G%C3%A5seberg_2.jpg) |
+| [Morning Sky](langit-pagi.jpg) | W.carter, Wikimedia Commons | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pink_clouds_panorama.jpg) |
+| [Violet Sky](langit-ungu.jpg) | Unknown author, Wikimedia Commons | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sky_Clouds_Atmosphere.jpg) |

@@ -4,7 +4,7 @@ const SCREEN = { width: 1536, height: 864 };  // layar 1920 x 1080 di skala 125%
 const FRAME_TITLES = EN ? { jam: "Clock", sholat: "Prayer times", cuaca: "Weather", quotes: "Quotes", foto: "Photo", cari: "Search", musik: "Music", catatan: "Notes", dock: "Dock" }
   : { jam: "Jam", sholat: "Jadwal sholat", cuaca: "Cuaca", quotes: "Quotes", foto: "Foto", cari: "Cari", musik: "Musik", catatan: "Catatan", dock: "Dock" };
 const aboutStyle = ({ about, aboutEn }) => T(about, aboutEn);
-const CORNERS = { cahaya: 24, kartu: 44, stasiun: 12, arloji: 80, kaset: 18, bioskop: 6 };
+const CORNERS = { cahaya: 24, kartu: 44, stasiun: 12, arloji: 80, kaset: 18, bioskop: 6, polos: 14, jurnal: 6, pita: 40, kafe: 10 };
 const picture = svg => `data:image/svg+xml,${encodeURIComponent(svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" '))}`;
 
 // Gambar kecil tiap gaya: tata letaknya sendiri, dengan warna tema halaman
@@ -22,9 +22,9 @@ function startDesktop(box) {
   const frames = new Map(), waiting = new Set();
   let style = STYLES[0], running = [], active = "code", turn = 0, awake = false, late = null, finish = null;
 
-  const groups = { calm: T("Simpel dan klasik", "Simple and classic"), bold: T("Mencolok", "Eye-catching") };
-  picker.lastElementChild.innerHTML = Object.entries(groups).map(([kind, name]) => `<b>${name}</b>` + STYLES.filter(item => item.kind === kind).map(item =>
-    `<label><input type="radio" name="gaya" value="${item.id}"${item === style ? " checked" : ""}>${layoutSketch(item)}<span>${item.title}</span></label>`).join("")).join("");
+  const groups = { calm: T("Simpel dan klasik", "Simple and classic"), sweet: T("Manis", "Cute"), bold: T("Mencolok", "Eye-catching") };
+  picker.lastElementChild.innerHTML = Object.entries(groups).map(([kind, name]) => `<div class="${kind}"><b>${name}</b>` + STYLES.filter(item => item.kind === kind).map(item =>
+    `<label><input type="radio" name="gaya" value="${item.id}"${item === style ? " checked" : ""}>${layoutSketch(item)}<span>${item.title}</span></label>`).join("") + "</div>").join("");
   about.textContent = aboutStyle(style);
 
   const send = (name, message) => frames.get(name).contentWindow.postMessage(message, "*");

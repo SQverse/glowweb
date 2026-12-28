@@ -64,9 +64,13 @@ function paintWorlds() {
 const NOTES = EN ? {
   senja: "Orange, taking the long way home", laut: "Turquoise, salt, and a little wind", neon: "A city that forgot to sleep", pagi: "Dew, and coffee still warm", merdeka: "Red and white, arrives by itself August 16 to 18",
   ramadan: "Green and gold, arrives by itself in Ramadan", tahunbaru: "Fireworks, arrive by themselves on New Year's Eve", dracula: "Purple, pink, and a long night", catppuccin: "Pastels, soft as a blanket", tokyonight: "Midnight blue, after the rain",
+  sakura: "Blossoms that fall without a rush", peach: "Balloons in a peach-colored evening", mentega: "Butter yellow, and a field of sunflowers", matcha: "Tea hills and warm milk", awan: "Kites, wind, and nothing on the calendar",
+  lavender: "Purple rows, and a small house at the end", latte: "The cafe on the corner, still quiet", beri: "A fairground night, berry pink",
 } : {
   senja: "Jingga yang pulang pelan-pelan", laut: "Toska, asin, dan sedikit angin", neon: "Kota yang lupa tidur", pagi: "Embun, dan kopi yang masih hangat", merdeka: "Merah putih, datang sendiri 16 sampai 18 Agustus",
   ramadan: "Hijau dan emas, datang sendiri di bulan Ramadan", tahunbaru: "Kembang api, datang sendiri di malam pergantian tahun", dracula: "Ungu, pink, dan malam yang panjang", catppuccin: "Pastel selembut selimut", tokyonight: "Biru tengah malam, sesudah hujan",
+  sakura: "Bunga yang gugur tanpa buru-buru", peach: "Balon udara di sore warna persik", mentega: "Kuning mentega dan ladang bunga matahari", matcha: "Bukit teh dan susu hangat", awan: "Layangan, angin, dan hari libur",
+  lavender: "Barisan ungu, dan rumah kecil di ujungnya", latte: "Kafe di pojok jalan, masih sepi", beri: "Pasar malam, pink buah beri",
 };
 
 function showTheme() {
@@ -77,13 +81,16 @@ function showTheme() {
   paintWorlds();
   for (const draw of redraws) draw();
   for (const row of all("[data-themes] > div")) {
-    const label = row.querySelector(":checked").parentElement;
+    const label = row.querySelector(":checked")?.parentElement;
+    if (!label) continue;
     row.scrollLeft = label.offsetLeft - (row.clientWidth - label.offsetWidth) / 2;
   }
 }
 for (const group of all("[data-themes]")) {
-  group.lastElementChild.innerHTML = Object.entries(THEMES).map(([id, t]) =>
-    `<label style="--edge:${t.glow}"><input type="radio" name="tema" value="${id}">${smallScene(id)}<span class="name"><b>${t.name}</b><small>${NOTES[id]}</small></span></label>`).join("");
+  // Dua baris: langit gelap di atas, langit terang di bawah
+  const row = light => Object.entries(THEMES).filter(([, t]) => luminance(t.bg) > 0.5 === light).map(([id, t]) =>
+    `<label style="--edge:${light ? t.a1 : t.glow}"><input type="radio" name="tema" value="${id}">${smallScene(id)}<span class="name"><b>${t.name}</b><small>${NOTES[id]}</small></span></label>`).join("");
+  group.lastElementChild.outerHTML = `<div>${row(false)}</div><div>${row(true)}</div>`;
   group.addEventListener("change", event => pickTheme(event.target.value));
 }
 function pickTheme(id) {

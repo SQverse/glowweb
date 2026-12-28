@@ -65,12 +65,19 @@ function drawBackdrop() {
 
 function paintColors() {
   const { data: px } = backdrop.getContext("2d").getImageData(0, 0, backdrop.width, backdrop.height);
-  let behind = 0, count = 0;
-  for (let i = 0; i < px.length; i += 4 * 97, count++) behind += brightness([px[i], px[i + 1], px[i + 2]]);
-  behind /= count;
+  const spots = [], at = i => brightness([px[i], px[i + 1], px[i + 2]]);
+  let rough = 0;  // titik yang terangnya jauh berbeda dari titik 8 px di sebelahnya: tekstur yang mengganggu tulisan
+  for (let i = 0; i < px.length; i += 4 * 97) {
+    spots.push(at(i));
+    if (i + 32 < px.length && ratio(spots.at(-1), at(i + 32)) > 1.3) rough++;
+  }
+  const behind = spots.reduce((sum, v) => sum + v, 0) / spots.length;
   const dark = ratio(1, behind) >= ratio(0, behind);
   const ink = dark ? 255 : 0;
   const accent = readable(channels(data.colors.a1), behind, ink);
+  // Wallpaper ramai: satu warna tinta tidak terbaca di semua titiknya, jadi gaya yang tulisannya tanpa alas (Polos) memberi alas
+  const lost = spots.filter(v => ratio(dark ? 1 : 0.006, v) < 4.5).length / spots.length;
+  document.documentElement.classList.toggle("busy", lost > 0.12 || rough / spots.length > 0.25);
   const root = document.documentElement.style;
   root.setProperty("--ink", dark ? "#fff" : "#111");
   root.setProperty("--shade", dark ? "#111" : "#fff");
