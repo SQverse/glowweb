@@ -1,0 +1,40 @@
+Terminal terpasang: False, settings.json sebelum dipasang: False
+mulai pasang.txt 08:48:06
+LULUS  pemasangan selesai tanpa tanda gagal  [kode 0]
+paket Terminal: True, wt: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps\wt.exe
+LULUS  Clink terpasang di CMD  []
+LULUS  settings.json dibuat  [C:\Users\runneradmin\AppData\Local\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json]
+LULUS  tema Glowsh terpasang  [Glowsh Senja]
+mulai pakai.txt 08:50:15
+LULUS  versi 0.7.0  []
+LULUS  file bantu termuat di pwsh  [ASLI True]
+LULUS  file bantu termuat di powershell  [ASLI True]
+LULUS  file bantu termuat di pwsh  [ASLI True]
+isi bin: GlowshSys2-Core.dll, GlowshSys2-Desktop.dll
+LULUS  tema bertahan setelah Terminal dibuka  [Glowsh Senja]
+LULUS  Terminal mengisi daftar profilnya  [Windows PowerShell, Command Prompt, PowerShell, Azure Cloud Shell, Developer Command Prompt for VS 18, Developer PowerShell for VS 18]
+mulai tema-sakura.txt 08:50:44
+LULUS  tema sakura terpasang  [Glowsh Sakura ]
+mulai tema-peach.txt 08:50:58
+LULUS  tema peach terpasang  [Glowsh Peach ]
+mulai tema-mentega.txt 08:51:00
+LULUS  tema mentega terpasang  [Glowsh Mentega ]
+mulai tema-matcha.txt 08:51:02
+LULUS  tema matcha terpasang  [Glowsh Matcha ]
+mulai tema-awan.txt 08:51:16
+LULUS  tema awan terpasang  [Glowsh Awan ]
+mulai tema-lavender.txt 08:51:19
+LULUS  tema lavender terpasang  [Glowsh Lavender ]
+mulai tema-latte.txt 08:51:21
+LULUS  tema latte terpasang  [Glowsh Latte ]
+mulai tema-beri.txt 08:51:23
+LULUS  tema beri terpasang  [Glowsh Beri ]
+mulai tema-pagi.txt 08:51:37
+LULUS  tema pagi terpasang  [Glowsh Pagi ]
+mulai copot.txt 08:51:54
+terminal lain masih terbuka: True, memuat GlowshSys: False
+LULUS  uninstall selesai  [kode 0]
+LULUS  folder .glowsh terhapus  []
+LULUS  CMD tidak lagi memanggil Glowsh  []
+LULUS  CMD terbuka tanpa galat  [halo]
+LULUS  tidak ada sisa tema Glowsh  []
