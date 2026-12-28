@@ -56,8 +56,11 @@ if ($punya) {
 foreach ($w in 'sakura','peach','mentega','matcha','awan','lavender','latte','beri','pagi') {
     [void](Jalankan "tema-$w.txt" 2 "-ExecutionPolicy Bypass -Command `"glowsh theme $w; glowsh greet; foreach (`$e in `$Error) { 'GALAT: ' + `$e }`"")
     $isi = Get-Content "$Hasil\tema-$w.txt" -Raw
-    if ($punya) { $nama = (Get-Content $atur -Raw | ConvertFrom-Json).profiles.defaults.colorScheme; Cek "tema $w terpasang" ($nama -eq "Glowsh $w" -and $isi -notmatch 'GALAT') $nama }
-    else { Cek "tema $w tanpa galat" ($isi -and $isi -notmatch 'GALAT') '' }
+    # Pesan yang juga muncul sebelum temanya diganti datang dari keluaran yang dialihkan ke file, bukan dari temanya
+    $biasa = @(Get-Content "$Hasil\pakai.txt" | Where-Object { $_ -match '^GALAT' })
+    $galat = @($isi -split "`r?`n" | Where-Object { $_ -match '^GALAT' -and $_ -notin $biasa })
+    if ($punya) { $nama = (Get-Content $atur -Raw | ConvertFrom-Json).profiles.defaults.colorScheme; Cek "tema $w terpasang" ($nama -eq "Glowsh $w" -and -not $galat) "$nama $galat" }
+    else { Cek "tema $w tanpa galat" ($isi -and -not $galat) "$galat" }
     if ($punya -and $w -in 'sakura','matcha','beri') { Bersih; Tutup-Terminal; Start-Process explorer.exe 'shell:AppsFolder\Microsoft.WindowsTerminal_8wekyb3d8bbwe!App'; Start-Sleep 12; Bersih; Foto "terminal-$w" }
 }
 if ($punya) { Tutup-Terminal; Start-Sleep 2 }
