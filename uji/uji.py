@@ -503,7 +503,7 @@ def styles():
     """Tiap gaya bergantian tanpa menyalakan ulang, lewat jendela Pengaturan."""
     if not reopen_settings("awal"):
         return
-    for name in ("kartu", "koran", "stasiun", "arloji", "kaset", "peta", "bioskop", "komik"):
+    for name in ("kartu", "koran", "stasiun", "arloji", "kaset", "peta", "bioskop", "komik", "polos", "galeri", "jurnal", "pita", "kafe"):
         page("pengaturan", f"window.pywebview.api.set_style('{name}')")
         began = time.time()
         applied = until(lambda: page("jam", "data.style") == name, 8)
@@ -531,6 +531,27 @@ def styles():
             click(u.GetSystemMetrics(0) // 2, u.GetSystemMetrics(1) // 3)
             check("kartu: dock kembali", until(lambda: ours("Glowdesk dock") and not taskbar_shown(), 8))
         reopen_settings(name)
+
+
+def colors():
+    """Delapan warna baru, masing-masing di salah satu gaya baru."""
+    if not reopen_settings("warna"):
+        return
+    pairs = {"sakura": "pita", "beri": "pita", "peach": "jurnal", "lavender": "jurnal", "latte": "kafe", "mentega": "kafe", "matcha": "galeri", "awan": "polos"}
+    for color, style in pairs.items():
+        page("pengaturan", f"window.pywebview.api.set_style('{style}').then(() => window.pywebview.api.set_theme('{color}'))")
+        wanted = page("pengaturan", f"data.themes.find(t => t.id === '{color}')?.bg")
+        fits = until(lambda: page("jam", "[data.style, data.colors.bg]") == [style, wanted], 10)
+        check(f"warna {color} di {style}", bool(wanted) and fits, wanted)
+        broken = until(lambda: page("jam", "document.fonts.status") == "loaded", 5)
+        check(f"huruf {style} termuat", broken)
+        time.sleep(1.5)
+        page("pengaturan", "window.pywebview.api.close && window.pywebview.api.close()")
+        minimise()
+        shot(f"20-{color}-{style}")
+        if not reopen_settings(f"setelah {color}"):
+            return
+    page("pengaturan", "window.pywebview.api.set_theme(null)")
 
 
 def gallery():
@@ -607,7 +628,7 @@ clear_screen()
 note(f"Windows {sys.getwindowsversion().platform_version}, layar {u.GetSystemMetrics(0)}x{u.GetSystemMetrics(1)}, DPI {u.GetDpiForSystem()}")
 shot("00-awal")
 dump("awal")
-for step in (wallpapers, install, first_run, dock, covered, alt_tab, show_desktop, right_click, panels, tray, start_menu, styles, gallery, dock_off, uninstall):
+for step in (wallpapers, install, first_run, dock, covered, alt_tab, show_desktop, right_click, panels, tray, start_menu, styles, colors, gallery, dock_off, uninstall):
     part(step)
     (OUT / "hasil.txt").write_text("\n".join(notes), "utf8")
 events = subprocess.run(["powershell", "-NoProfile", "-Command", "Get-WinEvent -FilterHashtable @{LogName='Application';Level=2} -MaxEvents 8 |"

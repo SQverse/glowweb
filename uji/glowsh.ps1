@@ -28,7 +28,7 @@ $punya = Test-Path $pkg
 Catat "Terminal terpasang: $punya, settings.json sebelum dipasang: $(Test-Path $atur)"
 if ($punya -and (Test-Path $atur)) { Tutup-Terminal; Remove-Item $atur; Catat 'settings.json dibuang supaya seperti belum pernah dibuka' }
 
-$kode = Jalankan 'pasang.txt' 6 '-NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/SQverse/glowsh/main/install.ps1 | iex"'
+$kode = Jalankan 'pasang.txt' 6 ('-NoProfile -ExecutionPolicy Bypass -File "' + "$akar\glowsh\install.ps1" + '"')
 $pasang = Get-Content "$Hasil\pasang.txt" -Raw
 Cek 'pemasangan selesai tanpa tanda gagal' ($kode -eq 0 -and $pasang -notmatch '\[X\]') "kode $kode"
 $paket = [bool](Get-AppxPackage Microsoft.WindowsTerminal -ErrorAction SilentlyContinue)
@@ -43,7 +43,7 @@ if ($punya) {
     Copy-Item $atur "$Hasil\settings-dipasang.json"
 }
 [void](Jalankan 'pakai.txt' 3 '-ExecutionPolicy Bypass -Command "glowsh version; glowsh greet; foreach ($e in $Error) { \"GALAT: $e\" }"')
-Cek 'versi 0.6.1' ((Get-Content "$Hasil\pakai.txt" -Raw) -match '0\.6\.1') ''
+Cek 'versi 0.7.0' ((Get-Content "$Hasil\pakai.txt" -Raw) -match '0\.7\.0') ''
 if ($punya) {
     Bersih; Tutup-Terminal; Start-Process explorer.exe 'shell:AppsFolder\Microsoft.WindowsTerminal_8wekyb3d8bbwe!App'; Start-Sleep 16; Bersih; Start-Sleep 1; Foto 'terminal'
     $j = Get-Content $atur -Raw | ConvertFrom-Json
@@ -52,6 +52,15 @@ if ($punya) {
     Cek 'Terminal mengisi daftar profilnya' (@($j.profiles.list).Count -gt 0) (@($j.profiles.list).name -join ', ')
     Tutup-Terminal; Start-Sleep 2
 }
+# Delapan warna baru dan pagi, yang warna terminalnya ikut digelapkan
+foreach ($w in 'sakura','peach','mentega','matcha','awan','lavender','latte','beri','pagi') {
+    [void](Jalankan "tema-$w.txt" 2 "-ExecutionPolicy Bypass -Command `"glowsh theme $w; glowsh greet; foreach (`$e in `$Error) { 'GALAT: ' + `$e }`"")
+    $isi = Get-Content "$Hasil\tema-$w.txt" -Raw
+    if ($punya) { $nama = (Get-Content $atur -Raw | ConvertFrom-Json).profiles.defaults.colorScheme; Cek "tema $w terpasang" ($nama -eq "Glowsh $w" -and $isi -notmatch 'GALAT') $nama }
+    else { Cek "tema $w tanpa galat" ($isi -and $isi -notmatch 'GALAT') '' }
+    if ($punya -and $w -in 'sakura','matcha','beri') { Bersih; Tutup-Terminal; Start-Process explorer.exe 'shell:AppsFolder\Microsoft.WindowsTerminal_8wekyb3d8bbwe!App'; Start-Sleep 12; Bersih; Foto "terminal-$w" }
+}
+if ($punya) { Tutup-Terminal; Start-Sleep 2 }
 # Terminal lain dengan sapaan Glowsh dibiarkan terbuka, seperti di laptop sungguhan
 $lain = Start-Process powershell -PassThru -ArgumentList '-NoExit -ExecutionPolicy Bypass -Command "glowsh version"'; Start-Sleep 12
 $kode = Jalankan 'copot.txt' 3 "-NoProfile -ExecutionPolicy Bypass -File `"$HOME\.glowsh\uninstall.ps1`""
