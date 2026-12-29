@@ -71,7 +71,8 @@ function paintColors() {
     spots.push(at(i));
     if (i + 32 < px.length && ratio(spots.at(-1), at(i + 32)) > 1.3) rough++;
   }
-  const behind = spots.reduce((sum, v) => sum + v, 0) / spots.length;
+  // Polos tidak punya alas, jadi tintanya mengikuti sebagian besar latar; rata-rata mudah tertarik satu matahari terang
+  const behind = data.style === "polos" ? [...spots].sort((a, b) => a - b)[spots.length >> 1] : spots.reduce((sum, v) => sum + v, 0) / spots.length;
   const dark = ratio(1, behind) >= ratio(0, behind);
   const ink = dark ? 255 : 0;
   const accent = readable(channels(data.colors.a1), behind, ink);

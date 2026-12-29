@@ -1,6 +1,8 @@
 /* Polos: hanya tulisan dan ruang kosong. Tintanya ikut wallpaper; yang berlatar cuma catatan, foto, dan hasil cari */
 @import url("huruf.css");
-:root { --card: var(--bg); --dim: color-mix(in srgb, var(--fg) 74%, var(--bg)); --lit: color-mix(in srgb, var(--deep) var(--mix), var(--fg)); --scene-ink: var(--ink); }
+:root {
+  --halo: 0 0 2px var(--shade), 0 0 3px var(--shade), 0 0 4px var(--shade), 0 0 6px var(--shade), 0 0 8px var(--shade), 0 0 11px var(--shade), 0 0 15px var(--shade), 0 0 22px var(--shade);
+  --card: var(--bg); --dim: color-mix(in srgb, var(--fg) 74%, var(--bg)); --lit: color-mix(in srgb, var(--deep) var(--mix), var(--fg)); --scene-ink: var(--ink); }
 body { font: 500 16px/1.4 Urbanist, sans-serif; }
 #widget { padding: 0; mask-image: none; }
 #menu { background: var(--card); } #menu button { color: var(--fg); }
@@ -42,7 +44,10 @@ body { font: 500 16px/1.4 Urbanist, sans-serif; }
 }
 [data-widget="dock"] {
   body.floating { --ink: var(--fg) !important; }
-  #dock, body.floating #dock { flex-direction: row; align-items: center; justify-content: start; gap: 2px; padding: 0 18px; color: var(--ink); background: none; box-shadow: none; } body:not(.floating) #dock { filter: drop-shadow(0 0 1px var(--shade)) drop-shadow(0 0 3px var(--shade)); } body.floating #dock { color: var(--fg); background: var(--card); }
+  #dock, body.floating #dock { flex-direction: row; align-items: center; justify-content: start; gap: 2px; padding: 0 18px; color: var(--ink); background: none; box-shadow: none; } 
+  /* Dock membentang selebar layar, jadi hampir selalu melewati bagian terang dan gelap sekaligus */
+  body:not(.floating) #dock { :is(.app, #start svg, #status svg, #desktop) { filter: drop-shadow(0 0 1px var(--shade)) drop-shadow(0 0 3px var(--shade)) drop-shadow(0 0 7px var(--shade)); } :is(span, b, i) { text-shadow: var(--halo); } #unseen { text-shadow: none; } }
+  body.floating #dock { color: var(--fg); background: var(--card); }
   #dock::before { content: ""; order: -1; flex: 0 9999 270px; }  /* mengimbangi status di kanan, supaya ikonnya di tengah layar */
   #apps { display: flex; justify-content: center; gap: 4px; min-width: 0; flex: 1; }
   .app { flex: 0 1 46px; width: 46px; min-width: 32px; height: 44px; --size: 23px; } .app:hover { background: color-mix(in srgb, currentColor 13%, transparent); }
@@ -54,14 +59,9 @@ body { font: 500 16px/1.4 Urbanist, sans-serif; }
   .app.active::before { width: 26px; height: 3px; background: currentColor; } .app, #status button { border-radius: 4px; } #time b, #time i { font-size: 18px; font-weight: 700; }
   #unseen { left: 19px; color: var(--shade); background: var(--ink); } body.floating #unseen { color: var(--card); background: var(--fg); }
 }
-/* Wallpaper ramai di belakang tulisan (kelas busy dari dasar.js): tulisannya diberi alas yang sama dengan catatan */
-:root.busy { --ink: var(--fg) !important; --shade: var(--card) !important; }
+/* Wallpaper ramai di belakang tulisan (kelas busy dari dasar.js): bayangan yang mengikuti bentuk hurufnya menebal, tanpa kotak */
 :root.busy {
-  &:is([data-widget="sholat"], [data-widget="cuaca"], [data-widget="quotes"], [data-widget="musik"]) #widget { color: var(--fg); background: var(--card); border-radius: 4px; text-shadow: none; }
-  &:is([data-widget="sholat"], [data-widget="cuaca"]) #widget { height: fit-content; padding: 12px 18px 14px; } &[data-widget="sholat"] #widget { width: fit-content; padding-right: 30px; } &[data-widget="cuaca"] #widget { width: 288px; margin-left: auto; padding: 8px 18px 10px; } &[data-widget="cuaca"] #rain { margin-top: 6px; }
-  &[data-widget="quotes"] #widget { width: fit-content; max-width: 100%; height: fit-content; margin: 0 auto; padding: 12px 24px 14px; }
-  &[data-widget="musik"] #widget { padding: 12px 16px 12px 12px; }
-  &[data-widget="cari"] #pill { padding: 0 16px; color: var(--fg); background: var(--card); border-color: var(--fg); text-shadow: none; }
-  &[data-widget="jam"] #widget { width: fit-content; height: fit-content; margin: 0 auto; padding: 18px 44px 12px; color: var(--fg); background: var(--card); border-radius: 4px; text-shadow: none; } &[data-widget="jam"] #clock { font-size: 190px; } &[data-widget="jam"] #date { margin-top: 12px; }
-  &[data-widget="dock"] body:not(.floating) #dock { background: var(--card); filter: none; }
+  &:not([data-widget="foto"], [data-widget="catatan"]) #widget { text-shadow: var(--halo); }
+  &[data-widget="sholat"] li.past { opacity: .9; }
+  &[data-widget="cari"] body:not(.open) :is(#pill, #query, #query::placeholder) { text-shadow: var(--halo); } &[data-widget="cari"] body.open #widget { text-shadow: none; }
 }
